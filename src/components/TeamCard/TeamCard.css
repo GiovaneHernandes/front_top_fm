@@ -1,0 +1,36 @@
+.tfm-team-card-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--tfm-radius-lg);
+  background: #222;
+}
+
+.tfm-team-card-img-light {
+  background: #ddd;
+}
+
+.tfm-team-card-name {
+  font-weight: 700;
+  margin-top: 12px;
+  color: #fff;
+}
+
+.tfm-team-card-name-light {
+  color: #111;
+}
+
+.tfm-team-card-cargo {
+  font-size: 13px;
+  color: var(--tfm-gold);
+  font-weight: 600;
+}
+
+.tfm-team-card-desc {
+  color: var(--tfm-text-secondary);
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.tfm-team-card-desc-light {
+  color: var(--tfm-light-text-secondary);
+}

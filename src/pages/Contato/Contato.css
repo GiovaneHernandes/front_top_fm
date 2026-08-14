@@ -1,0 +1,118 @@
+.tfm-contato-page {
+  background: #fff;
+  padding: 48px 0 56px;
+}
+
+.tfm-contato-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.tfm-contato-card {
+  background: var(--tfm-light-surface);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--tfm-radius-lg);
+  padding: 28px;
+}
+
+.tfm-contato-heading {
+  font-family: var(--tfm-font-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 0;
+  color: #111;
+}
+
+.tfm-contato-text {
+  line-height: 1.9;
+  color: var(--tfm-light-text-secondary);
+}
+
+.tfm-contato-text strong {
+  color: #111;
+}
+
+.tfm-contato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #333;
+}
+
+.tfm-contato-whats-btn {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 8px 16px;
+  border-radius: var(--tfm-radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  color: #111;
+}
+
+.tfm-contato-hint {
+  font-size: 13px;
+  color: var(--tfm-light-text-muted);
+  margin-top: -8px;
+}
+
+.tfm-contato-field {
+  margin-bottom: 16px;
+}
+
+.tfm-contato-field label {
+  display: block;
+  font-size: 13px;
+  color: var(--tfm-light-text-secondary);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.tfm-contato-field input,
+.tfm-contato-field textarea {
+  width: 100%;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #111;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.tfm-contato-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tfm-contato-btn {
+  flex: 1;
+  min-width: 150px;
+  border: none;
+  padding: 13px;
+  border-radius: var(--tfm-radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tfm-contato-btn-primary {
+  background: linear-gradient(135deg, var(--tfm-red), var(--tfm-red-dark));
+  color: #fff;
+}
+
+.tfm-contato-btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #111;
+}

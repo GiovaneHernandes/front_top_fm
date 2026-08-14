@@ -1,0 +1,142 @@
+.tfm-news-card {
+  display: block;
+  cursor: pointer;
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-lg);
+  overflow: hidden;
+  color: inherit;
+  transition: transform var(--tfm-fast), box-shadow var(--tfm-fast), border-color var(--tfm-fast);
+}
+
+.tfm-news-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 8, 6, 0.2);
+  box-shadow: var(--tfm-shadow-soft);
+  color: inherit;
+}
+
+.tfm-news-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #e6e2dd;
+}
+
+.tfm-news-card-body {
+  padding: var(--tfm-space-5);
+}
+
+.tfm-news-card-compact .tfm-news-card-body {
+  padding: var(--tfm-space-4);
+}
+
+.tfm-news-tag {
+  display: inline-block;
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tfm-news-card-title {
+  font-family: var(--tfm-font-display);
+  margin-top: var(--tfm-space-3);
+  font-size: var(--tfm-display-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+}
+
+.tfm-news-card-compact .tfm-news-card-title {
+  font-size: 1.0625rem;
+}
+
+.tfm-news-card-resumo {
+  color: var(--tfm-light-text-secondary);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.55;
+  margin: var(--tfm-space-2) 0 0;
+}
+
+.tfm-news-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  color: var(--tfm-light-text-muted);
+  margin-top: var(--tfm-space-4);
+}
+
+.tfm-news-card-cta {
+  color: var(--tfm-red-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- Notícia principal ----------------------------------------------
+   A manchete é a maior peça da página depois do hero, então ganha altura
+   real e uma coluna de imagem dominante. Antes eram 280px de altura e o
+   título em 28px fixo — no container largo isso lia como um card comum
+   deitado, sem hierarquia sobre os outros quatro. */
+.tfm-news-card-featured {
+  grid-template-columns: 1.45fr 1fr;
+  display: grid;
+}
+
+.tfm-news-card-featured .tfm-news-card-img {
+  aspect-ratio: unset;
+  min-height: clamp(320px, 30vw, 500px);
+  height: 100%;
+}
+
+.tfm-news-card-featured-body {
+  padding: clamp(24px, 2.6vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tfm-news-card-featured .tfm-news-card-title,
+.tfm-news-card-featured-title {
+  font-family: var(--tfm-font-display);
+  font-size: clamp(1.75rem, 1.1rem + 2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: var(--tfm-tracking-tight);
+  margin-top: var(--tfm-space-4);
+  color: var(--tfm-light-text);
+  text-wrap: balance;
+}
+
+.tfm-news-card-featured .tfm-news-card-resumo {
+  font-size: var(--tfm-text-base);
+  line-height: var(--tfm-leading-body);
+  max-width: 52ch;
+  margin-top: var(--tfm-space-4);
+}
+
+.tfm-news-card-featured .tfm-news-card-meta {
+  font-size: var(--tfm-text-sm);
+  margin-top: var(--tfm-space-6);
+  justify-content: flex-start;
+  gap: var(--tfm-space-5);
+}
+
+@media (max-width: 860px) {
+  .tfm-news-card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-news-card-featured .tfm-news-card-img {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}

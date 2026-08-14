@@ -1,0 +1,286 @@
+/* ---- Hero ------------------------------------------------------------
+   Trocado aspect-ratio por min-height fluida: 16/8 fixo virava uma faixa
+   rasa e estranha no celular. O conteúdo agora é ancorado por flex, com a
+   mesma sarjeta das seções — o título alinha com o resto da página. */
+.tfm-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(440px, 66vh, 660px);
+  display: flex;
+  align-items: flex-end;
+  background: var(--tfm-black) url("/banner.jpg") center/cover no-repeat;
+}
+
+/* Duas paradas em vez de três, com leve viés quente para casar com o preto
+   do site e não cortar a foto ao meio. */
+.tfm-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    178deg,
+    rgba(10, 8, 6, 0.12) 0%,
+    rgba(10, 8, 6, 0.62) 52%,
+    rgba(10, 8, 6, 0.94) 88%,
+    var(--tfm-black) 100%
+  );
+}
+
+.tfm-hero-content {
+  position: relative;
+  width: 100%;
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: var(--tfm-space-8) var(--tfm-gutter) var(--tfm-space-7);
+}
+
+.tfm-hero-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  border: 1px solid rgba(237, 28, 36, 0.7);
+  background: rgba(237, 28, 36, 0.18);
+  color: #ff5c63;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--tfm-radius-sm);
+}
+
+.tfm-hero-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tfm-red);
+  animation: tfm-onair-pulse 1.8s infinite;
+}
+
+/* 900 em corpo grande fecha o contraforma e vira mancha. 800 com tracking
+   negativo dá o peso de letreiro sem empastar. Fora o text-shadow gigante:
+   o degradê já garante a legibilidade. */
+.tfm-hero-title {
+  color: var(--tfm-white);
+  font-size: var(--tfm-display-lg);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: var(--tfm-space-5) 0 var(--tfm-space-3);
+  max-width: 16ch;
+}
+
+.tfm-hero-title-accent {
+  color: var(--tfm-gold);
+}
+
+.tfm-hero-subtitle {
+  color: var(--tfm-text-secondary);
+  font-size: var(--tfm-text-lg);
+  max-width: 40ch;
+  margin: 0 0 var(--tfm-space-6);
+}
+
+.tfm-hero-cta {
+  background: var(--tfm-red);
+  color: #fff;
+  border: none;
+  padding: 15px 28px;
+  border-radius: var(--tfm-radius-md);
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--tfm-fast), transform var(--tfm-fast);
+}
+
+.tfm-hero-cta:hover:not(:disabled) {
+  background: var(--tfm-red-bright);
+  transform: translateY(-1px);
+}
+
+.tfm-hero-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- Ritmo das seções ------------------------------------------------ */
+.tfm-home-section {
+  padding: var(--tfm-section-y) 0;
+}
+
+/* Seção escura de Programas: madeira, corda e chapéu do mídia kit, bem
+   rebaixados. Mesmo tratamento da página Programas, para o bloco ser
+   reconhecível como a mesma coisa nos dois lugares. */
+.tfm-home-section:not(.tfm-home-section-light) {
+  position: relative;
+  background: var(--tfm-black) url("/textura-sertaneja.jpg") center/cover no-repeat;
+}
+
+.tfm-home-section:not(.tfm-home-section-light)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 6, 0.88);
+}
+
+.tfm-home-section:not(.tfm-home-section-light) > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tfm-home-section-light {
+  background: var(--tfm-light-bg);
+}
+
+/* Duas faixas claras seguidas somavam 112px de fundo idêntico entre elas —
+   lia como buraco, não como separação. Colapsa a folga e marca o corte com
+   a régua de dial. */
+.tfm-home-section-light + .tfm-home-section-light {
+  padding-top: 0;
+}
+
+.tfm-home-section-light + .tfm-home-section-light .tfm-home-inner::before {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-bottom: var(--tfm-section-y);
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 5px, 100% 12px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-light-text-secondary);
+  opacity: 0.6;
+}
+
+.tfm-home-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+.tfm-home-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3);
+}
+
+.tfm-home-see-all {
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tfm-red-dark);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--tfm-fast);
+}
+
+.tfm-home-see-all:hover {
+  color: var(--tfm-red);
+  border-bottom-color: currentColor;
+}
+
+/* ---- Grades ----------------------------------------------------------
+   Cartões maiores e folga maior: 220px com 20px de gap espremia quatro
+   colunas em telas médias e o texto ficava com 3 palavras por linha. */
+.tfm-home-news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--tfm-space-5);
+  margin-top: var(--tfm-space-5);
+  align-items: start;
+}
+
+.tfm-home-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--tfm-space-6);
+  align-items: start;
+  margin-top: var(--tfm-space-6);
+}
+
+/* ---- Chamada social --------------------------------------------------
+   O degradê #1a0000→#000 sugeria profundidade que não existe. Preto sólido
+   com régua de dial no topo separa melhor e é coerente com o resto. */
+.tfm-social-cta {
+  background: var(--tfm-black);
+  padding: var(--tfm-section-y) var(--tfm-gutter);
+}
+
+.tfm-social-cta::before {
+  content: "";
+  display: block;
+  max-width: var(--tfm-maxw);
+  margin: calc(var(--tfm-section-y) * -0.5) auto var(--tfm-section-y);
+  height: 14px;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 5px, 100% 12px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-text-secondary);
+  opacity: 0.6;
+}
+
+.tfm-social-cta-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--tfm-space-6);
+  align-items: center;
+  padding: 0;
+}
+
+.tfm-social-cta-title {
+  font-family: var(--tfm-font-display);
+  margin: 0 0 var(--tfm-space-3);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  color: var(--tfm-white);
+}
+
+.tfm-social-cta-text {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--tfm-text-secondary);
+}
+
+.tfm-social-cta-buttons {
+  display: flex;
+  gap: var(--tfm-space-3);
+  flex-wrap: wrap;
+}
+
+.tfm-social-cta-btn {
+  border: 1px solid rgba(255, 192, 46, 0.5);
+  color: var(--tfm-gold);
+  padding: 12px 22px;
+  border-radius: var(--tfm-radius-md);
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: border-color var(--tfm-fast), background var(--tfm-fast);
+}
+
+.tfm-social-cta-btn:hover {
+  border-color: var(--tfm-gold);
+  background: rgba(255, 192, 46, 0.12);
+  color: var(--tfm-gold);
+}
+
+@media (max-width: 620px) {
+  .tfm-hero {
+    min-height: 78vh;
+    /* Recorte quadrado e 86 KB em vez dos 182 KB do arquivo largo. */
+    background-image: url("/banner-mobile.jpg");
+  }
+
+  .tfm-hero-title {
+    max-width: 12ch;
+  }
+}
