@@ -2,7 +2,7 @@ import axios from "axios";
 import cors from "cors";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
+  baseURL: import.meta.env.VITE_API_URL || "https://2-24-71-73.sslip.io",
   timeout: 12000,
   headers: { Accept: "application/json" },
 });
