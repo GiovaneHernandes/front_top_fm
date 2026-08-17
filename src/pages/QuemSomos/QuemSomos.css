@@ -8,6 +8,33 @@
   margin: var(--tfm-space-3) 0 0;
 }
 
+/* ---- Divisores de seção -------------------------------------------------
+   Substituem os <h2> soltos com margem embutida no JSX. Mesmo recurso das
+   outras páginas: rótulo curto e a régua de dial ocupando o resto da linha.
+   ------------------------------------------------------------------------- */
+.tfm-quemsomos-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin: var(--tfm-section-y) 0 var(--tfm-space-6);
+}
+
+.tfm-quemsomos-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-quemsomos-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
 .tfm-quemsomos-page {
   background: var(--tfm-light-bg);
   padding: var(--tfm-section-y) 0;
@@ -48,8 +75,11 @@
   background-image: url("/estudio.jpg");
 }
 
+/* Antes esta linha apontava para /placeholder-programa.jpg — o arquivo cinza
+   de 480x320 que os cards usam quando a API não devolve foto. Esticado em 4/3
+   numa faixa larga, ele aparecia como fotografia institucional da emissora. */
 .tfm-quemsomos-row:nth-of-type(2) .tfm-quemsomos-img {
-  background-image: url("/placeholder-programa.jpg");
+  background-image: url("/on-air.jpg");
 }
 
 .tfm-quemsomos-heading {
@@ -76,9 +106,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: var(--tfm-space-6);
-  margin: var(--tfm-space-6) 0 var(--tfm-space-5);
+  margin: 0 0 var(--tfm-space-6);
+  align-items: stretch;
 }
 
+/* Coluna em flex com o rótulo empurrado para a base: valores de uma linha
+   ("92") e de duas ("+2 milhões") passam a ter os rótulos na mesma altura.
+   Sem isso a fileira lê torta, porque cada legenda começa onde o número dela
+   terminou. */
 .tfm-quemsomos-stat {
   background: none;
   border: none;
@@ -86,6 +121,9 @@
   border-radius: 0;
   padding: var(--tfm-space-4) 0 0;
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .tfm-quemsomos-stat-value {
@@ -104,7 +142,8 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--tfm-light-text-muted);
-  margin-top: var(--tfm-space-3);
+  margin-top: auto;
+  padding-top: var(--tfm-space-3);
   max-width: 22ch;
 }
 
@@ -163,7 +202,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--tfm-space-4);
-  margin-top: var(--tfm-space-5);
+  margin-top: 0;
 }
 
 .tfm-quemsomos-diferencial {
@@ -175,33 +214,6 @@
   color: var(--tfm-light-text-secondary);
   font-size: var(--tfm-text-sm);
   line-height: 1.6;
-}
-
-/* ---- Faixa institucional --------------------------------------------- */
-.tfm-quemsomos-institucional {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--tfm-space-5);
-  margin-top: var(--tfm-section-y);
-}
-
-.tfm-quemsomos-institucional-img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--tfm-radius-lg);
-  background: #1a1a1a center/cover no-repeat;
-}
-
-.tfm-quemsomos-institucional-img:nth-child(1) {
-  background-image: url("/on-air.jpg");
-}
-
-.tfm-quemsomos-institucional-img:nth-child(2) {
-  background-image: url("/placeholder-equipe.jpg");
-}
-
-.tfm-quemsomos-institucional-img:nth-child(3) {
-  background-image: url("/estudio.jpg");
 }
 
 @media (max-width: 860px) {

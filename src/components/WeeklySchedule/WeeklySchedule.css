@@ -1,91 +1,168 @@
-/* A grade é o bloco mais característico de uma emissora — o dia dela é a
-   identidade dela. Antes era uma lista de linhas finas e iguais. Agora o
-   horário é a âncora: mono tabular, grande, numa coluna própria com régua
-   vertical, como um log de estúdio. */
-.tfm-schedule-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--tfm-light-border);
+/* --------------------------------------------------------------------------
+   Linha do tempo da programação
+   --------------------------------------------------------------------------
+   A grade é o bloco mais característico de uma emissora, então ela deixa de
+   ser uma lista de linhas iguais: o horário vira âncora numa coluna própria,
+   o trilho central liga as entradas em sequência e o programa no ar sai da
+   fileira com marcador, trilho vermelho e equalizador.
+   -------------------------------------------------------------------------- */
+
+.tfm-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.tfm-schedule-item {
-  position: relative;
+.tfm-timeline-item {
   display: grid;
-  grid-template-columns: minmax(96px, auto) 56px 1fr auto;
+  grid-template-columns: 76px 22px 1fr;
+  gap: var(--tfm-space-4);
+  align-items: stretch;
+}
+
+/* ---- Coluna do horário ------------------------------------------------ */
+.tfm-timeline-hora {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--tfm-space-4) 0;
+  text-align: right;
+}
+
+.tfm-timeline-hora-inicio {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--tfm-light-text);
+}
+
+.tfm-timeline-hora-fim {
+  font-size: var(--tfm-text-xs);
+  color: var(--tfm-light-text-muted);
+  line-height: 1.4;
+}
+
+/* ---- Trilho ------------------------------------------------------------
+   A linha é um pseudo-elemento de 2px que atravessa a célula inteira; o
+   marcador fica por cima, centrado. O primeiro e o último item cortam a
+   linha na metade para ela não vazar das pontas da lista. */
+.tfm-timeline-rail {
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: var(--tfm-space-5);
-  padding: var(--tfm-space-4) var(--tfm-space-3);
+  justify-content: center;
+}
+
+.tfm-timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--tfm-light-border);
+}
+
+.tfm-timeline-item:first-child .tfm-timeline-rail::before {
+  top: 50%;
+}
+
+.tfm-timeline-item:last-child .tfm-timeline-rail::before {
+  bottom: 50%;
+}
+
+.tfm-timeline-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tfm-light-bg);
+  border: 2px solid var(--tfm-light-text-muted);
+  z-index: 1;
+  transition: background var(--tfm-fast), border-color var(--tfm-fast);
+}
+
+/* ---- Cartão do programa ----------------------------------------------- */
+.tfm-timeline-card {
+  display: flex;
+  align-items: center;
+  gap: var(--tfm-space-4);
+  min-width: 0;
+  padding: var(--tfm-space-4) var(--tfm-space-4) var(--tfm-space-4) 0;
   border-bottom: 1px solid var(--tfm-light-border);
   transition: background var(--tfm-fast);
 }
 
-.tfm-schedule-item:hover {
-  background: rgba(10, 8, 6, 0.03);
+.tfm-timeline-item:last-child .tfm-timeline-card {
+  border-bottom: none;
 }
 
-.tfm-schedule-time {
-  font-family: var(--tfm-font-mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  font-size: var(--tfm-text-base);
-  letter-spacing: -0.01em;
-  color: var(--tfm-light-text);
-  white-space: nowrap;
+.tfm-timeline-item:hover .tfm-timeline-card {
+  background: rgba(8, 8, 8, 0.03);
 }
 
-.tfm-schedule-thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--tfm-radius-sm);
-  background: #1a1a1a url("/placeholder-programa.jpg") center/cover no-repeat;
+.tfm-timeline-item:hover .tfm-timeline-dot {
+  border-color: var(--tfm-light-text);
 }
 
-.tfm-schedule-info {
+.tfm-timeline-thumb {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: var(--tfm-radius-md);
+  background: var(--tfm-ink-3) url("/placeholder-programa.jpg") center/cover no-repeat;
+  overflow: hidden;
+}
+
+.tfm-timeline-info {
   min-width: 0;
+  flex: 1;
 }
 
-.tfm-schedule-title {
+.tfm-timeline-title {
   font-family: var(--tfm-font-display);
   font-size: var(--tfm-display-xs);
   font-weight: 700;
   letter-spacing: var(--tfm-tracking-tight);
   color: var(--tfm-light-text);
-  line-height: 1.15;
+  line-height: 1.18;
+  margin: 0;
 }
 
-.tfm-schedule-apresentador {
+.tfm-timeline-apresentador {
   font-size: var(--tfm-text-sm);
   color: var(--tfm-light-text-secondary);
+  margin: 2px 0 0;
 }
 
-/* Linha no ar: barra vermelha na borda, fundo levemente tingido e a
-   lâmpada de estúdio. É o mesmo vocabulário do header e do tocador. */
-.tfm-schedule-item--no-ar {
+/* ---- Programa no ar ---------------------------------------------------- */
+.tfm-timeline-item.is-live .tfm-timeline-rail::before {
+  background: var(--tfm-red);
+}
+
+.tfm-timeline-item.is-live .tfm-timeline-dot {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  animation: tfm-onair-pulse 1.9s infinite;
+}
+
+.tfm-timeline-item.is-live .tfm-timeline-card {
   background: var(--tfm-red-soft);
 }
 
-.tfm-schedule-item--no-ar::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--tfm-red);
-}
-
-.tfm-schedule-item--no-ar .tfm-schedule-time,
-.tfm-schedule-item--no-ar .tfm-schedule-title {
+.tfm-timeline-item.is-live .tfm-timeline-hora-inicio,
+.tfm-timeline-item.is-live .tfm-timeline-title {
   color: var(--tfm-red-dark);
 }
 
-.tfm-schedule-badge {
+.tfm-timeline-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  flex-shrink: 0;
   background: var(--tfm-red);
   color: #fff;
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: var(--tfm-radius-sm);
   font-family: var(--tfm-font-mono);
   font-size: 10px;
@@ -95,40 +172,40 @@
   white-space: nowrap;
 }
 
-.tfm-schedule-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
-  animation: tfm-tally-branco 1.8s infinite;
-}
-
-@keyframes tfm-tally-branco {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-}
-
+/* ---- Vazio ------------------------------------------------------------- */
 .tfm-schedule-empty {
+  border-top: 1px solid var(--tfm-light-border);
   border-bottom: 1px solid var(--tfm-light-border);
   padding: var(--tfm-space-6) var(--tfm-space-3);
   color: var(--tfm-light-text-secondary);
 }
 
+/* ---- Responsivo -------------------------------------------------------- */
 @media (max-width: 720px) {
-  .tfm-schedule-item {
-    grid-template-columns: minmax(88px, auto) 1fr auto;
-    gap: var(--tfm-space-4);
+  .tfm-timeline-item {
+    grid-template-columns: 58px 18px 1fr;
+    gap: var(--tfm-space-3);
   }
 
-  .tfm-schedule-thumb {
-    display: none;
+  .tfm-timeline-hora-inicio {
+    font-size: 0.9375rem;
+  }
+
+  .tfm-timeline-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tfm-timeline-title {
+    font-size: 1.0625rem;
+  }
+
+  /* A tarja com texto rouba a linha inteira no celular; sobra o equalizador,
+     que já diz o mesmo em menos espaço. */
+  .tfm-timeline-badge {
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+    padding: 8px 9px;
   }
 }

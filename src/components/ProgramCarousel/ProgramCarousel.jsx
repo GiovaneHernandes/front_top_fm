@@ -63,6 +63,31 @@ export default function ProgramCarousel({ items = [], intervalo = INTERVALO }) {
     return () => document.removeEventListener("visibilitychange", aoTrocarVisibilidade);
   }, []);
 
+  // Arrastar com o dedo (ou com o mouse). Só o eixo X é considerado, e só a
+  // partir de 45px — abaixo disso o gesto é ruído de rolagem vertical e o
+  // carrossel não deve reagir. Pointer Events cobre toque, mouse e caneta com
+  // um único par de handlers.
+  const arrasteRef = useRef(null);
+
+  const aoPressionar = (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    arrasteRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const aoSoltar = (e) => {
+    const inicio = arrasteRef.current;
+    arrasteRef.current = null;
+    if (!inicio || ultimo === 0) return;
+
+    const dx = e.clientX - inicio.x;
+    const dy = e.clientY - inicio.y;
+
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+
+    if (dx < 0) avancar();
+    else voltar();
+  };
+
   if (!items.length) return null;
 
   const temControles = items.length > porVez;
@@ -78,7 +103,14 @@ export default function ProgramCarousel({ items = [], intervalo = INTERVALO }) {
         if (!areaRef.current?.contains(e.relatedTarget)) setPausado(false);
       }}
     >
-      <div className="tfm-carousel-viewport">
+      <div
+        className="tfm-carousel-viewport"
+        onPointerDown={aoPressionar}
+        onPointerUp={aoSoltar}
+        onPointerCancel={() => {
+          arrasteRef.current = null;
+        }}
+      >
         <div
           className="tfm-carousel-track"
           style={{ "--tfm-i": indice, "--tfm-n": porVez }}

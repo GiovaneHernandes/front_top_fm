@@ -1,0 +1,245 @@
+/* A barra ocupa a largura toda e carrega o fundo; o miolo é que fica limitado
+   a --tfm-maxw. Antes o max-width estava no próprio elemento com background,
+   então acima de 1320px a barra encolhia e só o centro ficava preenchido. */
+.tfm-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color var(--tfm-med), box-shadow var(--tfm-med);
+}
+
+.tfm-header--scrolled {
+  border-bottom-color: rgba(255, 0, 0, 0.5);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.tfm-header-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tfm-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tfm-white);
+}
+
+.tfm-header-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tfm-header-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1;
+}
+
+.tfm-header-name {
+  font-family: var(--tfm-font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+/* A frequência é o que identifica uma emissora — vale como âncora tipográfica
+   em vez de um subtítulo genérico. Numerais tabulares para não dançar. */
+.tfm-header-dial {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--tfm-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tfm-header-dial em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.tfm-header-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.tfm-header-nav-desktop a {
+  position: relative;
+  color: var(--tfm-text-secondary);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 0;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-header-nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--tfm-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--tfm-fast);
+}
+
+.tfm-header-nav-desktop a:hover,
+.tfm-header-nav-desktop a.active {
+  color: var(--tfm-white);
+}
+
+.tfm-header-nav-desktop a:hover::after,
+.tfm-header-nav-desktop a.active::after {
+  transform: scaleX(1);
+}
+
+/* Luz de estúdio: apagada enquanto ninguém está ouvindo, acesa quando o
+   stream está de fato tocando. O rótulo diz a ação; o ponto diz o estado. */
+.tfm-ao-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--tfm-white);
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--tfm-fast), background var(--tfm-fast);
+}
+
+.tfm-ao-vivo:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.tfm-ao-vivo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tfm-ao-vivo--no-ar {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+}
+
+.tfm-ao-vivo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  transition: background var(--tfm-fast);
+}
+
+.tfm-ao-vivo--no-ar .tfm-ao-vivo-dot {
+  background: #fff;
+  animation: tfm-tally 1.8s infinite;
+}
+
+@keyframes tfm-tally {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.tfm-header-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tfm-header-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  overflow: auto;
+}
+
+.tfm-header-mobile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tfm-header-mobile-link {
+  font-family: var(--tfm-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--tfm-border-soft);
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.tfm-header-mobile-link.active {
+  color: var(--tfm-red);
+}
+
+:where(.tfm-header, .tfm-header-mobile-menu) a:focus-visible,
+:where(.tfm-header, .tfm-header-mobile-menu) button:focus-visible {
+  outline: 2px solid var(--tfm-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .tfm-header-inner {
+    padding: 12px 20px;
+  }
+
+  .tfm-header-nav-desktop,
+  .tfm-header-inner > .tfm-ao-vivo {
+    display: none;
+  }
+
+  .tfm-header-toggle {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-ao-vivo-dot,
+  .tfm-header-nav-desktop a::after {
+    animation: none;
+    transition: none;
+  }
+}

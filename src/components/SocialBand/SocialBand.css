@@ -1,0 +1,143 @@
+/* --------------------------------------------------------------------------
+   Faixa de redes sociais
+   --------------------------------------------------------------------------
+   Fecha a página em preto absoluto. Em vez de botões enfileirados, cada rede
+   é um bloco alto separado por filete — a régua de dial no topo marca o
+   corte com a seção anterior.
+   -------------------------------------------------------------------------- */
+
+.tfm-social {
+  background: var(--tfm-black);
+  padding: var(--tfm-section-y) var(--tfm-gutter);
+}
+
+.tfm-social-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+}
+
+.tfm-social-cabecalho {
+  max-width: 54ch;
+  margin-bottom: var(--tfm-space-8);
+}
+
+.tfm-social-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+.tfm-social-texto {
+  color: var(--tfm-text-secondary);
+  font-size: var(--tfm-text-lg);
+  margin: var(--tfm-space-4) 0 0;
+}
+
+/* ---- Blocos ------------------------------------------------------------
+   O teto de largura acompanha o número de redes cadastradas. Sem isso, duas
+   redes viram dois retângulos de 780px com quatro palavras dentro — e a
+   faixa lê como se estivesse faltando conteúdo. Com as cinco preenchidas o
+   teto passa da largura útil e a grade ocupa a linha inteira, como deve. */
+.tfm-social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  max-width: calc(var(--tfm-social-n, 5) * 330px);
+  border-top: 1px solid var(--tfm-border-soft);
+  border-left: 1px solid var(--tfm-border-soft);
+}
+
+.tfm-social-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 208px;
+  padding: var(--tfm-space-6) var(--tfm-space-5);
+  border-right: 1px solid var(--tfm-border-soft);
+  border-bottom: 1px solid var(--tfm-border-soft);
+  color: var(--tfm-text-primary);
+  overflow: hidden;
+  transition: background var(--tfm-med);
+}
+
+.tfm-social-card:hover {
+  background: var(--tfm-ink-2);
+  color: var(--tfm-white);
+  text-decoration: none;
+}
+
+/* Faixa vermelha que sobe da base no hover — a única animação do bloco. */
+.tfm-social-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tfm-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--tfm-med);
+}
+
+.tfm-social-card:hover::after {
+  transform: scaleX(1);
+}
+
+.tfm-social-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--tfm-space-4);
+  border: 1px solid var(--tfm-border-strong);
+  border-radius: var(--tfm-radius-md);
+  color: var(--tfm-white);
+  transition: border-color var(--tfm-fast), background var(--tfm-fast), color var(--tfm-fast);
+}
+
+.tfm-social-card:hover .tfm-social-icone {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  color: #fff;
+}
+
+.tfm-social-nome {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-white);
+}
+
+.tfm-social-handle {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-red-bright);
+}
+
+.tfm-social-descricao {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.45;
+  color: var(--tfm-text-muted);
+  margin-top: var(--tfm-space-2);
+}
+
+@media (max-width: 620px) {
+  .tfm-social-card {
+    min-height: 0;
+    padding: var(--tfm-space-5) var(--tfm-space-4);
+  }
+
+  .tfm-social-icone {
+    width: 38px;
+    height: 38px;
+    margin-bottom: var(--tfm-space-3);
+  }
+}

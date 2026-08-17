@@ -1,0 +1,226 @@
+/* --------------------------------------------------------------------------
+   Faixa "No ar agora"
+   --------------------------------------------------------------------------
+   Bloco de largura total, sem cards, para quebrar o ritmo entre as duas
+   seções claras que a cercam. Grafite sobre preto, vermelho só no que
+   sinaliza transmissão.
+   -------------------------------------------------------------------------- */
+
+.tfm-onair {
+  position: relative;
+  background: var(--tfm-ink-1);
+  border-top: 1px solid var(--tfm-border-soft);
+  border-bottom: 1px solid var(--tfm-border-soft);
+  padding: var(--tfm-section-y) var(--tfm-gutter);
+  overflow: hidden;
+}
+
+/* Halo vermelho muito baixo, só o suficiente para o bloco não ler como um
+   retângulo cinza chapado. */
+.tfm-onair::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 80% at 8% 50%,
+    rgba(237, 45, 57, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.tfm-onair-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 420px);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+}
+
+/* ---- Conteúdo ---------------------------------------------------------- */
+.tfm-onair-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  margin: 0 0 var(--tfm-space-5);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-red-bright);
+}
+
+.tfm-onair-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tfm-red);
+  animation: tfm-onair-pulse 1.9s infinite;
+  flex-shrink: 0;
+}
+
+.tfm-onair-freq {
+  padding-left: var(--tfm-space-3);
+  border-left: 1px solid var(--tfm-border-strong);
+  color: var(--tfm-text-secondary);
+  font-weight: 500;
+}
+
+.tfm-onair-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+  max-width: 18ch;
+}
+
+.tfm-onair-apresentador {
+  font-size: var(--tfm-text-lg);
+  color: var(--tfm-text-secondary);
+  margin: var(--tfm-space-4) 0 0;
+  max-width: 46ch;
+}
+
+.tfm-onair-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  margin-top: var(--tfm-space-4);
+}
+
+.tfm-onair-meta-item {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tfm-text-muted);
+}
+
+/* ---- Ações ------------------------------------------------------------- */
+.tfm-onair-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-4) var(--tfm-space-5);
+  margin-top: var(--tfm-space-7);
+}
+
+.tfm-onair-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  min-height: 50px;
+  padding: 0 26px;
+  border: none;
+  border-radius: var(--tfm-radius-md);
+  background: var(--tfm-red);
+  color: #fff;
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--tfm-fast), transform var(--tfm-fast);
+}
+
+.tfm-onair-btn:hover:not(:disabled) {
+  background: var(--tfm-red-bright);
+  transform: translateY(-1px);
+}
+
+.tfm-onair-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tfm-onair-btn.is-playing {
+  background: transparent;
+  color: var(--tfm-white);
+  box-shadow: inset 0 0 0 1px var(--tfm-border-strong);
+}
+
+.tfm-onair-btn.is-playing:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tfm-onair-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tfm-onair-sinal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tfm-text-muted);
+}
+
+.tfm-onair-sinal.is-playing {
+  color: var(--tfm-red-bright);
+}
+
+/* ---- Arte -------------------------------------------------------------- */
+.tfm-onair-arte {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--tfm-radius-lg);
+  overflow: hidden;
+  background: var(--tfm-ink-3) url("/on-air.jpg") center/cover no-repeat;
+  border: 1px solid var(--tfm-border-soft);
+}
+
+.tfm-onair-arte-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tfm-onair-arte-tag {
+  position: absolute;
+  left: var(--tfm-space-4);
+  top: var(--tfm-space-4);
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 5px 11px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- Responsivo -------------------------------------------------------- */
+@media (max-width: 900px) {
+  .tfm-onair-inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* A foto vem antes do texto no celular: o rosto do programa é o que
+     identifica o bloco de relance. */
+  .tfm-onair-arte {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .tfm-onair-acoes {
+    margin-top: var(--tfm-space-6);
+  }
+
+  .tfm-onair-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

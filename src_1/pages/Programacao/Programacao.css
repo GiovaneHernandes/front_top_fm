@@ -1,0 +1,43 @@
+.tfm-programacao-page {
+  background: #fff;
+  padding: 40px 0 56px;
+}
+
+.tfm-programacao-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+.tfm-programacao-days {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.tfm-programacao-day-btn {
+  background: var(--tfm-light-surface);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--tfm-light-text-secondary);
+  padding: 10px 20px;
+  border-radius: var(--tfm-radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tfm-programacao-day-btn.active {
+  background: linear-gradient(135deg, var(--tfm-red), var(--tfm-red-dark));
+  color: #fff;
+  border-color: var(--tfm-red);
+}
+
+.tfm-programacao-selected-label {
+  font-family: var(--tfm-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: #111;
+}

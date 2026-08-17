@@ -1,6 +1,14 @@
+/* ==========================================================================
+   PÁGINA DE EQUIPE
+   ==========================================================================
+   Mesmo fundo claro de Notícias e Programas, para a tarja escura do topo ter
+   contra o que contrastar. Os retratos são a matéria da página: a grade é a
+   única coisa aqui, sem moldura em volta.
+   ========================================================================== */
+
 .tfm-equipe-page {
-  background: #fff;
-  padding: 40px 0 56px;
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
 }
 
 .tfm-equipe-inner {
@@ -9,9 +17,45 @@
   padding: 0 var(--tfm-gutter);
 }
 
+/* ---- Divisor ------------------------------------------------------------- */
+.tfm-equipe-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-6);
+}
+
+.tfm-equipe-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-equipe-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Grade ---------------------------------------------------------------
+   Colunas um pouco mais estreitas que em Programas: retrato de pessoa aguenta
+   menos largura que capa de programa, e assim cabe mais gente por linha sem
+   os cards virarem pôsteres.
+   ------------------------------------------------------------------------- */
 .tfm-equipe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--tfm-space-5);
   align-items: start;
+}
+
+@media (max-width: 620px) {
+  .tfm-equipe-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--tfm-space-4);
+  }
 }

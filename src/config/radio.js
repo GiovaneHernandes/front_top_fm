@@ -32,3 +32,70 @@ export const DIAS_SEMANA = [
 ];
 
 export const DIAS_CURTO = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+/* ---------------------------------------------------------------------------
+   Redes sociais
+   ---------------------------------------------------------------------------
+   Preencha as URLs abaixo quando os perfis estiverem confirmados. O componente
+   SocialBand ignora qualquer entrada com href vazio, então nada aparece
+   quebrado no ar enquanto isso — basta colar o endereço aqui para o card
+   surgir na faixa.
+   --------------------------------------------------------------------------- */
+export const TIKTOK_URL = "";
+export const YOUTUBE_URL = "";
+export const WHATSAPP_URL = "";
+
+export const REDES_SOCIAIS = [
+  {
+    id: "instagram",
+    nome: "Instagram",
+    handle: "@topfmbauru",
+    descricao: "Bastidores, flashes e promoções",
+    href: INSTAGRAM_URL,
+  },
+  {
+    id: "tiktok",
+    nome: "TikTok",
+    handle: "@topfmbauru",
+    descricao: "Os melhores momentos do estúdio",
+    href: TIKTOK_URL,
+  },
+  {
+    id: "youtube",
+    nome: "YouTube",
+    handle: "Top FM Bauru",
+    descricao: "Entrevistas e programas na íntegra",
+    href: YOUTUBE_URL,
+  },
+  {
+    id: "whatsapp",
+    nome: "WhatsApp",
+    handle: "Fale com o estúdio",
+    descricao: "Peça sua música e mande recado",
+    href: WHATSAPP_URL,
+  },
+  {
+    id: "site",
+    nome: "Site oficial",
+    handle: "topfmbauru.com.br",
+    descricao: "Tudo da Top FM em um lugar só",
+    href: SITE_URL,
+  },
+];
+
+/* ---------------------------------------------------------------------------
+   Promoção / campanha da home
+   ---------------------------------------------------------------------------
+   Conteúdo estático por enquanto. O componente PromoBand aceita as mesmas
+   chaves como props, então trocar por dados de API depois é só passar o
+   objeto vindo do backend no lugar deste — sem mexer no layout.
+   --------------------------------------------------------------------------- */
+export const PROMOCAO = {
+  etiqueta: "Promoção Top FM",
+  titulo: "Ingressos, brindes e experiências exclusivas",
+  texto:
+    "Toda semana a Top FM sorteia ingressos de shows, kits de parceiros e convites para os bastidores do estúdio. Fique de olho na programação e participe pelo Instagram.",
+  cta: "Quero participar",
+  href: INSTAGRAM_URL,
+  imagem: "/estudio.jpg",
+};

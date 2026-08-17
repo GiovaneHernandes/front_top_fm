@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { useApiResource } from "../../hooks/useApiResource";
-import { pick, pickImagem, formatDate, nomeCategoria, mapaCategorias } from "../../utils/format";
+import {
+  pick,
+  pickImagem,
+  formatDate,
+  nomeCategoria,
+  mapaCategorias,
+} from "../../utils/format";
 import NewsCard from "../../components/NewsCard/NewsCard";
+import Reveal from "../../components/Reveal/Reveal";
 import Loading from "../../components/Loading/Loading";
 import ErrorMessage from "../../components/ErrorMessage/ErrorMessage";
 import "./Noticias.css";
@@ -12,7 +19,10 @@ export default function Noticias() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("todas");
 
-  const catMap = useMemo(() => mapaCategorias(categorias.data), [categorias.data]);
+  const catMap = useMemo(
+    () => mapaCategorias(categorias.data),
+    [categorias.data]
+  );
 
   const mappedNews = useMemo(
     () =>
@@ -29,7 +39,8 @@ export default function Noticias() {
 
   const filtered = mappedNews.filter((n) => {
     const term = search.trim().toLowerCase();
-    const matchesSearch = !term || (n.titulo + " " + n.resumo).toLowerCase().includes(term);
+    const matchesSearch =
+      !term || (n.titulo + " " + n.resumo).toLowerCase().includes(term);
     const matchesCat = category === "todas" || n.categoria === category;
     return matchesSearch && matchesCat;
   });
@@ -50,51 +61,136 @@ export default function Noticias() {
   const featured = filtered[0];
   const rest = filtered.slice(1);
 
+  const filtrando = search.trim() !== "" || category !== "todas";
+
+  const limpar = () => {
+    setSearch("");
+    setCategory("todas");
+  };
+
   return (
     <>
+      {/* ==========================================================
+          CABEÇALHO DA PÁGINA
+          Sem foto de arquivo: o assunto da página é o texto, e a
+          manchete logo abaixo já entra com imagem grande.
+      ========================================================== */}
+
       <section className="tfm-page-hero">
-        <h1 className="tfm-page-hero-title">Notícias</h1>
+        <div className="tfm-page-hero-inner">
+          <span className="tfm-page-hero-eyebrow">Portal Top FM</span>
+          <h1 className="tfm-page-hero-title">Notícias</h1>
+          <p className="tfm-page-hero-lead">
+            Bauru e região, cultura, esporte e o que acontece no ar da 101,3.
+          </p>
+        </div>
       </section>
+
       <section className="tfm-noticias-page">
         <div className="tfm-noticias-inner">
-          <input
-            type="text"
-            placeholder="Buscar notícias…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="tfm-noticias-search"
-            aria-label="Buscar notícias"
-          />
-          <div className="tfm-noticias-filters">
-            {categoryFilters.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`tfm-noticias-filter-btn ${category === cat ? "active" : ""}`}
+          {/* ---- Busca e filtros ---- */}
+          <div className="tfm-noticias-toolbar">
+            <div className="tfm-noticias-busca">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
               >
-                {cat === "todas" ? "Todas" : cat}
-              </button>
-            ))}
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.2-3.2" />
+              </svg>
+
+              <input
+                type="search"
+                placeholder="Buscar notícias…"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="tfm-noticias-search"
+                aria-label="Buscar notícias"
+              />
+            </div>
+
+            <div
+              className="tfm-noticias-filters"
+              role="group"
+              aria-label="Filtrar por categoria"
+            >
+              {categoryFilters.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  aria-pressed={category === cat}
+                  className={`tfm-noticias-filter-btn ${
+                    category === cat ? "active" : ""
+                  }`}
+                >
+                  {cat === "todas" ? "Todas" : cat}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {noticias.loading && <Loading label="Carregando notícias…" />}
-          {!noticias.loading && noticias.error && (
-            <ErrorMessage light message={noticias.error} onRetry={noticias.refetch} />
+          {/* ---- Contagem ---- */}
+          {!noticias.loading && !noticias.error && (
+            <div className="tfm-noticias-contagem">
+              <span className="tfm-num">{filtered.length}</span>
+              {filtered.length === 1 ? " matéria" : " matérias"}
+              {filtrando && (
+                <button
+                  type="button"
+                  onClick={limpar}
+                  className="tfm-noticias-limpar"
+                >
+                  Limpar filtros
+                </button>
+              )}
+            </div>
           )}
+
+          {noticias.loading && <Loading label="Carregando notícias…" />}
+
+          {!noticias.loading && noticias.error && (
+            <ErrorMessage
+              light
+              message={noticias.error}
+              onRetry={noticias.refetch}
+            />
+          )}
+
           {!noticias.loading && !noticias.error && filtered.length === 0 && (
             <ErrorMessage light message="Nenhuma notícia encontrada." />
           )}
+
           {!noticias.loading && !noticias.error && featured && (
             <>
-              <div style={{ marginBottom: 32 }}>
-                <NewsCard item={featured} featured />
-              </div>
-              <div className="tfm-noticias-grid">
-                {rest.map((item) => (
-                  <NewsCard key={item.id} item={item} />
-                ))}
-              </div>
+              <Reveal className="tfm-noticias-destaque">
+                <NewsCard item={featured} variant="featured" />
+              </Reveal>
+
+              {rest.length > 0 && (
+                <>
+                  <div className="tfm-noticias-sep">
+                    <h2 className="tfm-noticias-sep-titulo">
+                      Todas as matérias
+                    </h2>
+                    <span className="tfm-dial-rule" aria-hidden="true" />
+                  </div>
+
+                  <div className="tfm-noticias-grid">
+                    {rest.map((item, i) => (
+                      <Reveal key={item.id} delay={Math.min(i, 5) * 60}>
+                        <NewsCard item={item} compact />
+                      </Reveal>
+                    ))}
+                  </div>
+                </>
+              )}
             </>
           )}
         </div>

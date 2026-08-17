@@ -1,0 +1,33 @@
+/* Mesmo tratamento da seção de Programas na home: textura sertaneja do
+   mídia kit bem rebaixada. O card é escuro, então o fundo precisa ser
+   escuro nos dois lugares para ele ler igual. */
+.tfm-programas-page {
+  position: relative;
+  background: var(--tfm-black) url("/textura-sertaneja.jpg") center/cover no-repeat;
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-programas-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 8, 6, 0.88);
+}
+
+.tfm-programas-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tfm-programas-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+.tfm-programas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: start;
+}

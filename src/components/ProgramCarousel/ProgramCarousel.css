@@ -2,8 +2,14 @@
   margin-top: var(--tfm-space-6);
 }
 
+/* pan-y devolve a rolagem vertical ao navegador e reserva o eixo X para o
+   carrossel — sem isso, arrastar de lado no celular dispara o gesto de
+   "voltar" do sistema. */
 .tfm-carousel-viewport {
   overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* O passo é sempre a largura de um card mais o vão. Como cada card mede

@@ -1,22 +1,15 @@
-/* Mesmo tratamento da seção de Programas na home: textura sertaneja do
-   mídia kit bem rebaixada. O card é escuro, então o fundo precisa ser
-   escuro nos dois lugares para ele ler igual. */
+/* ==========================================================================
+   PÁGINA DE PROGRAMAS
+   ==========================================================================
+   O fundo era escuro e ficava encostado na tarja escura do cabeçalho — os
+   dois blocos viravam uma mancha preta só, sem corte visível entre eles.
+   Agora a página é clara: a tarja marca o topo por contraste e os cards de
+   foto ganham contorno em vez de se dissolverem no fundo.
+   ========================================================================== */
+
 .tfm-programas-page {
-  position: relative;
-  background: var(--tfm-black) url("/textura-sertaneja.jpg") center/cover no-repeat;
+  background: var(--tfm-light-bg);
   padding: var(--tfm-section-y) 0;
-}
-
-.tfm-programas-page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(10, 8, 6, 0.88);
-}
-
-.tfm-programas-page > * {
-  position: relative;
-  z-index: 1;
 }
 
 .tfm-programas-inner {
@@ -25,9 +18,47 @@
   padding: 0 var(--tfm-gutter);
 }
 
+/* ---- Divisor ------------------------------------------------------------
+   Mesmo recurso da página de Notícias: rótulo curto e a régua de dial
+   ocupando o resto da linha. */
+.tfm-programas-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-6);
+}
+
+.tfm-programas-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-programas-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Grade --------------------------------------------------------------- */
 .tfm-programas-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--tfm-space-5);
   align-items: start;
+}
+
+/* O contorno padrão do card é branco translúcido, pensado para as seções
+   escuras da home. Sobre fundo claro ele desaparece — aqui vira um filete
+   escuro de mesma discrição. */
+.tfm-programas-grid .tfm-program-card {
+  border-color: rgba(8, 8, 8, 0.1);
+}
+
+.tfm-programas-grid .tfm-program-card:hover {
+  border-color: rgba(8, 8, 8, 0.26);
 }

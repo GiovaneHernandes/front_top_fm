@@ -1,8 +1,16 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useApiResource } from "../../hooks/useApiResource";
-import { pick, pickImagem, formatDate, nomeCategoria, mapaCategorias } from "../../utils/format";
+import {
+  pick,
+  pickImagem,
+  formatDate,
+  nomeCategoria,
+  mapaCategorias,
+} from "../../utils/format";
 import Img from "../../components/Img/Img";
+import NewsCard from "../../components/NewsCard/NewsCard";
+import Reveal from "../../components/Reveal/Reveal";
 import Loading from "../../components/Loading/Loading";
 import ErrorMessage from "../../components/ErrorMessage/ErrorMessage";
 import "./NoticiaDetalhes.css";
@@ -11,11 +19,19 @@ export default function NoticiaDetalhes() {
   const { id } = useParams();
   const noticias = useApiResource("noticias");
   const categorias = useApiResource("categorias");
-  const catMap = useMemo(() => mapaCategorias(categorias.data), [categorias.data]);
+  const [copiado, setCopiado] = useState(false);
+
+  const catMap = useMemo(
+    () => mapaCategorias(categorias.data),
+    [categorias.data]
+  );
 
   // A API não expõe GET de notícia individual, então filtramos a lista pública.
   const raw = useMemo(
-    () => (noticias.data || []).find((n) => String(pick(n, ["id", "_id"])) === String(id)),
+    () =>
+      (noticias.data || []).find(
+        (n) => String(pick(n, ["id", "_id"])) === String(id)
+      ),
     [noticias.data, id]
   );
 
@@ -27,10 +43,15 @@ export default function NoticiaDetalhes() {
         .map((n) => ({
           id: pick(n, ["id", "_id"]),
           titulo: pick(n, ["titulo", "nome"], ""),
+          resumo: pick(n, ["resumo", "descricaoCurta", "subtitulo"], ""),
+          categoria: nomeCategoria(n, catMap),
+          imagem: pickImagem(n),
           data: formatDate(pick(n, ["dataPublicacao", "createdAt", "data"], "")),
         })),
-    [noticias.data, id]
+    [noticias.data, id, catMap]
   );
+
+  /* ---- Estados de carga e erro ------------------------------------- */
 
   if (noticias.loading) {
     return (
@@ -46,9 +67,15 @@ export default function NoticiaDetalhes() {
     return (
       <section className="tfm-detalhe-page">
         <div className="tfm-detalhe-inner">
-          <Link to="/noticias" className="tfm-detalhe-back">← Voltar para notícias</Link>
+          <Link to="/noticias" className="tfm-detalhe-back">
+            ← Voltar para notícias
+          </Link>
           <div style={{ marginTop: 24 }}>
-            <ErrorMessage light message={noticias.error} onRetry={noticias.refetch} />
+            <ErrorMessage
+              light
+              message={noticias.error}
+              onRetry={noticias.refetch}
+            />
           </div>
         </div>
       </section>
@@ -59,7 +86,9 @@ export default function NoticiaDetalhes() {
     return (
       <section className="tfm-detalhe-page">
         <div className="tfm-detalhe-inner">
-          <Link to="/noticias" className="tfm-detalhe-back">← Voltar para notícias</Link>
+          <Link to="/noticias" className="tfm-detalhe-back">
+            ← Voltar para notícias
+          </Link>
           <div style={{ marginTop: 24 }}>
             <ErrorMessage light message="Notícia não encontrada." />
           </div>
@@ -68,47 +97,138 @@ export default function NoticiaDetalhes() {
     );
   }
 
+  /* ---- Conteúdo ------------------------------------------------------ */
+
   const titulo = pick(raw, ["titulo", "nome"], "");
   const categoria = nomeCategoria(raw, catMap);
   const data = formatDate(pick(raw, ["dataPublicacao", "createdAt", "data"], ""));
-  const conteudo = pick(raw, ["conteudo", "texto", "corpo"], pick(raw, ["resumo"], ""));
+  const resumo = pick(raw, ["resumo", "descricaoCurta", "subtitulo"], "");
+  const conteudo = pick(raw, ["conteudo", "texto", "corpo"], resumo);
   const imagem = pickImagem(raw);
+
+  // O resumo só vira linha de apoio quando não é o próprio corpo da matéria —
+  // em notícias curtas os dois campos vêm iguais e o texto apareceria duas
+  // vezes na tela.
+  const lide = resumo && resumo !== conteudo ? resumo : "";
+
+  // Tempo de leitura a partir do texto real, a 200 palavras por minuto.
+  const palavras = String(conteudo).trim().split(/\s+/).filter(Boolean).length;
+  const minutos = Math.max(1, Math.round(palavras / 200));
+
   const urlAtual = typeof window !== "undefined" ? window.location.href : "";
-  const shareWhatsapp = `https://wa.me/?text=${encodeURIComponent(titulo + " " + urlAtual)}`;
-  const shareFacebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlAtual)}`;
+  const shareWhatsapp = `https://wa.me/?text=${encodeURIComponent(
+    titulo + " " + urlAtual
+  )}`;
+  const shareFacebook = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+    urlAtual
+  )}`;
+
+  const botaoCopiar = `tfm-detalhe-share-btn ${copiado ? "is-copiado" : ""}`;
+
+  async function copiarLink() {
+    try {
+      await navigator.clipboard.writeText(urlAtual);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2200);
+    } catch {
+      // Navegador sem permissão de área de transferência: o botão não faz
+      // nada e os outros dois continuam disponíveis.
+    }
+  }
 
   return (
-    <section className="tfm-detalhe-page">
-      <div className="tfm-detalhe-inner">
-        <Link to="/noticias" className="tfm-detalhe-back">
-          ← Voltar para notícias
-        </Link>
-        <span className="tfm-detalhe-tag">{categoria}</span>
-        <h1 className="tfm-detalhe-title">{titulo}</h1>
-        <p className="tfm-detalhe-data">{data}</p>
-        <Img src={imagem} alt={titulo} className="tfm-detalhe-img" />
-        <div className="tfm-detalhe-conteudo" style={{ whiteSpace: "pre-line" }}>
-          {conteudo}
-        </div>
-        <div className="tfm-detalhe-share">
-          <a href={shareWhatsapp} target="_blank" rel="noopener noreferrer" className="tfm-detalhe-share-btn">
-            Compartilhar no WhatsApp
-          </a>
-          <a href={shareFacebook} target="_blank" rel="noopener noreferrer" className="tfm-detalhe-share-btn">
-            Compartilhar no Facebook
-          </a>
-        </div>
-        <div className="tfm-detalhe-divider" />
-        <h2 className="tfm-detalhe-related-title">Outras notícias</h2>
-        <div className="tfm-detalhe-related-grid">
-          {related.map((item) => (
-            <Link key={item.id} to={`/noticias/${item.id}`} className="tfm-detalhe-related-card">
-              <div className="tfm-detalhe-related-card-title">{item.titulo}</div>
-              <div className="tfm-detalhe-related-card-data">{item.data}</div>
-            </Link>
-          ))}
+    <article className="tfm-detalhe">
+      {/* ==========================================================
+          MATÉRIA
+          Cabeçalho na própria página, sem tarja escura: título,
+          etiqueta e dados na mesma coluna do texto.
+      ========================================================== */}
+
+      <div className="tfm-detalhe-page">
+        <div className="tfm-detalhe-inner">
+          <Link to="/noticias" className="tfm-detalhe-back">
+            ← Voltar para notícias
+          </Link>
+
+          <span className="tfm-detalhe-tag">{categoria}</span>
+
+          <h1 className="tfm-detalhe-title">{titulo}</h1>
+
+          <div className="tfm-detalhe-meta">
+            {data && <span className="tfm-num">{data}</span>}
+            <span className="tfm-detalhe-meta-sep" aria-hidden="true" />
+            <span>{minutos} min de leitura</span>
+            <span className="tfm-detalhe-meta-sep" aria-hidden="true" />
+            <span>Top FM Bauru</span>
+          </div>
+
+          <Img src={imagem} alt={titulo} className="tfm-detalhe-img" />
+
+          {lide && <p className="tfm-detalhe-lide">{lide}</p>}
+
+          <div className="tfm-detalhe-conteudo">{conteudo}</div>
+
+          <div className="tfm-detalhe-share">
+            <span className="tfm-detalhe-share-label">Compartilhar</span>
+
+            <div className="tfm-detalhe-share-btns">
+              <a className="tfm-detalhe-share-btn" href={shareWhatsapp} target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.9A8.4 8.4 0 1 1 21 11.6z" />
+                  <path d="M8.9 9c.3 2.6 2.4 4.7 5 5l1-1.4 1.8.8" />
+                </svg>
+                WhatsApp
+              </a>
+
+              <a className="tfm-detalhe-share-btn" href={shareFacebook} target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14.5 8.5h2.2V5.6h-2.4c-2.3 0-3.6 1.4-3.6 3.6v1.6H8.4v3h2.3V21h3.1v-7.2h2.4l.4-3h-2.8v-1.3c0-.7.3-1 1.1-1z" />
+                </svg>
+                Facebook
+              </a>
+
+              <button type="button" onClick={copiarLink} className={botaoCopiar}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {copiado ? (
+                    <path d="m5 12.5 4.5 4.5L19 7" />
+                  ) : (
+                    <>
+                      <path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.2 1.2" />
+                      <path d="M13.5 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1.2-1.2" />
+                    </>
+                  )}
+                </svg>
+                {copiado ? "Link copiado" : "Copiar link"}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+
+      {/* ==========================================================
+          OUTRAS NOTÍCIAS
+      ========================================================== */}
+
+      {related.length > 0 && (
+        <section className="tfm-detalhe-related">
+          <div className="tfm-detalhe-related-inner">
+            <div className="tfm-detalhe-related-header">
+              <h2 className="tfm-detalhe-related-title">Continue lendo</h2>
+              <Link to="/noticias" className="tfm-detalhe-related-link">
+                Ver todas →
+              </Link>
+            </div>
+
+            <div className="tfm-detalhe-related-grid">
+              {related.map((item, i) => (
+                <Reveal key={item.id} delay={i * 70}>
+                  <NewsCard item={item} compact />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </article>
   );
 }
