@@ -30,17 +30,9 @@
   text-decoration: none;
 }
 
+/* Etiqueta no padrão único (.tfm-tag, index.css). */
 .tfm-detalhe-tag {
   display: inline-block;
-  background: var(--tfm-red);
-  color: #fff;
-  padding: 5px 12px;
-  border-radius: var(--tfm-radius-sm);
-  font-family: var(--tfm-font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .tfm-detalhe-title {
@@ -210,21 +202,6 @@
   letter-spacing: var(--tfm-tracking-tight);
   color: var(--tfm-light-text);
   margin: 0;
-}
-
-.tfm-detalhe-related-link {
-  font-size: var(--tfm-text-sm);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--tfm-red-dark);
-  border-bottom: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.tfm-detalhe-related-link:hover {
-  border-bottom-color: currentColor;
-  text-decoration: none;
 }
 
 .tfm-detalhe-related-grid {

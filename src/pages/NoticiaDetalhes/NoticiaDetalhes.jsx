@@ -7,6 +7,7 @@ import {
   formatDate,
   nomeCategoria,
   mapaCategorias,
+  mapearNoticia,
 } from "../../utils/format";
 import Img from "../../components/Img/Img";
 import NewsCard from "../../components/NewsCard/NewsCard";
@@ -40,14 +41,7 @@ export default function NoticiaDetalhes() {
       (noticias.data || [])
         .filter((n) => String(pick(n, ["id", "_id"])) !== String(id))
         .slice(0, 3)
-        .map((n) => ({
-          id: pick(n, ["id", "_id"]),
-          titulo: pick(n, ["titulo", "nome"], ""),
-          resumo: pick(n, ["resumo", "descricaoCurta", "subtitulo"], ""),
-          categoria: nomeCategoria(n, catMap),
-          imagem: pickImagem(n),
-          data: formatDate(pick(n, ["dataPublicacao", "createdAt", "data"], "")),
-        })),
+        .map((n) => mapearNoticia(n, catMap)),
     [noticias.data, id, catMap]
   );
 
@@ -150,7 +144,7 @@ export default function NoticiaDetalhes() {
             ← Voltar para notícias
           </Link>
 
-          <span className="tfm-detalhe-tag">{categoria}</span>
+          <span className="tfm-tag tfm-detalhe-tag">{categoria}</span>
 
           <h1 className="tfm-detalhe-title">{titulo}</h1>
 
@@ -214,7 +208,7 @@ export default function NoticiaDetalhes() {
           <div className="tfm-detalhe-related-inner">
             <div className="tfm-detalhe-related-header">
               <h2 className="tfm-detalhe-related-title">Continue lendo</h2>
-              <Link to="/noticias" className="tfm-detalhe-related-link">
+              <Link to="/noticias" className="tfm-see-all">
                 Ver todas →
               </Link>
             </div>

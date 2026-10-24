@@ -1,334 +1,126 @@
 /* --------------------------------------------------------------------------
-   Cards de notícia
+   Notícia — lead, row e card
    --------------------------------------------------------------------------
-   Acabamento editorial: raio pequeno, borda de 1px, sem sombra em repouso.
-   O que muda no hover é a imagem (zoom discreto) e a borda — o card não
-   levanta nem cresce, porque numa grade isso desalinha a linha inteira.
+   Sem moldura. O hover não mexe no layout: aproxima a foto e acende o título
+   em vermelho-escuro. Tamanho da foto fixado por proporção, então imagem
+   vertical, quadrada ou 4K entra no mesmo espaço.
    -------------------------------------------------------------------------- */
 
-.tfm-news-card {
+.tfm-news {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tfm-space-4);
+  min-width: 0;
+  color: var(--tfm-light-text);
+  text-decoration: none;
+}
+
+.tfm-news:hover {
+  color: var(--tfm-light-text);
+  text-decoration: none;
+}
+
+.tfm-news-foto {
   position: relative;
-  display: block;
-  cursor: pointer;
-  background: var(--tfm-light-surface);
-  border: 1px solid var(--tfm-light-border);
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
   border-radius: var(--tfm-radius-md);
+  background: #e9e9ea;
   overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  height: 100%;
-  transition: border-color var(--tfm-fast), box-shadow var(--tfm-fast);
 }
 
-.tfm-news-card:hover {
-  color: inherit;
-  text-decoration: none;
-  border-color: rgba(8, 8, 8, 0.26);
-  box-shadow: var(--tfm-shadow-soft);
+.tfm-news-foto img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* O zoom vive no <img> interno, dentro do wrapper com overflow hidden que o
-   componente Img já cria. */
-.tfm-news-card img {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tfm-news-card:hover img {
+.tfm-news:hover .tfm-news-foto img:not(.tfm-img-vazia-logo) {
   transform: scale(1.045);
 }
 
-.tfm-news-card-vertical {
+.tfm-news-corpo {
   display: flex;
   flex-direction: column;
+  gap: var(--tfm-space-2);
+  min-width: 0;
 }
 
-/* Altura fixa: nenhuma foto cadastrada altera o tamanho do card. */
-.tfm-news-card-img {
-  width: 100%;
-  height: 208px;
-  flex-shrink: 0;
-  background: #e6e6e6;
-}
-
-.tfm-news-card-body {
-  padding: var(--tfm-space-5);
+.tfm-news-meta {
   display: flex;
-  flex-direction: column;
-  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
 
-.tfm-news-card-compact .tfm-news-card-body {
-  padding: var(--tfm-space-4) var(--tfm-space-4) var(--tfm-space-5);
+.tfm-news-meta-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #9a9a9a;
 }
 
-/* ---- Etiquetas -------------------------------------------------------- */
-.tfm-news-tag {
-  align-self: flex-start;
-  display: inline-block;
-  background: var(--tfm-red);
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: var(--tfm-radius-sm);
-  font-family: var(--tfm-font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* Versão sem caixa, para a coluna lateral: ali cinco etiquetas vermelhas
-   empilhadas competiriam com a manchete principal. */
-.tfm-news-kicker {
-  font-family: var(--tfm-font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tfm-red-dark);
-}
-
-/* ---- Texto ------------------------------------------------------------ */
-.tfm-news-card-title {
+.tfm-news-titulo {
   font-family: var(--tfm-font-display);
-  margin: var(--tfm-space-3) 0 0;
-  font-size: 1.125rem;
+  font-size: var(--tfm-text-lg);
   font-weight: 700;
   line-height: 1.22;
-  letter-spacing: var(--tfm-tracking-tight);
-  color: var(--tfm-light-text);
-}
-
-.tfm-news-card-resumo {
-  color: var(--tfm-light-text-secondary);
-  font-size: var(--tfm-text-sm);
-  line-height: 1.55;
-  margin: var(--tfm-space-2) 0 0;
-}
-
-.tfm-news-card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--tfm-space-3);
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-xs);
-  color: var(--tfm-light-text-muted);
-  margin-top: auto;
-  padding-top: var(--tfm-space-4);
-}
-
-.tfm-news-card-cta {
-  color: var(--tfm-red-dark);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.tfm-news-card-date {
-  font-size: var(--tfm-text-xs);
-  color: var(--tfm-light-text-muted);
-}
-
-/* ---- Manchete em duas colunas ---------------------------------------- */
-.tfm-news-card-featured {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-}
-
-.tfm-news-card-featured .tfm-news-card-img {
-  height: 100%;
-  min-height: clamp(300px, 28vw, 460px);
-}
-
-.tfm-news-card-featured-body {
-  padding: clamp(24px, 2.6vw, 48px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.tfm-news-card-featured-title {
-  font-family: var(--tfm-font-display);
-  font-size: clamp(1.75rem, 1.1rem + 2vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: var(--tfm-tracking-tight);
-  margin: var(--tfm-space-4) 0 0;
-  color: var(--tfm-light-text);
-  text-wrap: balance;
-}
-
-.tfm-news-card-featured .tfm-news-card-resumo {
-  font-size: var(--tfm-text-base);
-  line-height: var(--tfm-leading-body);
-  max-width: 52ch;
-  margin-top: var(--tfm-space-4);
-}
-
-.tfm-news-card-featured .tfm-news-card-meta {
-  font-size: var(--tfm-text-sm);
-  margin-top: var(--tfm-space-6);
-  justify-content: flex-start;
-  gap: var(--tfm-space-5);
-  padding-top: 0;
-}
-
-/* ---- Manchete com texto sobre a foto --------------------------------- */
-.tfm-news-card-overlay {
-  display: block;
-  background: var(--tfm-ink-1);
-  border-color: rgba(255, 255, 255, 0.08);
-  min-height: clamp(360px, 46vw, 560px);
-}
-
-.tfm-news-card-overlay:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: none;
-}
-
-.tfm-news-card-overlay-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--tfm-ink-2);
-}
-
-/* Duas paradas de degradê. Só o suficiente para o texto ter contraste — não
-   é um véu sobre a foto inteira. */
-.tfm-news-card-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 8, 8, 0.08) 0%,
-    rgba(8, 8, 8, 0.42) 42%,
-    rgba(8, 8, 8, 0.82) 74%,
-    rgba(8, 8, 8, 0.97) 100%
-  );
-  pointer-events: none;
-}
-
-.tfm-news-card-overlay-body {
-  position: relative;
-  height: 100%;
-  min-height: inherit;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(22px, 2.4vw, 40px);
-}
-
-.tfm-news-card-overlay-title {
-  font-family: var(--tfm-font-display);
-  font-size: clamp(1.5rem, 1rem + 1.9vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: var(--tfm-tracking-tight);
-  color: var(--tfm-white);
-  margin: var(--tfm-space-4) 0 0;
-  text-wrap: balance;
-}
-
-.tfm-news-card-overlay-resumo {
-  color: rgba(255, 255, 255, 0.82);
-  font-size: var(--tfm-text-base);
-  line-height: 1.55;
-  max-width: 56ch;
-  margin: var(--tfm-space-3) 0 0;
-}
-
-.tfm-news-card-meta-dark {
-  color: rgba(255, 255, 255, 0.62);
-  justify-content: flex-start;
-  gap: var(--tfm-space-5);
-  padding-top: var(--tfm-space-5);
-}
-
-.tfm-news-card-meta-dark .tfm-news-card-cta {
-  color: var(--tfm-red-bright);
-}
-
-/* ---- Linha compacta com miniatura ------------------------------------ */
-.tfm-news-card-list {
-  display: grid;
-  grid-template-columns: 104px 1fr;
-  gap: var(--tfm-space-4);
-  align-items: stretch;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--tfm-light-border);
-  border-radius: 0;
-  padding: 0 0 var(--tfm-space-4);
-  height: auto;
-}
-
-.tfm-news-card-list:hover {
-  box-shadow: none;
-  border-color: var(--tfm-light-border);
-}
-
-.tfm-news-card-list:hover .tfm-news-card-list-title {
-  color: var(--tfm-red-dark);
-}
-
-.tfm-news-card-list-img {
-  width: 104px;
-  height: 78px;
-  flex-shrink: 0;
-  border-radius: var(--tfm-radius-sm);
-  background: #e6e6e6;
-  overflow: hidden;
-}
-
-.tfm-news-card-list-body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.tfm-news-card-list-title {
-  font-family: var(--tfm-font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: var(--tfm-tracking-tight);
-  color: var(--tfm-light-text);
+  letter-spacing: -0.02em;
+  color: inherit;
   margin: 0;
   transition: color var(--tfm-fast);
 }
 
-.tfm-news-card-list-body .tfm-news-card-date {
-  margin-top: auto;
+.tfm-news:hover .tfm-news-titulo {
+  color: var(--tfm-red-dark);
 }
 
-/* ---- Responsivo ------------------------------------------------------- */
-@media (max-width: 860px) {
-  .tfm-news-card-featured {
-    grid-template-columns: 1fr;
-  }
-
-  .tfm-news-card-featured .tfm-news-card-img {
-    height: 230px;
-    min-height: 0;
-  }
+.tfm-news-resumo {
+  font-size: var(--tfm-text-md);
+  line-height: 1.5;
+  color: var(--tfm-light-text-secondary);
+  margin: 0;
 }
 
-@media (max-width: 620px) {
-  .tfm-news-card-img {
-    height: 190px;
-  }
+/* ---- Manchete ----------------------------------------------------------- */
+.tfm-news--lead {
+  gap: var(--tfm-space-5);
+}
 
-  .tfm-news-card-overlay {
-    min-height: 420px;
-  }
+.tfm-news--lead .tfm-news-corpo {
+  gap: var(--tfm-space-3);
+}
 
-  .tfm-news-card-list {
-    grid-template-columns: 88px 1fr;
-  }
+.tfm-news--lead .tfm-news-titulo {
+  font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-wrap: balance;
+}
 
-  .tfm-news-card-list-img {
-    width: 88px;
-    height: 66px;
-  }
+.tfm-news--lead .tfm-news-resumo {
+  font-size: var(--tfm-text-base);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* ---- Linha da coluna lateral ------------------------------------------- */
+.tfm-news--row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(96px, 9vw, 128px);
+  gap: var(--tfm-space-4);
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid var(--tfm-light-border);
+}
+
+.tfm-news--row .tfm-news-foto {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--tfm-radius-sm);
+}
+
+.tfm-news--row .tfm-news-titulo {
+  font-size: var(--tfm-text-base);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }

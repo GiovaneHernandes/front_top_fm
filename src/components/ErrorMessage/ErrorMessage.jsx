@@ -11,6 +11,7 @@ export default function ErrorMessage({
         border: "1px solid " + (light ? "var(--tfm-light-border)" : "var(--tfm-border-soft)"),
         borderRadius: "var(--tfm-radius-lg)",
         padding: 24,
+        fontSize: "var(--tfm-text-md)",
         color: light ? "var(--tfm-light-text-secondary)" : "var(--tfm-text-secondary)",
         display: "flex",
         alignItems: "center",
@@ -21,16 +22,21 @@ export default function ErrorMessage({
     >
       <span>{message}</span>
       {onRetry && (
+        // Mesmo botão do resto do site: raio médio, caixa alta, 700.
         <button
           type="button"
           onClick={onRetry}
           style={{
+            minHeight: 40,
+            padding: "0 18px",
             background: "var(--tfm-red)",
             color: "#fff",
             border: "none",
-            borderRadius: "var(--tfm-radius-pill)",
-            padding: "8px 18px",
+            borderRadius: "var(--tfm-radius-md)",
+            fontSize: "var(--tfm-text-xs)",
             fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
             cursor: "pointer",
           }}
         >

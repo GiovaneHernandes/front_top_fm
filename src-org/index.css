@@ -1,0 +1,288 @@
+:root {
+  /* ---- Cor -------------------------------------------------------------
+     Paleta neutra. O preto anterior (#0a0806) tinha viés quente e puxava
+     para o marrom quando ampliado em faixas grandes. Agora a escala é
+     acromática — só preto, grafite e branco — e a única cor com temperatura
+     é o vermelho da marca.
+     Regra da casa: vermelho significa "no ar" / destaque editorial.
+     Amarelo é reservado a número e palavra-chave sobre fundo escuro. */
+  --tfm-black: #080808;
+  --tfm-ink-1: #0d0d0d;
+  --tfm-ink-2: #111111;
+  --tfm-ink-3: #161616;
+  --tfm-ink-4: #1e1e1e;
+  --tfm-white: #ffffff;
+
+  --tfm-red: #ed2d39;
+  --tfm-red-bright: #ff4450;
+  --tfm-red-dark: #c31f2a;
+  --tfm-red-soft: rgba(237, 45, 57, 0.14);
+
+  --tfm-gold: #fff200;
+  --tfm-gold-dark: #d4c800;
+  --tfm-gold-ink: #6f6600;
+
+  /* Aliases mantidos: componentes antigos ainda referenciam estes nomes. */
+  --tfm-surface-2: var(--tfm-ink-2);
+  --tfm-surface-3: var(--tfm-ink-4);
+
+  --tfm-text-primary: #f6f6f6;
+  --tfm-text-secondary: #b9b9b9;
+  --tfm-text-muted: #858585;
+
+  --tfm-border-soft: rgba(255, 255, 255, 0.09);
+  --tfm-border-strong: rgba(255, 255, 255, 0.22);
+
+  --tfm-light-bg: #f4f4f5;
+  --tfm-light-surface: #ffffff;
+  --tfm-light-border: rgba(8, 8, 8, 0.12);
+  --tfm-light-text: #0d0d0d;
+  --tfm-light-text-secondary: #474747;
+  --tfm-light-text-muted: #767676;
+
+  /* ---- Tipografia ------------------------------------------------------
+     Archivo no display: grotesca de traço largo, com peso de sinalização.
+     Plex Sans no texto corrido. Plex Mono só para número: frequência,
+     horário, grade — número em mono não dança quando atualiza. */
+  --tfm-font-display: "Archivo", system-ui, sans-serif;
+  --tfm-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --tfm-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --tfm-text-xs: 0.75rem;
+  --tfm-text-sm: 0.8125rem;
+  --tfm-text-base: 1.0625rem;
+  --tfm-text-lg: 1.1875rem;
+  --tfm-display-xs: 1.375rem;
+  --tfm-display-sm: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --tfm-display-md: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+  --tfm-display-lg: clamp(2.75rem, 1.3rem + 6.4vw, 6rem);
+
+  --tfm-tracking-tight: -0.025em;
+  --tfm-tracking-wide: 0.09em;
+  --tfm-leading-tight: 1.05;
+  --tfm-leading-body: 1.65;
+
+  /* ---- Espaço ---------------------------------------------------------- */
+  --tfm-space-1: 4px;
+  --tfm-space-2: 8px;
+  --tfm-space-3: 12px;
+  --tfm-space-4: 16px;
+  --tfm-space-5: 24px;
+  --tfm-space-6: 32px;
+  --tfm-space-7: 48px;
+  --tfm-space-8: 64px;
+  --tfm-space-9: 96px;
+  --tfm-section-y: clamp(56px, 7vw, 112px);
+  --tfm-gutter: clamp(16px, 2.2vw, 30px);
+
+  --tfm-gap-sm: var(--tfm-space-4);
+  --tfm-gap-md: var(--tfm-space-5);
+  --tfm-gap-lg: var(--tfm-space-7);
+
+  /* Raio pequeno e escalonado — acabamento editorial, não de template. */
+  --tfm-radius-sm: 3px;
+  --tfm-radius-md: 6px;
+  --tfm-radius-lg: 10px;
+  --tfm-radius-pill: 999px;
+
+  --tfm-maxw: 1640px;
+  --tfm-measure: 66ch;
+
+  --tfm-fast: 0.18s ease;
+  --tfm-med: 0.3s ease;
+  --tfm-shadow-soft: 0 1px 2px rgba(8, 8, 8, 0.05), 0 10px 26px rgba(8, 8, 8, 0.08);
+  --tfm-shadow-red: 0 6px 18px rgba(237, 45, 57, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tfm-black);
+  color: var(--tfm-text-primary);
+  font-family: var(--tfm-font-body);
+  font-size: var(--tfm-text-base);
+  line-height: var(--tfm-leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--tfm-font-display);
+  line-height: var(--tfm-leading-tight);
+  letter-spacing: var(--tfm-tracking-tight);
+  text-wrap: balance;
+  margin: 0;
+}
+
+a {
+  color: var(--tfm-red);
+  text-decoration: none;
+  transition: color var(--tfm-fast);
+}
+
+a:hover {
+  color: var(--tfm-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tfm-gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--tfm-red);
+  color: #fff;
+}
+
+/* Números — frequência, horário, grade — sempre em mono tabular. */
+.tfm-num {
+  font-family: var(--tfm-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.tfm-prose {
+  max-width: var(--tfm-measure);
+}
+
+/* ---- Corte de texto --------------------------------------------------
+   Utilitários usados pelos cards. Sem eles, uma manchete longa empurra o
+   card e a linha da grade perde o alinhamento. */
+.tfm-clamp-1,
+.tfm-clamp-2,
+.tfm-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tfm-clamp-1 {
+  -webkit-line-clamp: 1;
+}
+.tfm-clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.tfm-clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+@keyframes tfm-live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(237, 45, 57, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0);
+  }
+}
+
+@keyframes tfm-onair-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(237, 45, 57, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0);
+  }
+}
+
+/* ---- Entrada na viewport ---------------------------------------------
+   Aplicado pelo componente <Reveal>, que só liga a classe quando o bloco
+   entra em cena. Transform + opacity, as duas propriedades que o navegador
+   anima sem recalcular layout. */
+.tfm-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--tfm-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.tfm-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ---- Título de seção -------------------------------------------------
+   O único ornamento do site é a régua de dial: as marcas de sintonia de um
+   rádio analógico, com traço alto a cada cinco. Vem do objeto que o site
+   trata, e não de um gradiente decorativo. */
+.tfm-section-title {
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  margin: 0;
+  color: var(--tfm-light-text);
+}
+
+.tfm-section-title-dark {
+  color: var(--tfm-text-primary);
+}
+
+.tfm-eyebrow {
+  display: block;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-red);
+  margin-bottom: var(--tfm-space-3);
+}
+
+.tfm-dial-rule {
+  height: 14px;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 5px, 100% 12px;
+  background-position: left bottom, left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-light-text-secondary);
+  opacity: 0.65;
+}
+
+.tfm-dial-rule-dark {
+  color: var(--tfm-text-secondary);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .tfm-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

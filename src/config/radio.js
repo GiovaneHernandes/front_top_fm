@@ -1,6 +1,22 @@
-// URL do stream de áudio ao vivo. Centralizada aqui para não reiniciar
-// o player quando outras partes do app (ex: dados do programa) atualizam.
-export const RADIO_STREAM_URL = "COLOCAR_URL_DO_STREAM_AQUI";
+/* ---------------------------------------------------------------------------
+   Stream ao vivo
+   ---------------------------------------------------------------------------
+   Cole aqui o endereço direto do áudio — o que termina em .mp3, .aac, /stream,
+   /live ou /;  NÃO a página do player (socialradio.com.br/..., por exemplo),
+   que é HTML e o <audio> não consegue tocar.
+
+   Precisa ser https://. Como o site é servido por HTTPS, um endereço http://
+   é bloqueado pelo navegador antes de qualquer requisição; o player avisa na
+   tela quando detecta esse caso.
+
+   Como descobrir: abra a página onde a rádio toca, F12 → aba Network → filtro
+   "Media", dê play. A requisição que aparecer e ficar crescendo é o stream;
+   clique com o botão direito → Copy → Copy link address.
+
+   Centralizada aqui para o player não reiniciar quando outras partes do app
+   (ex: dados do programa no ar) atualizam.
+   --------------------------------------------------------------------------- */
+export const RADIO_STREAM_URL = "https://streema.com/radios/Radio_Tupi_FM_101.3/";
 
 export const CONTATOS_COMERCIAL = [
   { nome: "Amélia", tel: "5514996207325", telFormatado: "(14) 99620-7325" },
@@ -33,55 +49,9 @@ export const DIAS_SEMANA = [
 
 export const DIAS_CURTO = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
-/* ---------------------------------------------------------------------------
-   Redes sociais
-   ---------------------------------------------------------------------------
-   Preencha as URLs abaixo quando os perfis estiverem confirmados. O componente
-   SocialBand ignora qualquer entrada com href vazio, então nada aparece
-   quebrado no ar enquanto isso — basta colar o endereço aqui para o card
-   surgir na faixa.
-   --------------------------------------------------------------------------- */
-export const TIKTOK_URL = "";
-export const YOUTUBE_URL = "";
+// WhatsApp do estúdio. Preencha para o botão aparecer no rodapé — vazio, o
+// rodapé mostra só o Instagram (antes havia um número fictício no ar).
 export const WHATSAPP_URL = "";
-
-export const REDES_SOCIAIS = [
-  {
-    id: "instagram",
-    nome: "Instagram",
-    handle: "@topfmbauru",
-    descricao: "Bastidores, flashes e promoções",
-    href: INSTAGRAM_URL,
-  },
-  {
-    id: "tiktok",
-    nome: "TikTok",
-    handle: "@topfmbauru",
-    descricao: "Os melhores momentos do estúdio",
-    href: TIKTOK_URL,
-  },
-  {
-    id: "youtube",
-    nome: "YouTube",
-    handle: "Top FM Bauru",
-    descricao: "Entrevistas e programas na íntegra",
-    href: YOUTUBE_URL,
-  },
-  {
-    id: "whatsapp",
-    nome: "WhatsApp",
-    handle: "Fale com o estúdio",
-    descricao: "Peça sua música e mande recado",
-    href: WHATSAPP_URL,
-  },
-  {
-    id: "site",
-    nome: "Site oficial",
-    handle: "topfmbauru.com.br",
-    descricao: "Tudo da Top FM em um lugar só",
-    href: SITE_URL,
-  },
-];
 
 /* ---------------------------------------------------------------------------
    Promoção / campanha da home

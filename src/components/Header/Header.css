@@ -1,6 +1,5 @@
-/* A barra ocupa a largura toda e carrega o fundo; o miolo é que fica limitado
-   a --tfm-maxw. Antes o max-width estava no próprio elemento com background,
-   então acima de 1320px a barra encolhia e só o centro ficava preenchido. */
+/* A barra ocupa a largura toda e carrega o fundo; o miolo fica limitado a
+   --tfm-maxw. */
 .tfm-header {
   position: sticky;
   top: 0;
@@ -12,7 +11,7 @@
 }
 
 .tfm-header--scrolled {
-  border-bottom-color: rgba(255, 0, 0, 0.5);
+  border-bottom-color: rgba(237, 45, 57, 0.5);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
 }
 
@@ -28,9 +27,15 @@
 
 .tfm-header-brand {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 12px;
   color: var(--tfm-white);
+}
+
+.tfm-header-brand:hover {
+  color: var(--tfm-white);
+  text-decoration: none;
 }
 
 .tfm-header-logo {
@@ -42,8 +47,9 @@
 
 .tfm-header-wordmark {
   display: flex;
+  white-space: nowrap;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   line-height: 1;
 }
 
@@ -54,60 +60,45 @@
   letter-spacing: -0.01em;
 }
 
-/* A frequência é o que identifica uma emissora — vale como âncora tipográfica
-   em vez de um subtítulo genérico. Numerais tabulares para não dançar. */
+/* Frequência em mono, como todo número do site. */
 .tfm-header-dial {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   color: var(--tfm-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .tfm-header-dial em {
   font-style: normal;
-  font-size: 9px;
-  letter-spacing: 0.1em;
 }
 
 .tfm-header-nav-desktop {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: clamp(16px, 1.8vw, 28px);
 }
 
+/* Rota ativa sem linha nenhuma: quem marca onde você está é a cor.
+   Antes apareciam duas linhas ao clicar — a barra vermelha do ::after e,
+   por baixo dela, o sublinhado global de a:hover (index.css). As duas
+   saíram; o link ativo fica branco e os outros, em branco a 62%. */
 .tfm-header-nav-desktop a {
-  position: relative;
-  color: var(--tfm-text-secondary);
+  color: rgba(255, 255, 255, 0.62);
   text-transform: uppercase;
-  font-size: 12px;
+  font-size: var(--tfm-text-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   padding: 4px 0;
+  white-space: nowrap;
   transition: color var(--tfm-fast);
-}
-
-.tfm-header-nav-desktop a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--tfm-red);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--tfm-fast);
 }
 
 .tfm-header-nav-desktop a:hover,
 .tfm-header-nav-desktop a.active {
   color: var(--tfm-white);
-}
-
-.tfm-header-nav-desktop a:hover::after,
-.tfm-header-nav-desktop a.active::after {
-  transform: scaleX(1);
+  text-decoration: none;
 }
 
 /* Luz de estúdio: apagada enquanto ninguém está ouvindo, acesa quando o
@@ -120,8 +111,8 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--tfm-white);
   padding: 11px 20px;
-  border-radius: 6px;
-  font-size: 12px;
+  border-radius: var(--tfm-radius-md);
+  font-size: var(--tfm-text-xs);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -174,12 +165,12 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
-  border-radius: 6px;
+  border-radius: var(--tfm-radius-md);
   cursor: pointer;
 }
 
@@ -201,18 +192,22 @@
   margin-bottom: 20px;
 }
 
+/* Mesma regra do desktop: ativo em branco, sem linha embaixo do texto. O
+   filete entre os itens é separador da lista, não marca de seleção. */
 .tfm-header-mobile-link {
   font-family: var(--tfm-font-display);
   font-size: 22px;
   font-weight: 700;
   padding: 16px 4px;
   border-bottom: 1px solid var(--tfm-border-soft);
-  color: #fff;
+  color: rgba(255, 255, 255, 0.62);
   text-transform: uppercase;
 }
 
+.tfm-header-mobile-link:hover,
 .tfm-header-mobile-link.active {
-  color: var(--tfm-red);
+  color: var(--tfm-white);
+  text-decoration: none;
 }
 
 :where(.tfm-header, .tfm-header-mobile-menu) a:focus-visible,
@@ -221,7 +216,8 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 900px) {
+/* Marca + 7 links + botão pedem ~1050px. Abaixo disso, menu. */
+@media (max-width: 1080px) {
   .tfm-header-inner {
     padding: 12px 20px;
   }
@@ -237,8 +233,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tfm-ao-vivo-dot,
-  .tfm-header-nav-desktop a::after {
+  .tfm-ao-vivo-dot {
     animation: none;
     transition: none;
   }

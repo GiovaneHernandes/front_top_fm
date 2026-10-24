@@ -1,0 +1,248 @@
+/* ==========================================================================
+   COLUNISTAS
+   ==========================================================================
+   Retrato em círculo, nome em destaque e a coluna mais recente logo abaixo.
+   O círculo é o único elemento redondo da página de Notícias — é o que
+   separa "pessoa" de "matéria" num relance.
+   ========================================================================== */
+
+.tfm-col-setas {
+  display: flex;
+  gap: var(--tfm-space-2);
+}
+
+.tfm-col-setas button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--tfm-light-text);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tfm-light-text);
+  cursor: pointer;
+  transition: background var(--tfm-fast), color var(--tfm-fast),
+    opacity var(--tfm-fast);
+}
+
+.tfm-col-setas button:hover:not(:disabled) {
+  background: var(--tfm-light-text);
+  color: var(--tfm-light-bg);
+}
+
+.tfm-col-setas button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ---- Trilho --------------------------------------------------------------
+   Três cards por vista no desktop, separados por filete vertical. Scroll
+   nativo com snap: nenhuma biblioteca de carrossel, e o gesto do celular
+   funciona de graça. */
+.tfm-col-trilho {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2px) / 3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--tfm-light-border);
+}
+
+.tfm-col-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.tfm-col-card {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--tfm-space-5);
+  padding: var(--tfm-space-6) var(--tfm-space-5);
+  border-right: 1px solid var(--tfm-light-border);
+  min-width: 0;
+}
+
+.tfm-col-card:last-child {
+  border-right: none;
+}
+
+/* ---- Retrato -------------------------------------------------------------- */
+.tfm-col-foto {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--tfm-ink-2);
+  flex-shrink: 0;
+}
+
+.tfm-col-foto-img {
+  width: 100%;
+  height: 100%;
+}
+
+.tfm-col-foto-img img {
+  filter: grayscale(0.15);
+  transition: filter var(--tfm-med), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-col-card:hover .tfm-col-foto-img img {
+  filter: none;
+  transform: scale(1.05);
+}
+
+.tfm-col-iniciais {
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--tfm-font-display);
+  font-size: 2.25rem;
+  color: var(--tfm-white);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Texto ---------------------------------------------------------------- */
+.tfm-col-corpo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tfm-col-nome {
+  font-family: var(--tfm-font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--tfm-light-text);
+  margin: var(--tfm-space-2) 0 var(--tfm-space-3);
+}
+
+.tfm-col-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-col-coluna:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-col-coluna-titulo {
+  font-family: var(--tfm-font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: var(--tfm-light-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-col-coluna:hover .tfm-col-coluna-titulo {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-col-coluna-resumo {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.5;
+  color: var(--tfm-light-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tfm-col-coluna-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--tfm-space-4);
+  margin-top: var(--tfm-space-2);
+  font-family: var(--tfm-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--tfm-light-text-muted);
+}
+
+/* nowrap nos dois pedaços: em coluna estreita o rodapé desce inteiro para a
+   linha de baixo, em vez de quebrar "Ler / coluna" no meio. */
+.tfm-col-coluna-rodape > * {
+  white-space: nowrap;
+}
+
+.tfm-col-coluna-ler {
+  color: var(--tfm-red-dark);
+  font-weight: 600;
+}
+
+.tfm-col-embreve {
+  font-family: var(--tfm-font-body);
+  color: var(--tfm-light-text-muted);
+  margin: 0;
+}
+
+/* Sem coluna publicada, a bio ocupa o lugar do título da coluna. */
+.tfm-col-bio {
+  font-family: var(--tfm-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--tfm-light-text-secondary);
+  margin: 0;
+}
+
+.tfm-col-social {
+  margin-top: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tfm-red-dark);
+}
+
+.tfm-col-social:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Responsivo ----------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .tfm-col-trilho {
+    grid-auto-columns: calc((100% - 1px) / 2);
+  }
+}
+
+@media (max-width: 680px) {
+  .tfm-col-trilho {
+    grid-auto-columns: 86%;
+  }
+
+  .tfm-col-card {
+    grid-template-columns: 76px 1fr;
+    gap: var(--tfm-space-4);
+    padding: var(--tfm-space-5) var(--tfm-space-4);
+  }
+
+  .tfm-col-foto {
+    width: 76px;
+    height: 76px;
+  }
+
+  .tfm-col-iniciais {
+    font-size: 1.5rem;
+  }
+
+  .tfm-col-nome {
+    font-size: 1.25rem;
+  }
+}

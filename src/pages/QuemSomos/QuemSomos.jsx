@@ -9,7 +9,7 @@ export default function QuemSomos() {
         <div className="tfm-page-hero-inner">
           <span className="tfm-page-hero-eyebrow">Institucional</span>
           <h1 className="tfm-page-hero-title">Quem somos</h1>
-          <p className="tfm-page-hero-subtitle">Você em primeiro lugar</p>
+          <p className="tfm-page-hero-lead">Você em primeiro lugar.</p>
         </div>
       </section>
 

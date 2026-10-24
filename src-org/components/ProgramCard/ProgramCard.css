@@ -1,0 +1,103 @@
+/* --------------------------------------------------------------------------
+   Card de programa
+   --------------------------------------------------------------------------
+   Proporção fixa 4/5 (retrato). Todo o conteúdo é sobreposto ao rodapé da
+   foto, então a altura do card depende só da largura da coluna — nunca do
+   texto cadastrado nem do tamanho do arquivo de imagem.
+   -------------------------------------------------------------------------- */
+
+.tfm-program-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--tfm-radius-lg);
+  overflow: hidden;
+  background: var(--tfm-ink-2);
+  border: 1px solid var(--tfm-border-soft);
+  isolation: isolate;
+  transition: border-color var(--tfm-med);
+}
+
+.tfm-program-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.tfm-program-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--tfm-ink-3) url("/placeholder-programa.jpg") center/cover no-repeat;
+}
+
+.tfm-program-card-img img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-program-card:hover .tfm-program-card-img img {
+  transform: scale(1.06);
+}
+
+.tfm-program-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0) 26%,
+    rgba(8, 8, 8, 0.42) 48%,
+    rgba(8, 8, 8, 0.86) 72%,
+    rgba(8, 8, 8, 0.98) 100%
+  );
+  pointer-events: none;
+}
+
+.tfm-program-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--tfm-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tfm-program-card-title {
+  font-family: var(--tfm-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+.tfm-program-card-apresentador {
+  color: var(--tfm-red-bright);
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  margin: 2px 0 0;
+}
+
+.tfm-program-card-horario {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--tfm-text-xs);
+  margin: 2px 0 0;
+}
+
+.tfm-program-card-descricao {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.45;
+  margin: var(--tfm-space-2) 0 0;
+}
+
+@media (max-width: 620px) {
+  .tfm-program-card-body {
+    padding: var(--tfm-space-4);
+  }
+
+  .tfm-program-card-title {
+    font-size: 1.125rem;
+  }
+}

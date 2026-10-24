@@ -1,302 +1,261 @@
 /* ==========================================================================
-   CABEÇALHO DE PÁGINA (compartilhado)
-   ==========================================================================
-   Esta classe é usada por Notícias, Programas, Programação, Equipe, Quem
-   Somos e Contato. Saiu a foto de microfone com o título centralizado por
-   cima: era sempre a mesma imagem, não dizia nada sobre a página e roubava
-   a primeira dobra de quem veio ler.
-
-   No lugar entra uma tarja editorial — grafite neutro, grade fina de estúdio,
-   título alinhado à esquerda na mesma sarjeta do resto do site e a régua de
-   dial fechando embaixo. É o mesmo vocabulário da home.
-   ========================================================================== */
-
-.tfm-page-hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    var(--tfm-ink-1) 0%,
-    var(--tfm-ink-2) 60%,
-    var(--tfm-black) 100%
-  );
-  padding: clamp(40px, 5.5vw, 76px) var(--tfm-gutter) clamp(32px, 4vw, 52px);
-  text-align: left;
-  border-bottom: 1px solid var(--tfm-border-soft);
-}
-
-.tfm-page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      ellipse 40% 70% at 6% 0%,
-      rgba(237, 45, 57, 0.14),
-      transparent 70%
-    ),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: auto, 52px 52px;
-  pointer-events: none;
-}
-
-/* Régua de dial encostada na base da tarja. */
-.tfm-page-hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 12px;
-  background-image:
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
-  background-size: 100% 4px, 100% 10px;
-  background-position: left bottom;
-  background-repeat: repeat-x;
-  color: var(--tfm-text-secondary);
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.tfm-page-hero > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Vale tanto para as páginas que têm o wrapper quanto para as que ainda
-   colocam o <h1> direto dentro da seção. */
-.tfm-page-hero-inner,
-.tfm-page-hero-title {
-  max-width: var(--tfm-maxw);
-  margin: 0 auto;
-}
-
-.tfm-page-hero-eyebrow {
-  display: block;
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tfm-tracking-wide);
-  text-transform: uppercase;
-  color: var(--tfm-red-bright);
-  margin-bottom: var(--tfm-space-3);
-}
-
-.tfm-page-hero-title {
-  font-family: var(--tfm-font-display);
-  font-size: var(--tfm-display-md);
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  color: var(--tfm-white);
-  margin: 0;
-}
-
-.tfm-page-hero-lead {
-  color: var(--tfm-text-secondary);
-  font-size: var(--tfm-text-lg);
-  max-width: 56ch;
-  margin: var(--tfm-space-4) 0 0;
-}
-
-/* ==========================================================================
    PÁGINA DE NOTÍCIAS
+   ==========================================================================
+   Mesma voz tipográfica do resto do site (Archivo + Plex) — a serifa
+   Newsreader saiu. O cabeçalho .tfm-page-hero agora mora em index.css.
+   Ritmo de fundo: branco (destaques) → cinza-claro (últimas) → branco.
    ========================================================================== */
 
-.tfm-noticias-page {
-  background: var(--tfm-light-bg);
-  padding: var(--tfm-section-y) 0;
+.tfm-nw {
+  background: var(--tfm-light-surface);
+  color: var(--tfm-light-text);
 }
 
-.tfm-noticias-inner {
+.tfm-nw-inner {
   max-width: var(--tfm-maxw);
   margin: 0 auto;
   padding: 0 var(--tfm-gutter);
 }
 
-/* ---- Busca e filtros ----------------------------------------------------
-   Barra única, em linha no desktop e empilhada no celular. Campo e chips
-   com o mesmo raio pequeno do resto do site — os antigos eram pílulas com
-   degradê vermelho, o acabamento mais "template" que a página tinha. */
-.tfm-noticias-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--tfm-space-4);
-  padding-bottom: var(--tfm-space-5);
+/* ---- Filtros ----------------------------------------------------------- */
+.tfm-nw-barra {
+  background: var(--tfm-light-surface);
   border-bottom: 1px solid var(--tfm-light-border);
 }
 
-.tfm-noticias-busca {
+.tfm-nw-barra-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* Editorias numa linha só que rola de lado, em qualquer largura. */
+.tfm-nw-editorias {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: var(--tfm-space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tfm-nw-editorias::-webkit-scrollbar {
+  display: none;
+}
+
+.tfm-nw-busca {
+  flex: 1 1 240px;
+  max-width: 340px;
   position: relative;
   display: flex;
   align-items: center;
-  flex: 1 1 260px;
-  max-width: 380px;
 }
 
-.tfm-noticias-busca svg {
+.tfm-nw-busca svg {
   position: absolute;
-  left: 14px;
+  left: 13px;
   color: var(--tfm-light-text-muted);
   pointer-events: none;
 }
 
-.tfm-noticias-search {
+/* 16px: abaixo disso o Safari do iPhone dá zoom ao focar o campo. */
+.tfm-nw-busca input {
   width: 100%;
-  background: var(--tfm-light-surface);
-  border: 1px solid var(--tfm-light-border);
+  height: 40px;
+  padding: 0 14px 0 36px;
+  border: 1px solid rgba(8, 8, 8, 0.16);
   border-radius: var(--tfm-radius-md);
-  padding: 13px 16px 13px 42px;
-  color: var(--tfm-light-text);
+  background: var(--tfm-light-bg);
   font-family: inherit;
-  font-size: var(--tfm-text-sm);
-  transition: border-color var(--tfm-fast);
+  font-size: 1rem;
+  color: var(--tfm-light-text);
+  transition: border-color var(--tfm-fast), background var(--tfm-fast);
 }
 
-.tfm-noticias-search::placeholder {
-  color: var(--tfm-light-text-muted);
-}
-
-.tfm-noticias-search:focus {
+.tfm-nw-busca input:focus {
   outline: none;
   border-color: var(--tfm-light-text);
+  background: var(--tfm-light-surface);
 }
 
-.tfm-noticias-search:focus-visible {
+.tfm-nw-busca input:focus-visible {
   outline: 2px solid var(--tfm-red);
   outline-offset: 2px;
 }
 
-.tfm-noticias-filters {
-  display: flex;
-  gap: var(--tfm-space-2);
-  flex-wrap: wrap;
+/* ---- Seções ------------------------------------------------------------- */
+.tfm-nw-secao {
+  padding: var(--tfm-section-y) 0;
 }
 
-.tfm-noticias-filter-btn {
-  background: transparent;
-  border: 1px solid var(--tfm-light-border);
+/* Logo abaixo da barra de filtros, o primeiro bloco não precisa do respiro
+   cheio de seção. */
+.tfm-nw-secao--topo {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+.tfm-nw-secao--cinza {
+  background: var(--tfm-light-bg);
+}
+
+.tfm-nw-vazio {
+  margin: 0;
+  padding: var(--tfm-space-6) 0;
   color: var(--tfm-light-text-secondary);
-  padding: 9px 16px;
-  border-radius: var(--tfm-radius-sm);
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color var(--tfm-fast), color var(--tfm-fast),
-    background var(--tfm-fast);
 }
 
-.tfm-noticias-filter-btn:hover {
-  border-color: var(--tfm-light-text);
+/* ---- Últimas: linha do tempo -------------------------------------------
+   Mesmo desenho da grade de programação (WeeklySchedule): horário em mono
+   à esquerda, trilho com ponto no meio, conteúdo à direita. O ponto da
+   matéria mais recente é vermelho. O trilho é um traço só, na lista
+   inteira, e some aos poucos no fim — a lista continua em "Mais notícias". */
+.tfm-nw-ultimas-header {
+  margin-bottom: var(--tfm-space-4);
+}
+
+.tfm-nw-linha-tempo {
+  --tfm-tl-hora: 64px;
+  --tfm-tl-trilho: 20px;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tfm-nw-linha-tempo::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--tfm-tl-hora) + var(--tfm-space-4) + var(--tfm-tl-trilho) / 2 - 1px);
+  top: 27px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.14) 0 82%, transparent);
+  pointer-events: none;
+}
+
+.tfm-nw-tl-item {
+  display: grid;
+  grid-template-columns: var(--tfm-tl-hora) var(--tfm-tl-trilho) minmax(0, 1fr);
+  gap: var(--tfm-space-4);
   color: var(--tfm-light-text);
+  border-radius: var(--tfm-radius-md);
+  transition: background var(--tfm-fast);
 }
 
-.tfm-noticias-filter-btn.active {
+.tfm-nw-tl-item:hover {
+  background: rgba(8, 8, 8, 0.035);
+  color: var(--tfm-light-text);
+  text-decoration: none;
+}
+
+.tfm-nw-tl-hora {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 18px 0;
+  text-align: right;
+}
+
+.tfm-nw-tl-hora-principal {
+  font-size: var(--tfm-text-base);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tfm-nw-tl-hora-dia {
+  font-size: var(--tfm-text-xs);
+  line-height: 1.4;
+  color: var(--tfm-light-text-muted);
+  margin-top: 4px;
+}
+
+.tfm-nw-tl-trilho {
+  position: relative;
+}
+
+.tfm-nw-tl-ponto {
+  position: absolute;
+  left: calc(var(--tfm-tl-trilho) / 2 - 5px);
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tfm-light-bg);
+  border: 2px solid #8a8a8a;
+}
+
+.tfm-nw-tl-item.is-recente .tfm-nw-tl-ponto {
   background: var(--tfm-red);
   border-color: var(--tfm-red);
-  color: #fff;
 }
 
-/* ---- Contagem ----------------------------------------------------------- */
-.tfm-noticias-contagem {
+.tfm-nw-tl-corpo {
   display: flex;
-  align-items: center;
-  gap: var(--tfm-space-4);
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tfm-light-text-muted);
-  margin: var(--tfm-space-5) 0 var(--tfm-space-6);
-}
-
-.tfm-noticias-contagem .tfm-num {
-  color: var(--tfm-light-text);
-  font-weight: 600;
-}
-
-.tfm-noticias-limpar {
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: var(--tfm-red-dark);
-  font-weight: 600;
-  cursor: pointer;
-  border-bottom: 1px solid transparent;
-}
-
-.tfm-noticias-limpar:hover {
-  border-bottom-color: currentColor;
-}
-
-/* ---- Manchete ----------------------------------------------------------- */
-.tfm-noticias-destaque {
-  margin-bottom: var(--tfm-space-8);
-}
-
-/* ---- Divisor de seção ----------------------------------------------------
-   Título curto seguido da régua de dial ocupando o resto da linha. Separa a
-   manchete do resto sem abrir um vão vazio. */
-.tfm-noticias-sep {
-  display: flex;
-  align-items: baseline;
-  gap: var(--tfm-space-4);
-  margin-bottom: var(--tfm-space-6);
-}
-
-.tfm-noticias-sep-titulo {
-  font-family: var(--tfm-font-display);
-  font-size: var(--tfm-display-xs);
-  font-weight: 800;
-  letter-spacing: var(--tfm-tracking-tight);
-  text-transform: uppercase;
-  color: var(--tfm-light-text);
-  margin: 0;
-  white-space: nowrap;
-}
-
-.tfm-noticias-sep .tfm-dial-rule {
-  flex: 1;
+  flex-direction: column;
+  gap: 6px;
   min-width: 0;
+  padding: 16px 16px 18px 0;
+  border-bottom: 1px solid var(--tfm-light-border);
 }
 
-/* ---- Grade -------------------------------------------------------------- */
-.tfm-noticias-grid {
+.tfm-nw-tl-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-nw-tl-item:hover .tfm-nw-tl-titulo {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-nw-tl-resumo {
+  font-size: var(--tfm-text-md);
+  line-height: 1.5;
+  color: var(--tfm-light-text-secondary);
+}
+
+/* ---- Grade ---------------------------------------------------------------- */
+.tfm-nw-grade {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  grid-auto-rows: 1fr;
-  gap: var(--tfm-space-5);
-  align-items: stretch;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--tfm-space-7) var(--tfm-space-5);
 }
 
-/* O <Reveal> entra como camada extra entre a grade e o card; sem esticá-lo,
-   os cards da mesma linha param de casar a altura. */
-.tfm-noticias-grid > .tfm-reveal {
-  height: 100%;
+.tfm-nw-carregar {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 5vw, 64px);
 }
 
-@media (max-width: 620px) {
-  .tfm-noticias-busca {
+/* ---- Responsivo ------------------------------------------------------------ */
+@media (max-width: 760px) {
+  .tfm-nw-busca {
     max-width: none;
-    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .tfm-nw-linha-tempo {
+    --tfm-tl-hora: 52px;
+    --tfm-tl-trilho: 16px;
   }
 
-  .tfm-noticias-filters {
-    width: 100%;
+  .tfm-nw-tl-item {
+    gap: var(--tfm-space-3);
   }
 
-  .tfm-noticias-destaque {
-    margin-bottom: var(--tfm-space-7);
+  .tfm-nw-linha-tempo::before {
+    left: calc(var(--tfm-tl-hora) + var(--tfm-space-3) + var(--tfm-tl-trilho) / 2 - 1px);
+  }
+
+  .tfm-nw-tl-titulo {
+    font-size: var(--tfm-text-lg);
   }
 }

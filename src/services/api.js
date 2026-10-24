@@ -1,5 +1,4 @@
 import axios from "axios";
-import cors from "cors";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "https://2-24-71-73.sslip.io",

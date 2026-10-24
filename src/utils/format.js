@@ -156,3 +156,89 @@ export function mapaCategorias(lista) {
   });
   return mapa;
 }
+/* ---------------------------------------------------------------------------
+   Notícias — tempo relativo e mapeamento único
+   ---------------------------------------------------------------------------
+   Home, Notícias e Matéria mapeavam o mesmo objeto da API cada uma do seu
+   jeito. Agora as três usam mapearNoticia().
+   --------------------------------------------------------------------------- */
+
+// Data pura ("2026-08-12") é lida como data local: em UTC ela voltaria um dia.
+export function carimbo(raw) {
+  if (!raw) return { ts: 0, temHora: false };
+  const soData = String(raw).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (soData) {
+    const d = new Date(Number(soData[1]), Number(soData[2]) - 1, Number(soData[3]));
+    return { ts: Number.isNaN(d.getTime()) ? 0 : d.getTime(), temHora: false };
+  }
+  const d = new Date(raw);
+  return { ts: Number.isNaN(d.getTime()) ? 0 : d.getTime(), temHora: true };
+}
+
+const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+function diasAtras(ts) {
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const dia = new Date(ts);
+  dia.setHours(0, 0, 0, 0);
+  return Math.round((hoje.getTime() - dia.getTime()) / 86400000);
+}
+
+// "12 out"
+export function diaCurto(ts) {
+  if (!ts) return "";
+  const d = new Date(ts);
+  return d.getDate() + " " + MESES_CURTOS[d.getMonth()];
+}
+
+// Meta dos cards: "Agora há pouco", "Há 40 min", "Há 2 h", "Ontem",
+// "Há 3 dias" e, acima de uma semana, "10 out".
+export function quando({ ts, temHora }) {
+  if (!ts) return "";
+  if (temHora) {
+    const min = Math.floor((Date.now() - ts) / 60000);
+    if (min >= 0 && min < 5) return "Agora há pouco";
+    if (min >= 0 && min < 60) return "Há " + min + " min";
+    if (min >= 0 && min < 24 * 60) return "Há " + Math.floor(min / 60) + " h";
+  }
+  const dias = diasAtras(ts);
+  if (dias <= 0) return "Hoje";
+  if (dias === 1) return "Ontem";
+  if (dias < 7) return "Há " + dias + " dias";
+  return diaCurto(ts);
+}
+
+// Coluna de horário da linha do tempo: { hora: "14:32", dia: "Hoje" }.
+export function marcaTempo({ ts, temHora }) {
+  if (!ts) return { hora: "", dia: "" };
+  const d = new Date(ts);
+  const hora = temHora
+    ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0")
+    : "";
+  const dias = diasAtras(ts);
+  const dia = dias <= 0 ? "Hoje" : dias === 1 ? "Ontem" : diaCurto(ts);
+  return { hora, dia };
+}
+
+export function mapearNoticia(n, catMap) {
+  const raw = pick(n, ["dataPublicacao", "createdAt", "data"], "");
+  const c = carimbo(raw);
+  return {
+    id: pick(n, ["id", "_id"]),
+    titulo: pick(n, ["titulo", "nome"], "Sem título"),
+    resumo: pick(n, ["resumo", "descricaoCurta", "subtitulo"], ""),
+    categoria: nomeCategoria(n, catMap),
+    imagem: pickImagem(n),
+    data: formatDate(raw),
+    ts: c.ts,
+    quando: quando(c),
+    ...marcaTempo(c),
+  };
+}
+
+// Mais recentes primeiro. A API tende a mandar assim, mas a tela não deve
+// depender disso.
+export function maisRecentes(lista) {
+  return [...lista].sort((a, b) => b.ts - a.ts);
+}

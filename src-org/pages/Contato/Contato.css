@@ -1,0 +1,300 @@
+/* ==========================================================================
+   PÁGINA DE CONTATO
+   ==========================================================================
+   Duas colunas assimétricas: dados à esquerda, formulário num painel branco
+   à direita. Antes eram dois cartões idênticos lado a lado, o que dava o
+   mesmo peso para "ler um telefone" e "escrever uma mensagem".
+   ========================================================================== */
+
+.tfm-contato-page {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-contato-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: start;
+}
+
+/* ---- Divisores ----------------------------------------------------------- */
+.tfm-contato-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-5);
+}
+
+.tfm-contato-sep:not(:first-child) {
+  margin-top: var(--tfm-space-7);
+}
+
+.tfm-contato-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-contato-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Dados da emissora ---------------------------------------------------
+   Grade de duas colunas: rótulo em mono à esquerda, valor à direita. Alinha
+   os cinco pares numa coluna só, coisa que <strong> + <br> não fazia.
+   ------------------------------------------------------------------------- */
+.tfm-contato-dados {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  margin: 0;
+}
+
+.tfm-contato-dados dt {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+  padding-top: 2px;
+}
+
+.tfm-contato-dados dd {
+  margin: 0;
+  color: var(--tfm-light-text);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.5;
+}
+
+.tfm-contato-dados a {
+  color: var(--tfm-red-dark);
+  border-bottom: 1px solid transparent;
+}
+
+.tfm-contato-dados a:hover {
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
+/* ---- Contatos com WhatsApp ------------------------------------------------ */
+.tfm-contato-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tfm-contato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3);
+  padding: var(--tfm-space-3) 0;
+  border-bottom: 1px solid var(--tfm-light-border);
+}
+
+.tfm-contato-row:last-child {
+  border-bottom: none;
+}
+
+.tfm-contato-row-nome {
+  font-weight: 600;
+  color: var(--tfm-light-text);
+}
+
+.tfm-contato-whats-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  min-height: 40px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-sm);
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  color: var(--tfm-light-text);
+  transition: border-color var(--tfm-fast), background var(--tfm-fast),
+    color var(--tfm-fast);
+}
+
+.tfm-contato-whats-btn:hover {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---- Formulário ----------------------------------------------------------- */
+.tfm-contato-form {
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-md);
+  padding: clamp(24px, 2.6vw, 40px);
+  position: sticky;
+  top: var(--tfm-space-6);
+}
+
+.tfm-contato-form-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  margin: 0;
+}
+
+.tfm-contato-hint {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.55;
+  color: var(--tfm-light-text-muted);
+  margin: var(--tfm-space-3) 0 var(--tfm-space-6);
+}
+
+.tfm-contato-field {
+  margin-bottom: var(--tfm-space-5);
+}
+
+.tfm-contato-field label {
+  display: block;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-secondary);
+  margin-bottom: var(--tfm-space-2);
+}
+
+.tfm-contato-opcional {
+  color: var(--tfm-light-text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Mesmo acabamento do campo de busca em Notícias: raio pequeno, filete de
+   1px e o foco marcado pela borda escura. */
+.tfm-contato-field input,
+.tfm-contato-field textarea {
+  width: 100%;
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-md);
+  padding: 13px 14px;
+  color: var(--tfm-light-text);
+  font-family: inherit;
+  font-size: var(--tfm-text-sm);
+  resize: vertical;
+  transition: border-color var(--tfm-fast);
+}
+
+.tfm-contato-field input:focus,
+.tfm-contato-field textarea:focus {
+  outline: none;
+  border-color: var(--tfm-light-text);
+}
+
+.tfm-contato-field input:focus-visible,
+.tfm-contato-field textarea:focus-visible {
+  outline: 2px solid var(--tfm-red);
+  outline-offset: 2px;
+}
+
+.tfm-contato-actions {
+  display: flex;
+  gap: var(--tfm-space-3);
+  flex-wrap: wrap;
+}
+
+.tfm-contato-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tfm-space-2);
+  flex: 1;
+  /* Largura mínima igual à do rótulo mais longo sem quebrar. Quando os dois
+     não cabem lado a lado, o flex-wrap do container empilha cada um em uma
+     linha inteira — melhor que "ENVIAR POR / WHATSAPP" em duas linhas. */
+  min-width: 235px;
+  min-height: 48px;
+  white-space: nowrap;
+  border: none;
+  padding: 0 20px;
+  border-radius: var(--tfm-radius-md);
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--tfm-fast), border-color var(--tfm-fast),
+    opacity var(--tfm-fast);
+}
+
+.tfm-contato-btn-primary {
+  background: var(--tfm-red);
+  color: #fff;
+}
+
+.tfm-contato-btn-primary:hover:not(:disabled) {
+  background: var(--tfm-red-bright);
+}
+
+.tfm-contato-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--tfm-light-border);
+  color: var(--tfm-light-text);
+}
+
+.tfm-contato-btn-secondary:hover:not(:disabled) {
+  border-color: var(--tfm-light-text);
+  background: rgba(8, 8, 8, 0.04);
+}
+
+.tfm-contato-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tfm-contato-aviso {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.06em;
+  color: var(--tfm-light-text-muted);
+  margin: var(--tfm-space-4) 0 0;
+}
+
+@media (max-width: 900px) {
+  .tfm-contato-inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grudado no topo só faz sentido quando há uma coluna ao lado rolando. */
+  .tfm-contato-form {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .tfm-contato-dados {
+    grid-template-columns: 1fr;
+    gap: 2px var(--tfm-space-4);
+  }
+
+  .tfm-contato-dados dd {
+    margin-bottom: var(--tfm-space-3);
+  }
+
+  .tfm-contato-btn {
+    width: 100%;
+  }
+}

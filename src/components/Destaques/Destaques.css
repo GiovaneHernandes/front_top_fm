@@ -1,0 +1,29 @@
+/* Manchete à esquerda, lista à direita. Assimetria proposital: a manchete
+   é a maior peça da página depois do hero. A lista começa com um filete na
+   mesma altura do topo da foto. */
+.tfm-destaques {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: clamp(28px, 3.4vw, 56px);
+  align-items: start;
+}
+
+.tfm-destaques.is-solo {
+  grid-template-columns: minmax(0, 980px);
+}
+
+.tfm-destaques-lead,
+.tfm-destaques-lista {
+  min-width: 0;
+}
+
+.tfm-destaques-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1040px) {
+  .tfm-destaques {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

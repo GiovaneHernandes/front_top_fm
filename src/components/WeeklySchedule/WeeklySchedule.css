@@ -110,7 +110,7 @@
   height: 60px;
   flex-shrink: 0;
   border-radius: var(--tfm-radius-md);
-  background: var(--tfm-ink-3) url("/placeholder-programa.jpg") center/cover no-repeat;
+  background: var(--tfm-ink-3);
   overflow: hidden;
 }
 
@@ -165,7 +165,7 @@
   padding: 7px 13px;
   border-radius: var(--tfm-radius-sm);
   font-family: var(--tfm-font-mono);
-  font-size: 10px;
+  font-size: var(--tfm-text-2xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
