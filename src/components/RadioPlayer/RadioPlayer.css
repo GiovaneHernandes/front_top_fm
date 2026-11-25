@@ -55,11 +55,10 @@
   align-items: center;
   gap: 7px;
   flex-shrink: 0;
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-2xs);
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--tfm-text-muted);
 }
 
@@ -97,7 +96,7 @@
 }
 
 .tfm-player-title {
-  font-size: var(--tfm-text-sm);
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -107,7 +106,7 @@
 }
 
 .tfm-player-subtitle {
-  font-size: var(--tfm-text-xs);
+  font-size: 12px;
   color: var(--tfm-text-muted);
   white-space: nowrap;
   overflow: hidden;

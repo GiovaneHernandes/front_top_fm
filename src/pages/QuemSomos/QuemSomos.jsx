@@ -9,7 +9,7 @@ export default function QuemSomos() {
         <div className="tfm-page-hero-inner">
           <span className="tfm-page-hero-eyebrow">Institucional</span>
           <h1 className="tfm-page-hero-title">Quem somos</h1>
-          <p className="tfm-page-hero-lead">Você em primeiro lugar.</p>
+          <p className="tfm-page-hero-subtitle">Você em primeiro lugar</p>
         </div>
       </section>
 
@@ -76,12 +76,6 @@ export default function QuemSomos() {
               </div>
             </div>
           </Reveal>
-
-          <p className="tfm-quemsomos-footnote">
-            Perfil etário da audiência: 17% de 18 a 24 anos · 31% de 25 a 34
-            anos · 34% de 35 a 54 anos · 18% outras idades. Fonte: Mídia Kit Top
-            FM 2026 / IBGE.
-          </p>
 
           <Reveal className="tfm-quemsomos-mapa">
             <img

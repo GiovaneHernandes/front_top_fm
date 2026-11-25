@@ -1,6 +1,4 @@
-/* Manchete à esquerda, lista à direita. Assimetria proposital: a manchete
-   é a maior peça da página depois do hero. A lista começa com um filete na
-   mesma altura do topo da foto. */
+/* Página Notícias: manchete à esquerda e lista à direita. */
 .tfm-destaques {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
@@ -25,5 +23,265 @@
 @media (max-width: 1040px) {
   .tfm-destaques {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Home: duas matérias na primeira linha e três na segunda. */
+.tfm-destaques-home {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 44px) clamp(18px, 2vw, 32px);
+  align-items: start;
+  container-type: inline-size;
+}
+
+.tfm-destaques-home-item {
+  min-width: 0;
+}
+
+.tfm-destaques-home-item:first-child {
+  grid-column: span 2;
+}
+
+.tfm-destaques-home-item .tfm-news {
+  gap: 12px;
+}
+
+.tfm-destaques-home-item .tfm-news-foto {
+  aspect-ratio: 16 / 9;
+}
+
+/* As duas fotos do topo terminam na mesma altura. */
+.tfm-destaques-home-item:nth-child(-n + 2) .tfm-news-foto {
+  height: clamp(180px, 27cqw, 360px);
+}
+
+.tfm-destaques-home-item .tfm-news-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  font-weight: 750;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.tfm-destaques-home-item:first-child .tfm-news-titulo {
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+  line-height: 1.12;
+}
+
+.tfm-destaques-home-item:not(:first-child) .tfm-news-resumo {
+  display: none;
+}
+
+.tfm-destaques-home .tfm-news:focus-visible {
+  outline: 2px solid var(--tfm-red-dark);
+  outline-offset: 4px;
+}
+
+/* Tablet: a manchete ocupa a primeira linha inteira. */
+@media (max-width: 900px) {
+  .tfm-destaques-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tfm-destaques-home-item:nth-child(2) .tfm-news-foto {
+    height: auto;
+  }
+}
+
+/* Celular: manchete grande, demais títulos com miniatura à direita. */
+@media (max-width: 600px) {
+  .tfm-destaques-home {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .tfm-destaques-home-item:first-child {
+    grid-column: auto;
+  }
+
+  .tfm-destaques-home-item:first-child .tfm-news-foto {
+    height: auto;
+  }
+
+  .tfm-destaques-home-item + .tfm-destaques-home-item {
+    padding-top: 16px;
+    border-top: 1px solid var(--tfm-light-border);
+  }
+
+  .tfm-destaques-home-item:not(:first-child) .tfm-news {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 23vw, 110px);
+    align-items: start;
+    gap: 12px;
+  }
+
+  .tfm-destaques-home-item:not(:first-child) .tfm-news-corpo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .tfm-destaques-home-item:not(:first-child) .tfm-news-foto {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.tfm-nw.tfm-home-capa,
+.tfm-capa-radio {
+  background: #fff;
+}
+
+.tfm-capa-radio {
+  --recuo: clamp(20px, 4vw, 56px);
+  --sobreposicao: 34px;
+  color: #191919;
+  font-family: var(--tfm-font-body);
+}
+
+.tfm-capa-radio a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-capa-radio a:focus-visible {
+  outline: 3px solid #b8202c;
+  outline-offset: 3px;
+}
+
+.tfm-capa-radio a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.tfm-capa-radio h3 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--tfm-font-serif, "Newsreader", Georgia, serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+/* Manchete: a altura pode crescer quando o título ocupa mais linhas. */
+.tfm-capa-radio .tfm-capa-principal {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(320px, 36vw, 490px);
+  padding: var(--recuo);
+  background: #212124;
+  color: #fff;
+}
+
+.tfm-capa-principal:has(+ .tfm-capa-faixa) {
+  padding-bottom: calc(var(--recuo) + var(--sobreposicao));
+}
+
+.tfm-capa-principal .tfm-capa-imagem,
+.tfm-capa-principal::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tfm-capa-imagem {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.tfm-capa-imagem[hidden] {
+  display: none;
+}
+
+.tfm-capa-principal::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(to top, #000c, #0009 48%, transparent 90%);
+}
+
+.tfm-capa-legenda {
+  max-width: 44rem;
+}
+
+.tfm-capa-legenda span,
+.tfm-capa-faixa span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.tfm-capa-legenda h3 {
+  font-size: clamp(1.75rem, 3.3vw, 3rem);
+  line-height: 1.08;
+}
+
+/* A faixa ocupa apenas as colunas para as quais há notícias. */
+.tfm-capa-faixa {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: calc(0px - var(--sobreposicao)) var(--recuo) 0;
+  padding: 20px 0;
+  list-style: none;
+  background: #fff;
+  border-bottom: 1px solid #dedede;
+}
+
+.tfm-capa-faixa li {
+  min-width: 0;
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+
+.tfm-capa-faixa li + li {
+  border-left: 1px solid #dedede;
+}
+
+.tfm-capa-faixa a {
+  display: block;
+}
+
+.tfm-capa-faixa span {
+  color: #aa212b;
+}
+
+.tfm-capa-faixa h3 {
+  font-size: clamp(1.125rem, 1.6vw, 1.45rem);
+  line-height: 1.22;
+}
+
+@media (max-width: 700px) {
+  .tfm-capa-radio {
+    --sobreposicao: 0px;
+  }
+
+  .tfm-capa-radio .tfm-capa-principal {
+    min-height: 280px;
+  }
+
+  .tfm-capa-faixa {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tfm-capa-faixa li {
+    padding: 0;
+  }
+
+  .tfm-capa-faixa li + li {
+    border-left: 0;
+    border-top: 1px solid #dedede;
+  }
+
+  .tfm-capa-faixa a {
+    padding: 16px 0;
   }
 }

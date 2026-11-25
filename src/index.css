@@ -1,6 +1,8 @@
 :root {
   /* ---- Cor -------------------------------------------------------------
-     Paleta neutra, só preto, grafite e branco. A única cor com temperatura
+     Paleta neutra. O preto anterior (#0a0806) tinha viés quente e puxava
+     para o marrom quando ampliado em faixas grandes. Agora a escala é
+     acromática — só preto, grafite e branco — e a única cor com temperatura
      é o vermelho da marca.
      Regra da casa: vermelho significa "no ar" / destaque editorial.
      Amarelo é reservado a número e palavra-chave sobre fundo escuro. */
@@ -20,7 +22,7 @@
   --tfm-gold-dark: #d4c800;
   --tfm-gold-ink: #6f6600;
 
-  /* Aliases mantidos: ErrorMessage, Footer e RadioPlayer ainda usam. */
+  /* Aliases mantidos: componentes antigos ainda referenciam estes nomes. */
   --tfm-surface-2: var(--tfm-ink-2);
   --tfm-surface-3: var(--tfm-ink-4);
 
@@ -36,24 +38,18 @@
   --tfm-light-border: rgba(8, 8, 8, 0.12);
   --tfm-light-text: #0d0d0d;
   --tfm-light-text-secondary: #474747;
-  /* Era #767676: sobre o #f4f4f5 ficava abaixo de 4.5:1 em data e horário. */
-  --tfm-light-text-muted: #6b6b6b;
+  --tfm-light-text-muted: #767676;
 
   /* ---- Tipografia ------------------------------------------------------
-     Três famílias, cada uma com um papel fixo, no site inteiro — inclusive
-     Notícias (a serifa Newsreader saiu):
-       Archivo        títulos, manchetes, nomes de programa
-       IBM Plex Sans  texto corrido, botões, links, filtros
-       IBM Plex Mono  rótulos: eyebrow, editoria, data, horário, frequência
-     Escala única (px): 2xs 11 · xs 12 · sm 13 · md 15 · base 17 · lg 19. */
+     Archivo no display: grotesca de traço largo, com peso de sinalização.
+     Plex Sans no texto corrido. Plex Mono só para número: frequência,
+     horário, grade — número em mono não dança quando atualiza. */
   --tfm-font-display: "Archivo", system-ui, sans-serif;
   --tfm-font-body: "IBM Plex Sans", system-ui, sans-serif;
   --tfm-font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --tfm-text-2xs: 0.6875rem;
   --tfm-text-xs: 0.75rem;
   --tfm-text-sm: 0.8125rem;
-  --tfm-text-md: 0.9375rem;
   --tfm-text-base: 1.0625rem;
   --tfm-text-lg: 1.1875rem;
   --tfm-display-xs: 1.375rem;
@@ -83,6 +79,7 @@
   --tfm-gap-md: var(--tfm-space-5);
   --tfm-gap-lg: var(--tfm-space-7);
 
+  /* Raio pequeno e escalonado — acabamento editorial, não de template. */
   --tfm-radius-sm: 3px;
   --tfm-radius-md: 6px;
   --tfm-radius-lg: 10px;
@@ -169,7 +166,9 @@ button {
   max-width: var(--tfm-measure);
 }
 
-/* ---- Corte de texto -------------------------------------------------- */
+/* ---- Corte de texto --------------------------------------------------
+   Utilitários usados pelos cards. Sem eles, uma manchete longa empurra o
+   card e a linha da grade perde o alinhamento. */
 .tfm-clamp-1,
 .tfm-clamp-2,
 .tfm-clamp-3 {
@@ -212,7 +211,10 @@ button {
   }
 }
 
-/* ---- Entrada na viewport (componente <Reveal>) ----------------------- */
+/* ---- Entrada na viewport ---------------------------------------------
+   Aplicado pelo componente <Reveal>, que só liga a classe quando o bloco
+   entra em cena. Transform + opacity, as duas propriedades que o navegador
+   anima sem recalcular layout. */
 .tfm-reveal {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
@@ -227,34 +229,10 @@ button {
   will-change: auto;
 }
 
-/* ==========================================================================
-   PAPÉIS DE TEXTO
-   ==========================================================================
-   Um estilo por tipo de texto, usado por todas as páginas. Antes havia
-   quatro etiquetas de editoria diferentes (caixa vermelha, pílula com
-   borda, texto mono e a da matéria) e três versões de "Ver todas".
-   Vermelho escuro sobre fundo claro, vermelho vivo sobre fundo escuro — as
-   duas passam de 4.5:1.
-   ========================================================================== */
-
-/* Rótulo acima do título de seção. */
-.tfm-eyebrow {
-  display: block;
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-xs);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: var(--tfm-tracking-wide);
-  text-transform: uppercase;
-  color: var(--tfm-red-dark);
-  margin-bottom: var(--tfm-space-3);
-}
-
-.tfm-eyebrow--dark {
-  color: var(--tfm-red-bright);
-}
-
-/* Título de seção. */
+/* ---- Título de seção -------------------------------------------------
+   O único ornamento do site é a régua de dial: as marcas de sintonia de um
+   rádio analógico, com traço alto a cada cinco. Vem do objeto que o site
+   trata, e não de um gradiente decorativo. */
 .tfm-section-title {
   font-size: var(--tfm-display-sm);
   font-weight: 800;
@@ -266,233 +244,17 @@ button {
   color: var(--tfm-text-primary);
 }
 
-/* Cabeçalho de seção: eyebrow + título à esquerda, link à direita, filete
-   embaixo. Mesmo bloco na home, em Notícias e em qualquer página nova. */
-.tfm-section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: var(--tfm-space-3) var(--tfm-space-5);
-  padding-bottom: var(--tfm-space-5);
-  border-bottom: 1px solid var(--tfm-light-border);
-  margin-bottom: clamp(32px, 4vw, 48px);
-}
-
-.tfm-section-header .tfm-eyebrow {
-  margin-bottom: var(--tfm-space-2);
-}
-
-.tfm-section-header--dark {
-  border-bottom-color: var(--tfm-border-soft);
-}
-
-/* Editoria da notícia. Texto, sem caixa — numa lista de seis matérias,
-   seis caixas vermelhas brigariam com a manchete. */
-.tfm-tag {
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-2xs);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tfm-red-dark);
-}
-
-.tfm-tag--dark {
-  color: var(--tfm-red-bright);
-}
-
-/* Data e horário ao lado da editoria. */
-.tfm-meta {
-  font-family: var(--tfm-font-mono);
-  font-size: var(--tfm-text-2xs);
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tfm-light-text-muted);
-}
-
-/* "Ver todas →". Só muda de cor no hover — sem sublinhado nem borda. */
-.tfm-see-all {
-  font-size: var(--tfm-text-sm);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--tfm-red-dark);
-  white-space: nowrap;
-}
-
-.tfm-see-all:hover {
-  color: var(--tfm-red);
-  text-decoration: none;
-}
-
-.tfm-see-all--dark {
-  color: var(--tfm-text-secondary);
-}
-
-.tfm-see-all--dark:hover {
-  color: var(--tfm-red-bright);
-}
-
-/* Botão secundário (contorno) sobre fundo claro. */
-.tfm-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--tfm-space-2);
-  min-height: 48px;
-  padding: 0 28px;
-  background: transparent;
-  border: 1px solid var(--tfm-light-text);
-  border-radius: var(--tfm-radius-md);
-  font-size: var(--tfm-text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tfm-light-text);
-  cursor: pointer;
-  transition: background var(--tfm-fast), color var(--tfm-fast);
-}
-
-.tfm-btn:hover {
-  background: var(--tfm-light-text);
-  color: var(--tfm-white);
-  text-decoration: none;
-}
-
-.tfm-btn--sm {
-  min-height: 40px;
-  padding: 0 18px;
-  font-size: var(--tfm-text-xs);
-}
-
-/* Filtro em pílula. Estado ativo é preenchido, nunca sublinhado. */
-.tfm-chip {
-  flex: 0 0 auto;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid rgba(8, 8, 8, 0.16);
-  border-radius: var(--tfm-radius-pill);
-  background: var(--tfm-light-surface);
-  font-size: var(--tfm-text-sm);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--tfm-light-text-secondary);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color var(--tfm-fast), background var(--tfm-fast), color var(--tfm-fast);
-}
-
-.tfm-chip:hover {
-  border-color: var(--tfm-light-text);
-  color: var(--tfm-light-text);
-}
-
-.tfm-chip[aria-pressed="true"] {
-  background: var(--tfm-light-text);
-  border-color: var(--tfm-light-text);
-  color: var(--tfm-white);
-}
-
-/* ==========================================================================
-   CABEÇALHO DE PÁGINA (compartilhado)
-   ==========================================================================
-   Notícias, Programas, Programação, Equipe, Quem Somos e Contato. Estava
-   dentro de Noticias.css; mudou para cá porque não é de uma página só.
-   Saiu a grade fina de fundo; ficam o halo vermelho e a régua de dial.
-   ========================================================================== */
-
-.tfm-page-hero {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    var(--tfm-ink-1) 0%,
-    var(--tfm-ink-2) 60%,
-    var(--tfm-black) 100%
-  );
-  padding: clamp(40px, 5.5vw, 76px) var(--tfm-gutter) clamp(36px, 4.4vw, 56px);
-  text-align: left;
-  border-bottom: 1px solid var(--tfm-border-soft);
-}
-
-.tfm-page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 40% 70% at 6% 0%,
-    rgba(237, 45, 57, 0.14),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.tfm-page-hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 12px;
-  background-image:
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
-  background-size: 100% 4px, 100% 10px;
-  background-position: left bottom;
-  background-repeat: repeat-x;
-  color: var(--tfm-text-secondary);
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.tfm-page-hero > * {
-  position: relative;
-  z-index: 1;
-}
-
-.tfm-page-hero-inner,
-.tfm-page-hero-title {
-  max-width: var(--tfm-maxw);
-  margin: 0 auto;
-}
-
-.tfm-page-hero-eyebrow {
+.tfm-eyebrow {
   display: block;
   font-family: var(--tfm-font-mono);
   font-size: var(--tfm-text-xs);
   font-weight: 500;
-  line-height: 1.5;
   letter-spacing: var(--tfm-tracking-wide);
   text-transform: uppercase;
-  color: var(--tfm-red-bright);
+  color: var(--tfm-red);
   margin-bottom: var(--tfm-space-3);
 }
 
-.tfm-page-hero-title {
-  font-family: var(--tfm-font-display);
-  font-size: var(--tfm-display-md);
-  font-weight: 900;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  color: var(--tfm-white);
-  margin: 0;
-}
-
-.tfm-page-hero-lead {
-  color: var(--tfm-text-secondary);
-  font-size: var(--tfm-text-lg);
-  line-height: 1.6;
-  max-width: 56ch;
-  margin: var(--tfm-space-4) 0 0;
-}
-
-/* ---- Régua de dial (divisores das páginas internas) ------------------ */
 .tfm-dial-rule {
   height: 14px;
   background-image:
@@ -510,23 +272,6 @@ button {
   opacity: 0.7;
 }
 
-/* ---- Imagem ausente ---------------------------------------------------
-   O componente <Img> desenha este bloco quando a API não manda foto ou o
-   arquivo falha: grafite com o logo no centro, no lugar do cinza vazio e
-   das fotos de exemplo que apareciam como se fossem da equipe. `div.` dá
-   especificidade para vencer o fundo definido em cada card. */
-div.tfm-img-vazia {
-  display: grid;
-  place-items: center;
-  background-color: var(--tfm-ink-3);
-}
-
-.tfm-img-vazia-logo {
-  width: clamp(24px, 28%, 112px);
-  height: auto;
-  aspect-ratio: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -540,4 +285,44 @@ div.tfm-img-vazia {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Manchetes da Home e da página Notícias:
+   mesma tipografia do título da matéria aberta. */
+:root .tfm-indice .tfm-indice-header h1,
+:root .tfm-discover .tfm-discover-texto h3 {
+  font-family: var(--tfm-font-display);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Cards menores e títulos de seção:
+   mesmo padrão do título "Continue lendo". */
+:root .tfm-discover .tfm-discover-breve h3,
+:root .tfm-indice .tfm-indice-lista-topo h2,
+:root .tfm-indice .tfm-nw-h2,
+:root .tfm-indice .tfm-autores h2 {
+  font-family: var(--tfm-font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: var(--tfm-tracking-tight, -0.025em);
+}
+
+/* Trecho dos cards grandes: mesma fonte e peso do resumo da matéria. */
+:root .tfm-discover .tfm-discover-texto p {
+  font-family: var(--tfm-font-body);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Datas e categorias seguem os metadados da página de detalhe. */
+:root .tfm-discover .tfm-discover-data,
+:root .tfm-discover .tfm-discover-editoria,
+:root .tfm-noticias-topo > div > p {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs, 0.75rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

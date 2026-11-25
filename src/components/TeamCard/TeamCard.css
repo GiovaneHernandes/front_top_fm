@@ -33,7 +33,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--tfm-ink-3);
+  background: var(--tfm-ink-3) url("/placeholder-equipe.jpg") center/cover no-repeat;
 }
 
 .tfm-team-card-img img {
@@ -135,9 +135,4 @@
   .tfm-team-card-name {
     font-size: 1.125rem;
   }
-}
-
-/* Sem foto: o selo da marca sobe um pouco para não encostar no nome. */
-.tfm-team-card-img.tfm-img-vazia {
-  padding-bottom: 28%;
 }

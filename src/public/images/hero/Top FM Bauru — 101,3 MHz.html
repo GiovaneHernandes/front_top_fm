@@ -1,0 +1,5374 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5173/ -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./Top FM Bauru — 101,3 MHz_files/client"></script>
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0A0806">
+    <link rel="icon" type="image/png" sizes="64x64" href="http://localhost:5173/favicon.png">
+    <link rel="apple-touch-icon" href="http://localhost:5173/apple-touch-icon.png">
+    <title>Top FM Bauru — 101,3 MHz</title>
+    <meta name="description" content="Rádio Top FM Bauru, 101,3 MHz. Programação ao vivo, notícias da região e a equipe no ar.">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link rel="stylesheet" href="./Top FM Bauru — 101,3 MHz_files/css2">
+  <style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/Header/Header.css">/* A barra ocupa a largura toda e carrega o fundo; o miolo é que fica limitado
+   a --tfm-maxw. Antes o max-width estava no próprio elemento com background,
+   então acima de 1320px a barra encolhia e só o centro ficava preenchido. */
+.tfm-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color var(--tfm-med), box-shadow var(--tfm-med);
+}
+
+.tfm-header--scrolled {
+  border-bottom-color: rgba(255, 0, 0, 0.5);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.tfm-header-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tfm-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tfm-white);
+}
+
+.tfm-header-logo {
+  width: 60px;
+  height: 60%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tfm-header-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1;
+}
+
+.tfm-header-name {
+  font-family: var(--tfm-font-display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+/* A frequência é o que identifica uma emissora — vale como âncora tipográfica
+   em vez de um subtítulo genérico. Numerais tabulares para não dançar. */
+.tfm-header-dial {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--tfm-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tfm-header-dial em {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.tfm-header-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.tfm-header-nav-desktop a {
+  position: relative;
+  color: var(--tfm-text-secondary);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 0;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-header-nav-desktop a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--tfm-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--tfm-fast);
+}
+
+.tfm-header-nav-desktop a:hover,
+.tfm-header-nav-desktop a.active {
+  color: var(--tfm-white);
+}
+
+.tfm-header-nav-desktop a:hover::after,
+.tfm-header-nav-desktop a.active::after {
+  transform: scaleX(1);
+}
+
+/* Luz de estúdio: apagada enquanto ninguém está ouvindo, acesa quando o
+   stream está de fato tocando. O rótulo diz a ação; o ponto diz o estado. */
+.tfm-ao-vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--tfm-white);
+  padding: 11px 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--tfm-fast), background var(--tfm-fast);
+}
+
+.tfm-ao-vivo:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.tfm-ao-vivo:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tfm-ao-vivo--no-ar {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+}
+
+.tfm-ao-vivo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  transition: background var(--tfm-fast);
+}
+
+.tfm-ao-vivo--no-ar .tfm-ao-vivo-dot {
+  background: #fff;
+  animation: tfm-tally 1.8s infinite;
+}
+
+@keyframes tfm-tally {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.tfm-header-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tfm-header-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  overflow: auto;
+}
+
+.tfm-header-mobile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tfm-header-mobile-link {
+  font-family: var(--tfm-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--tfm-border-soft);
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.tfm-header-mobile-link.active {
+  color: var(--tfm-red);
+}
+
+:where(.tfm-header, .tfm-header-mobile-menu) a:focus-visible,
+:where(.tfm-header, .tfm-header-mobile-menu) button:focus-visible {
+  outline: 2px solid var(--tfm-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .tfm-header-inner {
+    padding: 12px 20px;
+  }
+
+  .tfm-header-nav-desktop,
+  .tfm-header-inner > .tfm-ao-vivo {
+    display: none;
+  }
+
+  .tfm-header-toggle {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-ao-vivo-dot,
+  .tfm-header-nav-desktop a::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Na Home, o cabeçalho fica sobre a foto da hero. */
+body:has(.tfm-artistas-hero) .tfm-header {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  transition: background-color 220ms ease;
+}
+
+/* Links claros para leitura sobre a fotografia. */
+body:has(.tfm-artistas-hero) .tfm-header-nav-desktop a,
+body:has(.tfm-artistas-hero) .tfm-header-dial {
+  color: #fff;
+}
+
+/* Ao rolar até as notícias, o menu ganha fundo escuro. */
+body:has(.tfm-artistas-hero) .tfm-header.tfm-header--scrolled {
+  background-color: rgba(8, 8, 8, 0.96);
+}
+
+/* Escurece só o topo da foto, onde ficam os links. */
+.tfm-artistas-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.65),
+    transparent
+  );
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/Footer/Footer.css">.tfm-footer {
+  border-top: 1px solid var(--tfm-border-soft);
+  box-shadow: 0 -1px 0 rgba(255, 0, 0, 0.25) inset;
+  padding: 48px 32px 24px;
+  background: #0b0b0b;
+}
+
+.tfm-footer-grid {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--tfm-gap-lg);
+}
+
+.tfm-footer-brand {
+  color: var(--tfm-gold);
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.tfm-footer-text {
+  color: var(--tfm-text-secondary);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.tfm-footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tfm-footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--tfm-surface-3);
+  border: 1px solid var(--tfm-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.tfm-footer-heading {
+  color: #fff;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 16px;
+}
+
+.tfm-footer-links,
+.tfm-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.tfm-footer-links a,
+.tfm-footer-contact a {
+  color: var(--tfm-text-secondary);
+}
+
+.tfm-footer-contact {
+  color: var(--tfm-text-secondary);
+  line-height: 1.6;
+}
+
+.tfm-footer-news {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tfm-footer-news-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e0e0e0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tfm-footer-news-thumb {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--tfm-surface-3);
+}
+
+.tfm-footer-bottom {
+  text-align: center;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--tfm-border-soft);
+  color: var(--tfm-text-muted);
+  font-size: 13px;
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/RadioPlayer/RadioPlayer.css">/* Mesmo princípio do header: a barra vai de ponta a ponta e o conteúdo é que
+   respeita --tfm-maxw. Antes o max-width estava no elemento com background,
+   então em telas largas só o miolo ficava preenchido. */
+.tfm-player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  width: 100%;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tfm-player-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tfm-player-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--tfm-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform var(--tfm-fast), background var(--tfm-fast);
+}
+
+.tfm-player-btn:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.tfm-player-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tfm-player-btn:focus-visible {
+  outline: 2px solid var(--tfm-gold);
+  outline-offset: 3px;
+}
+
+.tfm-player-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--tfm-text-muted);
+}
+
+.tfm-player-status--no-ar {
+  color: var(--tfm-red);
+}
+
+.tfm-player-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tfm-player-status--no-ar .tfm-player-status-dot {
+  background: var(--tfm-red);
+  animation: tfm-live-pulse 1.8s infinite;
+}
+
+.tfm-player-thumb {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--tfm-surface-3) url("/logo.png") center/cover no-repeat;
+}
+
+.tfm-player-thumb img {
+  border-radius: 6px;
+}
+
+.tfm-player-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.tfm-player-title {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+  font-family: var(--tfm-font-display);
+}
+
+.tfm-player-subtitle {
+  font-size: 12px;
+  color: var(--tfm-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tfm-player-subtitle--erro {
+  color: #ff6b6b;
+}
+
+.tfm-player-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tfm-player-volume input[type="range"] {
+  width: 90px;
+  accent-color: var(--tfm-red);
+}
+
+@media (max-width: 760px) {
+  .tfm-player-inner {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .tfm-player-status,
+  .tfm-player-volume,
+  .tfm-player-thumb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-player-status-dot,
+  .tfm-player-btn {
+    animation: none;
+    transition: none;
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/Hero/Hero.css">/* Estilos exclusivos da hero. */
+.tfm-artistas-hero {
+  --hero-fundo: #080808;
+  --hero-texto: #fff;
+  --hero-suave: #c9c9c9;
+  --hero-gutter: clamp(24px, 6vw, 112px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: clamp(540px, 43vw, 780px);
+  display: grid;
+  overflow: hidden;
+  background: var(--hero-fundo);
+  color: var(--hero-texto);
+  font-family: var(--tfm-font-display, "Archivo", sans-serif);
+}
+.tfm-artistas-hero *,
+.tfm-artistas-hero *::before,
+.tfm-artistas-hero *::after {
+  box-sizing: border-box;
+}
+.tfm-artistas-fotos {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 72%;
+  z-index: 0;
+  pointer-events: none;
+}
+.tfm-artistas-fotos img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foto-posicao, center);
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+.tfm-artistas-fotos img.is-active {
+  opacity: 1;
+}
+.tfm-artistas-fotos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #080808 0%,
+      rgba(8, 8, 8, 0.94) 12%,
+      rgba(8, 8, 8, 0.55) 31%,
+      rgba(8, 8, 8, 0.08) 56%,
+      rgba(8, 8, 8, 0.04) 100%
+    ),
+    linear-gradient(0deg, rgba(8, 8, 8, 0.8), transparent 30%);
+}
+.tfm-artistas-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1880px;
+  margin-inline: auto;
+  padding: 80px var(--hero-gutter) 110px;
+  min-width: 0;
+}
+.tfm-artistas-texto {
+  width: 46%;
+  min-width: 0;
+}
+.tfm-artistas-texto h1 {
+  margin: 0 0 38px;
+  font-family: inherit;
+  font-size: clamp(48px, 5.1vw, 86px);
+  line-height: 1.08;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  color: var(--hero-texto);
+  overflow-wrap: anywhere;
+}
+.tfm-artistas-ouvir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  background: rgba(8, 8, 8, 0.35);
+  color: var(--hero-texto);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.tfm-artistas-ouvir svg {
+  color: var(--tfm-red, #ed2d39);
+  flex-shrink: 0;
+}
+.tfm-artistas-ouvir:hover:not(:disabled) {
+  border-color: #fff;
+  background: #222;
+}
+.tfm-artistas-ouvir:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.tfm-artistas-mensagem {
+  margin: 16px 0 0;
+  max-width: 36ch;
+  color: var(--hero-suave);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.tfm-artistas-rodape {
+  position: absolute;
+  bottom: 28px;
+  right: var(--hero-gutter);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: calc(100% - 2 * var(--hero-gutter));
+}
+.tfm-artistas-nome {
+  margin: 0;
+  color: var(--hero-texto);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.tfm-artistas-controles {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.tfm-artistas-controles button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(8, 8, 8, 0.18);
+  color: var(--hero-texto);
+  cursor: pointer;
+}
+.tfm-artistas-controles button:hover {
+  background: rgba(8, 8, 8, 0.65);
+}
+.tfm-artistas-hero :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.tfm-artistas-hero ::selection {
+  background: var(--tfm-red, #ed2d39);
+  color: #fff;
+}
+@media (max-width: 1000px) {
+  .tfm-artistas-hero {
+    min-height: 540px;
+  }
+  .tfm-artistas-texto {
+    width: 50%;
+  }
+  .tfm-artistas-texto h1 {
+    font-size: clamp(44px, 5.7vw, 60px);
+  }
+}
+@media (max-width: 680px) {
+  .tfm-artistas-hero {
+    --hero-gutter: 24px;
+    min-height: 660px;
+  }
+  .tfm-artistas-fotos {
+    width: 100%;
+    height: 400px;
+  }
+  .tfm-artistas-fotos img {
+    object-position: var(--foto-mobile, center);
+  }
+  .tfm-artistas-fotos::after {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.04) 35%,
+      rgba(8, 8, 8, 0.35) 64%,
+      #080808 100%
+    );
+  }
+  .tfm-artistas-inner {
+    align-items: flex-end;
+    padding: 330px var(--hero-gutter) 100px;
+  }
+  .tfm-artistas-texto {
+    width: 100%;
+  }
+  .tfm-artistas-texto h1 {
+    font-size: clamp(42px, 10vw, 56px);
+    margin-bottom: 26px;
+  }
+  .tfm-artistas-rodape {
+    left: var(--hero-gutter);
+    right: var(--hero-gutter);
+    bottom: 20px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tfm-artistas-nome {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfm-artistas-fotos img,
+  .tfm-artistas-ouvir {
+    transition: none;
+  }
+}
+
+@font-face {
+  font-family: "Top FM Montserrat";
+  src: url("./fontes/montserrat-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.tfm-artistas-texto .tfm-artistas-titulo {
+  display: grid;
+  gap: 0.13em;
+  font-family: "Top FM Montserrat", sans-serif;
+  font-size: clamp(46px, 5.8vw, 88px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+  margin-top: 100px;
+}
+
+.tfm-titulo-fm {
+  font-size: 0.453em;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tfm-titulo-voce {
+  font-size: 0.792em;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tfm-titulo-lugar {
+  font-size: 1em;
+  font-weight: 900;
+  color: #ffee00;
+}
+
+@media (max-width: 680px) {
+  .tfm-artistas-texto .tfm-artistas-titulo {
+    font-size: clamp(44px, 12vw, 62px);
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/NewsCard/NewsCard.css">/* --------------------------------------------------------------------------
+   Cards de notícia
+   --------------------------------------------------------------------------
+   Acabamento editorial: raio pequeno, borda de 1px, sem sombra em repouso.
+   O que muda no hover é a imagem (zoom discreto) e a borda — o card não
+   levanta nem cresce, porque numa grade isso desalinha a linha inteira.
+   -------------------------------------------------------------------------- */
+
+.tfm-news-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-md);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+  transition: border-color var(--tfm-fast), box-shadow var(--tfm-fast);
+}
+
+.tfm-news-card:hover {
+  color: inherit;
+  text-decoration: none;
+  border-color: rgba(8, 8, 8, 0.26);
+  box-shadow: var(--tfm-shadow-soft);
+}
+
+/* O zoom vive no <img> interno, dentro do wrapper com overflow hidden que o
+   componente Img já cria. */
+.tfm-news-card img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-news-card:hover img {
+  transform: scale(1.045);
+}
+
+.tfm-news-card-vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Altura fixa: nenhuma foto cadastrada altera o tamanho do card. */
+.tfm-news-card-img {
+  width: 100%;
+  height: 208px;
+  flex-shrink: 0;
+  background: #e6e6e6;
+}
+
+.tfm-news-card-body {
+  padding: var(--tfm-space-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tfm-news-card-compact .tfm-news-card-body {
+  padding: var(--tfm-space-4) var(--tfm-space-4) var(--tfm-space-5);
+}
+
+/* ---- Etiquetas -------------------------------------------------------- */
+.tfm-news-tag {
+  align-self: flex-start;
+  display: inline-block;
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Versão sem caixa, para a coluna lateral: ali cinco etiquetas vermelhas
+   empilhadas competiriam com a manchete principal. */
+.tfm-news-kicker {
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tfm-red-dark);
+}
+
+/* ---- Texto ------------------------------------------------------------ */
+.tfm-news-card-title {
+  font-family: var(--tfm-font-display);
+  margin: var(--tfm-space-3) 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+}
+
+.tfm-news-card-resumo {
+  color: var(--tfm-light-text-secondary);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.55;
+  margin: var(--tfm-space-2) 0 0;
+}
+
+.tfm-news-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  color: var(--tfm-light-text-muted);
+  margin-top: auto;
+  padding-top: var(--tfm-space-4);
+}
+
+.tfm-news-card-cta {
+  color: var(--tfm-red-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tfm-news-card-date {
+  font-size: var(--tfm-text-xs);
+  color: var(--tfm-light-text-muted);
+}
+
+/* ---- Manchete em duas colunas ---------------------------------------- */
+.tfm-news-card-featured {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.tfm-news-card-featured .tfm-news-card-img {
+  height: 100%;
+  min-height: clamp(300px, 28vw, 460px);
+}
+
+.tfm-news-card-featured-body {
+  padding: clamp(24px, 2.6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tfm-news-card-featured-title {
+  font-family: var(--tfm-font-display);
+  font-size: clamp(1.75rem, 1.1rem + 2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: var(--tfm-tracking-tight);
+  margin: var(--tfm-space-4) 0 0;
+  color: var(--tfm-light-text);
+  text-wrap: balance;
+}
+
+.tfm-news-card-featured .tfm-news-card-resumo {
+  font-size: var(--tfm-text-base);
+  line-height: var(--tfm-leading-body);
+  max-width: 52ch;
+  margin-top: var(--tfm-space-4);
+}
+
+.tfm-news-card-featured .tfm-news-card-meta {
+  font-size: var(--tfm-text-sm);
+  margin-top: var(--tfm-space-6);
+  justify-content: flex-start;
+  gap: var(--tfm-space-5);
+  padding-top: 0;
+}
+
+/* ---- Manchete com texto sobre a foto --------------------------------- */
+.tfm-news-card-overlay {
+  display: block;
+  background: var(--tfm-ink-1);
+  border-color: rgba(255, 255, 255, 0.08);
+  min-height: clamp(360px, 46vw, 560px);
+}
+
+.tfm-news-card-overlay:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.tfm-news-card-overlay-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--tfm-ink-2);
+}
+
+/* Duas paradas de degradê. Só o suficiente para o texto ter contraste — não
+   é um véu sobre a foto inteira. */
+.tfm-news-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0.08) 0%,
+    rgba(8, 8, 8, 0.42) 42%,
+    rgba(8, 8, 8, 0.82) 74%,
+    rgba(8, 8, 8, 0.97) 100%
+  );
+  pointer-events: none;
+}
+
+.tfm-news-card-overlay-body {
+  position: relative;
+  height: 100%;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(22px, 2.4vw, 40px);
+}
+
+.tfm-news-card-overlay-title {
+  font-family: var(--tfm-font-display);
+  font-size: clamp(1.5rem, 1rem + 1.9vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-white);
+  margin: var(--tfm-space-4) 0 0;
+  text-wrap: balance;
+}
+
+.tfm-news-card-overlay-resumo {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--tfm-text-base);
+  line-height: 1.55;
+  max-width: 56ch;
+  margin: var(--tfm-space-3) 0 0;
+}
+
+.tfm-news-card-meta-dark {
+  color: rgba(255, 255, 255, 0.62);
+  justify-content: flex-start;
+  gap: var(--tfm-space-5);
+  padding-top: var(--tfm-space-5);
+}
+
+.tfm-news-card-meta-dark .tfm-news-card-cta {
+  color: var(--tfm-red-bright);
+}
+
+/* ---- Linha compacta com miniatura ------------------------------------ */
+.tfm-news-card-list {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: var(--tfm-space-4);
+  align-items: stretch;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--tfm-light-border);
+  border-radius: 0;
+  padding: 0 0 var(--tfm-space-4);
+  height: auto;
+}
+
+.tfm-news-card-list:hover {
+  box-shadow: none;
+  border-color: var(--tfm-light-border);
+}
+
+.tfm-news-card-list:hover .tfm-news-card-list-title {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-news-card-list-img {
+  width: 104px;
+  height: 78px;
+  flex-shrink: 0;
+  border-radius: var(--tfm-radius-sm);
+  background: #e6e6e6;
+  overflow: hidden;
+}
+
+.tfm-news-card-list-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tfm-news-card-list-title {
+  font-family: var(--tfm-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  margin: 0;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-news-card-list-body .tfm-news-card-date {
+  margin-top: auto;
+}
+
+/* ---- Responsivo ------------------------------------------------------- */
+@media (max-width: 860px) {
+  .tfm-news-card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-news-card-featured .tfm-news-card-img {
+    height: 230px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .tfm-news-card-img {
+    height: 190px;
+  }
+
+  .tfm-news-card-overlay {
+    min-height: 420px;
+  }
+
+  .tfm-news-card-list {
+    grid-template-columns: 88px 1fr;
+  }
+
+  .tfm-news-card-list-img {
+    width: 88px;
+    height: 66px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/ProgramCard/ProgramCard.css">/* --------------------------------------------------------------------------
+   Card de programa
+   --------------------------------------------------------------------------
+   Proporção fixa 4/5 (retrato). Todo o conteúdo é sobreposto ao rodapé da
+   foto, então a altura do card depende só da largura da coluna — nunca do
+   texto cadastrado nem do tamanho do arquivo de imagem.
+   -------------------------------------------------------------------------- */
+
+.tfm-program-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--tfm-radius-lg);
+  overflow: hidden;
+  background: var(--tfm-ink-2);
+  border: 1px solid var(--tfm-border-soft);
+  isolation: isolate;
+  transition: border-color var(--tfm-med);
+}
+
+.tfm-program-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.tfm-program-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--tfm-ink-3) url("/placeholder-programa.jpg") center/cover no-repeat;
+}
+
+.tfm-program-card-img img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-program-card:hover .tfm-program-card-img img {
+  transform: scale(1.06);
+}
+
+.tfm-program-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0) 26%,
+    rgba(8, 8, 8, 0.42) 48%,
+    rgba(8, 8, 8, 0.86) 72%,
+    rgba(8, 8, 8, 0.98) 100%
+  );
+  pointer-events: none;
+}
+
+.tfm-program-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--tfm-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tfm-program-card-title {
+  font-family: var(--tfm-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+.tfm-program-card-apresentador {
+  color: var(--tfm-red-bright);
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  margin: 2px 0 0;
+}
+
+.tfm-program-card-horario {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--tfm-text-xs);
+  margin: 2px 0 0;
+}
+
+.tfm-program-card-descricao {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.45;
+  margin: var(--tfm-space-2) 0 0;
+}
+
+@media (max-width: 620px) {
+  .tfm-program-card-body {
+    padding: var(--tfm-space-4);
+  }
+
+  .tfm-program-card-title {
+    font-size: 1.125rem;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/ProgramCarousel/ProgramCarousel.css">.tfm-carousel {
+  margin-top: var(--tfm-space-6);
+}
+
+/* pan-y devolve a rolagem vertical ao navegador e reserva o eixo X para o
+   carrossel — sem isso, arrastar de lado no celular dispara o gesto de
+   "voltar" do sistema. */
+.tfm-carousel-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* O passo é sempre a largura de um card mais o vão. Como cada card mede
+   (100% - vão * (n-1)) / n, o deslocamento de um passo é (100% + vão) / n —
+   por isso o cálculo abaixo cai exatamente na borda do próximo card, sem
+   depender de medir nada em JavaScript. */
+.tfm-carousel-track {
+  --tfm-vao: var(--tfm-space-5);
+  display: flex;
+  gap: var(--tfm-vao);
+  align-items: stretch;
+  transform: translateX(calc(-1 * var(--tfm-i) * (100% + var(--tfm-vao)) / var(--tfm-n)));
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.tfm-carousel-slide {
+  flex: 0 0 calc((100% - var(--tfm-vao) * (var(--tfm-n) - 1)) / var(--tfm-n));
+  min-width: 0;
+}
+
+.tfm-carousel-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tfm-space-4);
+  margin-top: var(--tfm-space-5);
+}
+
+.tfm-carousel-pontos {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tfm-carousel-ponto {
+  width: 22px;
+  height: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: var(--tfm-border-strong);
+  cursor: pointer;
+  transition: background var(--tfm-fast), width var(--tfm-fast);
+}
+
+.tfm-carousel-ponto.ativo {
+  background: var(--tfm-red);
+  width: 34px;
+}
+
+.tfm-carousel-setas {
+  display: flex;
+  gap: var(--tfm-space-2);
+  flex-shrink: 0;
+}
+
+.tfm-carousel-seta {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--tfm-border-strong);
+  border-radius: var(--tfm-radius-md);
+  color: var(--tfm-text-primary);
+  cursor: pointer;
+  transition: border-color var(--tfm-fast), background var(--tfm-fast);
+}
+
+.tfm-carousel-seta:hover {
+  border-color: var(--tfm-red);
+  background: var(--tfm-red-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-carousel-track {
+    transition: none;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/TeamCard/TeamCard.css">/* --------------------------------------------------------------------------
+   Card de equipe
+   --------------------------------------------------------------------------
+   Gêmeo do ProgramCard: mesma proporção, mesmo degradê, mesmo lugar do texto.
+   As duas seções passam a ler como a mesma família de peças.
+   -------------------------------------------------------------------------- */
+
+.tfm-team-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--tfm-radius-lg);
+  overflow: hidden;
+  background: var(--tfm-ink-2);
+  border: 1px solid var(--tfm-border-soft);
+  isolation: isolate;
+  transition: border-color var(--tfm-med);
+}
+
+.tfm-team-card--light {
+  border-color: rgba(8, 8, 8, 0.1);
+}
+
+.tfm-team-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.tfm-team-card--light:hover {
+  border-color: rgba(8, 8, 8, 0.24);
+}
+
+.tfm-team-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--tfm-ink-3) url("/placeholder-equipe.jpg") center/cover no-repeat;
+}
+
+.tfm-team-card-img img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-team-card:hover .tfm-team-card-img img {
+  transform: scale(1.06);
+}
+
+.tfm-team-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 8, 0) 28%,
+    rgba(8, 8, 8, 0.42) 50%,
+    rgba(8, 8, 8, 0.86) 74%,
+    rgba(8, 8, 8, 0.98) 100%
+  );
+  pointer-events: none;
+}
+
+.tfm-team-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--tfm-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tfm-team-card-name {
+  font-family: var(--tfm-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+/* Nome sobre foto escura é sempre branco — as variantes claras antigas
+   ficaram sem função, mas continuam declaradas porque outras telas ainda
+   podem referenciá-las. */
+.tfm-team-card-name-light {
+  color: var(--tfm-white);
+}
+
+.tfm-team-card-cargo {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-red-bright);
+  margin: 3px 0 0;
+}
+
+.tfm-team-card-desc,
+.tfm-team-card-desc-light {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.45;
+  margin: var(--tfm-space-2) 0 0;
+}
+
+.tfm-team-card-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin-top: var(--tfm-space-3);
+  padding: 5px 11px 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--tfm-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--tfm-white);
+  font-size: var(--tfm-text-xs);
+  font-weight: 600;
+  line-height: 1;
+  transition: background var(--tfm-fast), border-color var(--tfm-fast);
+}
+
+.tfm-team-card-social:hover {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (max-width: 620px) {
+  .tfm-team-card-body {
+    padding: var(--tfm-space-4);
+  }
+
+  .tfm-team-card-name {
+    font-size: 1.125rem;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/Equalizer/Equalizer.css">.tfm-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.tfm-eq-bar {
+  width: 2.5px;
+  height: 25%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+
+/* Alturas iniciais diferentes por barra, para que o conjunto não pulse em
+   bloco. O atraso negativo escalonado mantém as barras fora de fase. */
+.tfm-eq--ativo .tfm-eq-bar {
+  animation: tfm-eq-salto 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--tfm-eq-i) * -0.23s);
+}
+
+.tfm-eq-bar:nth-child(2) {
+  height: 60%;
+}
+
+.tfm-eq-bar:nth-child(3) {
+  height: 35%;
+}
+
+.tfm-eq-bar:nth-child(4) {
+  height: 75%;
+}
+
+.tfm-eq-bar:nth-child(5) {
+  height: 45%;
+}
+
+@keyframes tfm-eq-salto {
+  from {
+    transform: scaleY(0.28);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-eq--ativo .tfm-eq-bar {
+    animation: none;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/WeeklySchedule/WeeklySchedule.css">/* --------------------------------------------------------------------------
+   Linha do tempo da programação
+   --------------------------------------------------------------------------
+   A grade é o bloco mais característico de uma emissora, então ela deixa de
+   ser uma lista de linhas iguais: o horário vira âncora numa coluna própria,
+   o trilho central liga as entradas em sequência e o programa no ar sai da
+   fileira com marcador, trilho vermelho e equalizador.
+   -------------------------------------------------------------------------- */
+
+.tfm-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tfm-timeline-item {
+  display: grid;
+  grid-template-columns: 76px 22px 1fr;
+  gap: var(--tfm-space-4);
+  align-items: stretch;
+}
+
+/* ---- Coluna do horário ------------------------------------------------ */
+.tfm-timeline-hora {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--tfm-space-4) 0;
+  text-align: right;
+}
+
+.tfm-timeline-hora-inicio {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--tfm-light-text);
+}
+
+.tfm-timeline-hora-fim {
+  font-size: var(--tfm-text-xs);
+  color: var(--tfm-light-text-muted);
+  line-height: 1.4;
+}
+
+/* ---- Trilho ------------------------------------------------------------
+   A linha é um pseudo-elemento de 2px que atravessa a célula inteira; o
+   marcador fica por cima, centrado. O primeiro e o último item cortam a
+   linha na metade para ela não vazar das pontas da lista. */
+.tfm-timeline-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tfm-timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--tfm-light-border);
+}
+
+.tfm-timeline-item:first-child .tfm-timeline-rail::before {
+  top: 50%;
+}
+
+.tfm-timeline-item:last-child .tfm-timeline-rail::before {
+  bottom: 50%;
+}
+
+.tfm-timeline-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tfm-light-bg);
+  border: 2px solid var(--tfm-light-text-muted);
+  z-index: 1;
+  transition: background var(--tfm-fast), border-color var(--tfm-fast);
+}
+
+/* ---- Cartão do programa ----------------------------------------------- */
+.tfm-timeline-card {
+  display: flex;
+  align-items: center;
+  gap: var(--tfm-space-4);
+  min-width: 0;
+  padding: var(--tfm-space-4) var(--tfm-space-4) var(--tfm-space-4) 0;
+  border-bottom: 1px solid var(--tfm-light-border);
+  transition: background var(--tfm-fast);
+}
+
+.tfm-timeline-item:last-child .tfm-timeline-card {
+  border-bottom: none;
+}
+
+.tfm-timeline-item:hover .tfm-timeline-card {
+  background: rgba(8, 8, 8, 0.03);
+}
+
+.tfm-timeline-item:hover .tfm-timeline-dot {
+  border-color: var(--tfm-light-text);
+}
+
+.tfm-timeline-thumb {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: var(--tfm-radius-md);
+  background: var(--tfm-ink-3) url("/placeholder-programa.jpg") center/cover no-repeat;
+  overflow: hidden;
+}
+
+.tfm-timeline-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.tfm-timeline-title {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 700;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  line-height: 1.18;
+  margin: 0;
+}
+
+.tfm-timeline-apresentador {
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-light-text-secondary);
+  margin: 2px 0 0;
+}
+
+/* ---- Programa no ar ---------------------------------------------------- */
+.tfm-timeline-item.is-live .tfm-timeline-rail::before {
+  background: var(--tfm-red);
+}
+
+.tfm-timeline-item.is-live .tfm-timeline-dot {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  animation: tfm-onair-pulse 1.9s infinite;
+}
+
+.tfm-timeline-item.is-live .tfm-timeline-card {
+  background: var(--tfm-red-soft);
+}
+
+.tfm-timeline-item.is-live .tfm-timeline-hora-inicio,
+.tfm-timeline-item.is-live .tfm-timeline-title {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-timeline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 7px 13px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---- Vazio ------------------------------------------------------------- */
+.tfm-schedule-empty {
+  border-top: 1px solid var(--tfm-light-border);
+  border-bottom: 1px solid var(--tfm-light-border);
+  padding: var(--tfm-space-6) var(--tfm-space-3);
+  color: var(--tfm-light-text-secondary);
+}
+
+/* ---- Responsivo -------------------------------------------------------- */
+@media (max-width: 720px) {
+  .tfm-timeline-item {
+    grid-template-columns: 58px 18px 1fr;
+    gap: var(--tfm-space-3);
+  }
+
+  .tfm-timeline-hora-inicio {
+    font-size: 0.9375rem;
+  }
+
+  .tfm-timeline-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tfm-timeline-title {
+    font-size: 1.0625rem;
+  }
+
+  /* A tarja com texto rouba a linha inteira no celular; sobra o equalizador,
+     que já diz o mesmo em menos espaço. */
+  .tfm-timeline-badge {
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+    padding: 8px 9px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/NumerosBand/NumerosBand.css">/* A única faixa da home que sangra até a borda e que usa o amarelo da marca
+   em escala grande. É o contraponto às seções de grade: sem cards, sem
+   colunas iguais, só número. O mídia kit funciona assim — destaca cifra em
+   amarelo sobre foto escura — e aqui o conteúdo é o mesmo, todo verificável. */
+.tfm-numeros {
+  position: relative;
+  background: var(--tfm-black) url("/on-air.jpg") center 40% / cover no-repeat;
+  padding: clamp(56px, 7vw, 104px) var(--tfm-gutter);
+  overflow: hidden;
+}
+
+.tfm-numeros::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0.97));
+}
+
+.tfm-numeros-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+}
+
+.tfm-numeros-eyebrow {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-red);
+  margin: 0 0 var(--tfm-space-7);
+}
+
+.tfm-numeros-eyebrow::after {
+  content: "";
+  display: block;
+  height: 12px;
+  margin-top: var(--tfm-space-4);
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 4px, 100% 11px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-text-secondary);
+  opacity: 0.45;
+}
+
+.tfm-numeros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--tfm-space-7) var(--tfm-space-6);
+}
+
+.tfm-numero-valor {
+  font-family: var(--tfm-font-display);
+  /* Bem maior que qualquer outro texto do site: é o contraste de escala que
+     faltava. Nada mais na home passa de ~48px. */
+  font-size: clamp(3.25rem, 1.6rem + 6vw, 6rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--tfm-gold);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tfm-numero-unidade {
+  font-family: var(--tfm-font-body);
+  font-size: clamp(0.9rem, 0.7rem + 0.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tfm-text-primary);
+}
+
+.tfm-numero-rotulo {
+  margin-top: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-text-secondary);
+  max-width: 22ch;
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/OnAirBand/OnAirBand.css">/* --------------------------------------------------------------------------
+   Faixa "No ar agora"
+   --------------------------------------------------------------------------
+   Bloco de largura total, sem cards, para quebrar o ritmo entre as duas
+   seções claras que a cercam. Grafite sobre preto, vermelho só no que
+   sinaliza transmissão.
+   -------------------------------------------------------------------------- */
+
+.tfm-onair {
+  position: relative;
+  background: var(--tfm-ink-1);
+  border-top: 1px solid var(--tfm-border-soft);
+  border-bottom: 1px solid var(--tfm-border-soft);
+  padding: var(--tfm-section-y) var(--tfm-gutter);
+  overflow: hidden;
+}
+
+/* Halo vermelho muito baixo, só o suficiente para o bloco não ler como um
+   retângulo cinza chapado. */
+.tfm-onair::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 80% at 8% 50%,
+    rgba(237, 45, 57, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.tfm-onair-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 420px);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+}
+
+/* ---- Conteúdo ---------------------------------------------------------- */
+.tfm-onair-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  margin: 0 0 var(--tfm-space-5);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-red-bright);
+}
+
+.tfm-onair-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tfm-red);
+  animation: tfm-onair-pulse 1.9s infinite;
+  flex-shrink: 0;
+}
+
+.tfm-onair-freq {
+  padding-left: var(--tfm-space-3);
+  border-left: 1px solid var(--tfm-border-strong);
+  color: var(--tfm-text-secondary);
+  font-weight: 500;
+}
+
+.tfm-onair-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+  max-width: 18ch;
+}
+
+.tfm-onair-apresentador {
+  font-size: var(--tfm-text-lg);
+  color: var(--tfm-text-secondary);
+  margin: var(--tfm-space-4) 0 0;
+  max-width: 46ch;
+}
+
+.tfm-onair-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  margin-top: var(--tfm-space-4);
+}
+
+.tfm-onair-meta-item {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tfm-text-muted);
+}
+
+/* ---- Ações ------------------------------------------------------------- */
+.tfm-onair-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-4) var(--tfm-space-5);
+  margin-top: var(--tfm-space-7);
+}
+
+.tfm-onair-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  min-height: 50px;
+  padding: 0 26px;
+  border: none;
+  border-radius: var(--tfm-radius-md);
+  background: var(--tfm-red);
+  color: #fff;
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--tfm-fast), transform var(--tfm-fast);
+}
+
+.tfm-onair-btn:hover:not(:disabled) {
+  background: var(--tfm-red-bright);
+  transform: translateY(-1px);
+}
+
+.tfm-onair-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tfm-onair-btn.is-playing {
+  background: transparent;
+  color: var(--tfm-white);
+  box-shadow: inset 0 0 0 1px var(--tfm-border-strong);
+}
+
+.tfm-onair-btn.is-playing:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tfm-onair-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tfm-onair-sinal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tfm-text-muted);
+}
+
+.tfm-onair-sinal.is-playing {
+  color: var(--tfm-red-bright);
+}
+
+/* ---- Arte -------------------------------------------------------------- */
+.tfm-onair-arte {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--tfm-radius-lg);
+  overflow: hidden;
+  background: var(--tfm-ink-3) url("/on-air.jpg") center/cover no-repeat;
+  border: 1px solid var(--tfm-border-soft);
+}
+
+.tfm-onair-arte-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tfm-onair-arte-tag {
+  position: absolute;
+  left: var(--tfm-space-4);
+  top: var(--tfm-space-4);
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 5px 11px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- Responsivo -------------------------------------------------------- */
+@media (max-width: 900px) {
+  .tfm-onair-inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* A foto vem antes do texto no celular: o rosto do programa é o que
+     identifica o bloco de relance. */
+  .tfm-onair-arte {
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .tfm-onair-acoes {
+    margin-top: var(--tfm-space-6);
+  }
+
+  .tfm-onair-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/PromoBand/PromoBand.css">/* --------------------------------------------------------------------------
+   Faixa de promoção
+   --------------------------------------------------------------------------
+   Bloco de respiro entre duas seções densas: uma coluna só, texto centrado,
+   foto do estúdio bem rebaixada ao fundo. É o único lugar da home onde o
+   vermelho vira superfície e não apenas sinal.
+   -------------------------------------------------------------------------- */
+
+.tfm-promo {
+  position: relative;
+  overflow: hidden;
+  background: var(--tfm-ink-1);
+  padding: var(--tfm-section-y) var(--tfm-gutter);
+  text-align: center;
+}
+
+.tfm-promo-fundo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.22;
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Véu vermelho escuro por cima da foto: dá temperatura ao bloco sem virar
+   gradiente colorido. */
+.tfm-promo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.82) 0%,
+      rgba(8, 8, 8, 0.72) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 100% at 50% 100%,
+      rgba(195, 31, 42, 0.42),
+      transparent 72%
+    );
+  pointer-events: none;
+}
+
+.tfm-promo-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.tfm-promo-etiqueta {
+  display: inline-block;
+  margin: 0 0 var(--tfm-space-5);
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--tfm-radius-pill);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-gold);
+}
+
+.tfm-promo-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+.tfm-promo-texto {
+  color: var(--tfm-text-secondary);
+  font-size: var(--tfm-text-lg);
+  line-height: 1.6;
+  max-width: 58ch;
+  margin: var(--tfm-space-5) auto 0;
+}
+
+.tfm-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  min-height: 52px;
+  margin-top: var(--tfm-space-7);
+  padding: 0 28px;
+  border-radius: var(--tfm-radius-md);
+  background: var(--tfm-white);
+  color: var(--tfm-black);
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: background var(--tfm-fast), color var(--tfm-fast), transform var(--tfm-fast);
+}
+
+.tfm-promo-cta:hover {
+  background: var(--tfm-red);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.tfm-promo-cta svg {
+  transition: transform var(--tfm-fast);
+}
+
+.tfm-promo-cta:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 620px) {
+  .tfm-promo-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/SocialBand/SocialBand.css">/* --------------------------------------------------------------------------
+   Faixa de redes sociais
+   --------------------------------------------------------------------------
+   Fecha a página em preto absoluto. Em vez de botões enfileirados, cada rede
+   é um bloco alto separado por filete — a régua de dial no topo marca o
+   corte com a seção anterior.
+   -------------------------------------------------------------------------- */
+
+.tfm-social {
+  background: var(--tfm-black);
+  padding: var(--tfm-section-y) var(--tfm-gutter);
+}
+
+.tfm-social-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+}
+
+.tfm-social-cabecalho {
+  max-width: 54ch;
+  margin-bottom: var(--tfm-space-8);
+}
+
+.tfm-social-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+.tfm-social-texto {
+  color: var(--tfm-text-secondary);
+  font-size: var(--tfm-text-lg);
+  margin: var(--tfm-space-4) 0 0;
+}
+
+/* ---- Blocos ------------------------------------------------------------
+   O teto de largura acompanha o número de redes cadastradas. Sem isso, duas
+   redes viram dois retângulos de 780px com quatro palavras dentro — e a
+   faixa lê como se estivesse faltando conteúdo. Com as cinco preenchidas o
+   teto passa da largura útil e a grade ocupa a linha inteira, como deve. */
+.tfm-social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  max-width: calc(var(--tfm-social-n, 5) * 330px);
+  border-top: 1px solid var(--tfm-border-soft);
+  border-left: 1px solid var(--tfm-border-soft);
+}
+
+.tfm-social-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 208px;
+  padding: var(--tfm-space-6) var(--tfm-space-5);
+  border-right: 1px solid var(--tfm-border-soft);
+  border-bottom: 1px solid var(--tfm-border-soft);
+  color: var(--tfm-text-primary);
+  overflow: hidden;
+  transition: background var(--tfm-med);
+}
+
+.tfm-social-card:hover {
+  background: var(--tfm-ink-2);
+  color: var(--tfm-white);
+  text-decoration: none;
+}
+
+/* Faixa vermelha que sobe da base no hover — a única animação do bloco. */
+.tfm-social-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tfm-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--tfm-med);
+}
+
+.tfm-social-card:hover::after {
+  transform: scaleX(1);
+}
+
+.tfm-social-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--tfm-space-4);
+  border: 1px solid var(--tfm-border-strong);
+  border-radius: var(--tfm-radius-md);
+  color: var(--tfm-white);
+  transition: border-color var(--tfm-fast), background var(--tfm-fast), color var(--tfm-fast);
+}
+
+.tfm-social-card:hover .tfm-social-icone {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  color: #fff;
+}
+
+.tfm-social-nome {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-white);
+}
+
+.tfm-social-handle {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-red-bright);
+}
+
+.tfm-social-descricao {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.45;
+  color: var(--tfm-text-muted);
+  margin-top: var(--tfm-space-2);
+}
+
+@media (max-width: 620px) {
+  .tfm-social-card {
+    min-height: 0;
+    padding: var(--tfm-space-5) var(--tfm-space-4);
+  }
+
+  .tfm-social-icone {
+    width: 38px;
+    height: 38px;
+    margin-bottom: var(--tfm-space-3);
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/Home/Home.css">/* ==========================================================================
+   HOME — Rádio Top FM Bauru
+   ==========================================================================
+   Princípio de ritmo: nenhuma seção repete o tratamento da anterior.
+   claro editorial → faixa escura ao vivo → linha do tempo clara →
+   carrossel escuro → faixa de campanha → retratos claros → números →
+   preto absoluto no fim.
+   ========================================================================== */
+
+/* ---- Hero --------------------------------------------------------------
+   min-height fluida (e não aspect-ratio fixo, que vira uma faixa rasa no
+   celular). O conteúdo é ancorado embaixo, alinhado à mesma sarjeta das
+   seções, e a régua de dial fecha o bloco encostada na borda inferior. */
+.tfm-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(520px, 74vh, 760px);
+  display: flex;
+  align-items: flex-end;
+  background: var(--tfm-black) url("/banner.jpg") center/cover no-repeat;
+  overflow: hidden;
+}
+
+.tfm-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      178deg,
+      rgba(8, 8, 8, 0.16) 0%,
+      rgba(8, 8, 8, 0.6) 50%,
+      rgba(8, 8, 8, 0.95) 86%,
+      var(--tfm-black) 100%
+    ),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.72) 0%, transparent 62%);
+}
+
+.tfm-hero-content {
+  position: relative;
+  width: 100%;
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: var(--tfm-space-9) var(--tfm-gutter) calc(var(--tfm-space-8) + 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--tfm-space-7);
+}
+
+/* ---- Selo ao vivo ------------------------------------------------------ */
+.tfm-hero-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  border: 1px solid rgba(237, 45, 57, 0.55);
+  background: rgba(237, 45, 57, 0.16);
+  color: #ff8189;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: var(--tfm-radius-sm);
+  backdrop-filter: blur(4px);
+}
+
+.tfm-hero-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tfm-red);
+  animation: tfm-onair-pulse 1.9s infinite;
+  flex-shrink: 0;
+}
+
+.tfm-hero-live-sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 0 2px;
+}
+
+/* ---- Título ------------------------------------------------------------
+   800 com tracking negativo dá peso de letreiro sem empastar o contraforma,
+   o que 900 em corpo grande faria. O degradê do overlay já garante a
+   legibilidade — não há text-shadow. */
+.tfm-hero-title {
+  color: var(--tfm-white);
+  font-size: var(--tfm-display-lg);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: var(--tfm-space-5) 0 var(--tfm-space-3);
+  max-width: 15ch;
+}
+
+.tfm-hero-title-accent {
+  color: var(--tfm-red);
+}
+
+.tfm-hero-subtitle {
+  color: var(--tfm-text-secondary);
+  font-size: var(--tfm-text-lg);
+  max-width: 44ch;
+  margin: 0 0 var(--tfm-space-6);
+}
+
+/* ---- Ações -------------------------------------------------------------- */
+.tfm-hero-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-4) var(--tfm-space-5);
+}
+
+.tfm-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  min-height: 54px;
+  background: var(--tfm-red);
+  color: #fff;
+  border: none;
+  padding: 0 30px;
+  border-radius: var(--tfm-radius-md);
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--tfm-fast), transform var(--tfm-fast);
+}
+
+.tfm-hero-cta:hover:not(:disabled) {
+  background: var(--tfm-red-bright);
+  transform: translateY(-1px);
+}
+
+.tfm-hero-cta:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tfm-hero-cta.is-playing {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--tfm-border-strong);
+}
+
+.tfm-hero-cta.is-playing:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tfm-hero-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tfm-hero-sinal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tfm-text-muted);
+}
+
+.tfm-hero-sinal.is-playing {
+  color: var(--tfm-red-bright);
+}
+
+/* ---- Cartão do programa no ar ------------------------------------------
+   Vidro escuro sobre a foto. Fica na mesma linha de base do CTA, para o
+   hero ler como um bloco só e não como dois elementos soltos. */
+.tfm-hero-agora {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(320px, 100%);
+  padding: var(--tfm-space-5);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid var(--tfm-red);
+  border-radius: var(--tfm-radius-md);
+  background: rgba(8, 8, 8, 0.62);
+  backdrop-filter: blur(10px);
+  color: var(--tfm-white);
+  transition: background var(--tfm-fast), border-color var(--tfm-fast);
+}
+
+.tfm-hero-agora:hover {
+  background: rgba(8, 8, 8, 0.8);
+  border-color: rgba(255, 255, 255, 0.3);
+  border-left-color: var(--tfm-red);
+  color: var(--tfm-white);
+  text-decoration: none;
+}
+
+.tfm-hero-agora-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tfm-red-bright);
+  margin-bottom: var(--tfm-space-3);
+}
+
+.tfm-hero-agora-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+}
+
+.tfm-hero-agora-apresentador {
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-text-secondary);
+  margin-top: 3px;
+}
+
+.tfm-hero-agora-horario {
+  font-size: var(--tfm-text-xs);
+  color: var(--tfm-text-muted);
+  margin-top: var(--tfm-space-3);
+}
+
+/* ---- Régua de sintonia --------------------------------------------------
+   O único ornamento do hero, e vem do objeto que o site trata: as marcas de
+   um dial de FM, com o 101,3 aceso. Os traços são pseudo-elementos, então a
+   faixa toda custa zero requisição. */
+.tfm-hero-dial {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 8, 8, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.tfm-hero-dial-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 9px var(--tfm-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tfm-space-3);
+  overflow: hidden;
+}
+
+.tfm-hero-dial-marca {
+  position: relative;
+  font-family: var(--tfm-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.34);
+  padding-top: 9px;
+  white-space: nowrap;
+}
+
+.tfm-hero-dial-marca::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 5px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.tfm-hero-dial-marca.is-ativa {
+  color: var(--tfm-red-bright);
+  font-weight: 600;
+}
+
+.tfm-hero-dial-marca.is-ativa::before {
+  height: 9px;
+  width: 2px;
+  background: var(--tfm-red);
+}
+
+/* ---- Ritmo das seções --------------------------------------------------- */
+.tfm-home-section {
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-home-section-light {
+  background: var(--tfm-light-bg);
+}
+
+/* Seção escura de Programas. Sem textura de imagem: grafite neutro com uma
+   grade fina de estúdio e um halo vermelho baixo no canto. */
+.tfm-home-section-dark {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--tfm-ink-1) 0%,
+    var(--tfm-ink-2) 52%,
+    var(--tfm-black) 100%
+  );
+}
+
+.tfm-home-section-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 45% 60% at 12% 12%,
+      rgba(237, 45, 57, 0.1),
+      transparent 70%
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: auto, 52px 52px;
+  pointer-events: none;
+}
+
+.tfm-home-section-dark > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Duas faixas claras seguidas somariam fundo idêntico entre elas — o corte
+   fica marcado pela régua de dial em vez de por um vão vazio. */
+.tfm-home-section-light + .tfm-home-section-light {
+  padding-top: 0;
+}
+
+.tfm-home-section-light + .tfm-home-section-light .tfm-home-inner::before {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-bottom: var(--tfm-section-y);
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 5px, 100% 12px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-light-text-secondary);
+  opacity: 0.6;
+}
+
+.tfm-home-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* ---- Cabeçalho de seção -------------------------------------------------- */
+.tfm-home-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  padding-bottom: var(--tfm-space-5);
+  border-bottom: 1px solid var(--tfm-light-border);
+  margin-bottom: var(--tfm-space-7);
+}
+
+.tfm-home-section-dark .tfm-home-section-header {
+  border-bottom-color: var(--tfm-border-soft);
+}
+
+.tfm-home-section-header .tfm-eyebrow {
+  margin-bottom: var(--tfm-space-2);
+}
+
+.tfm-home-see-all {
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tfm-red-dark);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--tfm-fast), color var(--tfm-fast);
+  white-space: nowrap;
+}
+
+.tfm-home-see-all:hover {
+  color: var(--tfm-red);
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
+.tfm-home-see-all-dark {
+  color: var(--tfm-text-secondary);
+}
+
+.tfm-home-see-all-dark:hover {
+  color: var(--tfm-red-bright);
+}
+
+/* ---- Notícias: manchete + coluna lateral ---------------------------------
+   Assimetria proposital. A manchete é a maior peça da página depois do hero;
+   ao lado dela, as últimas entram como lista de portal, com miniatura, e não
+   como mais quatro cards iguais. */
+.tfm-home-noticias {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: start;
+}
+
+.tfm-home-noticias-destaque {
+  min-width: 0;
+}
+
+.tfm-home-noticias-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tfm-space-4);
+  min-width: 0;
+}
+
+.tfm-home-noticias-lista-titulo {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+  margin: 0 0 var(--tfm-space-1);
+  padding-bottom: var(--tfm-space-3);
+  border-bottom: 2px solid var(--tfm-light-text);
+}
+
+/* A última linha da coluna não precisa de filete: a borda do bloco já fecha. */
+.tfm-home-noticias-lista > *:last-child .tfm-news-card-list {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ---- Programação ---------------------------------------------------------- */
+.tfm-home-timeline-wrap {
+  margin-top: calc(var(--tfm-space-2) * -1);
+}
+
+/* ---- Equipe --------------------------------------------------------------- */
+.tfm-home-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--tfm-space-5);
+  align-items: start;
+}
+
+/* ---- Responsivo ------------------------------------------------------------ */
+@media (max-width: 1040px) {
+  .tfm-home-noticias {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .tfm-hero-content {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  /* O cartão do programa no ar sobe para debaixo do selo: no celular ele é
+     a informação mais útil do hero, e não um apêndice do canto. */
+  .tfm-hero-agora {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .tfm-hero {
+    min-height: 82vh;
+    /* Recorte vertical, bem mais leve que o arquivo largo. */
+    background-image: url("/banner-mobile.jpg");
+  }
+
+  .tfm-hero-content {
+    padding-top: var(--tfm-space-8);
+    gap: var(--tfm-space-6);
+  }
+
+  .tfm-hero-title {
+    max-width: 12ch;
+  }
+
+  .tfm-hero-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tfm-hero-acoes {
+    width: 100%;
+  }
+
+  /* Só as pontas e a frequência da casa: oito marcas espremidas em 320px
+     viram um borrão. */
+  .tfm-hero-dial-marca:nth-child(2),
+  .tfm-hero-dial-marca:nth-child(4),
+  .tfm-hero-dial-marca:nth-child(7) {
+    display: none;
+  }
+
+  .tfm-home-section-header {
+    margin-bottom: var(--tfm-space-6);
+  }
+
+  .tfm-home-team-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--tfm-space-4);
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/Colunistas/Colunistas.css">/* ==========================================================================
+   COLUNISTAS
+   ==========================================================================
+   Retrato em círculo, nome em serifa e a coluna mais recente logo abaixo.
+   O círculo é o único elemento redondo da página de Notícias — é o que
+   separa "pessoa" de "matéria" num relance.
+   ========================================================================== */
+
+.tfm-col-setas {
+  display: flex;
+  gap: var(--tfm-space-2);
+}
+
+.tfm-col-setas button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--tfm-light-text);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tfm-light-text);
+  cursor: pointer;
+  transition: background var(--tfm-fast), color var(--tfm-fast),
+    opacity var(--tfm-fast);
+}
+
+.tfm-col-setas button:hover:not(:disabled) {
+  background: var(--tfm-light-text);
+  color: var(--tfm-light-bg);
+}
+
+.tfm-col-setas button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ---- Trilho --------------------------------------------------------------
+   Três cards por vista no desktop, separados por filete vertical. Scroll
+   nativo com snap: nenhuma biblioteca de carrossel, e o gesto do celular
+   funciona de graça. */
+.tfm-col-trilho {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2px) / 3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-top: 1px solid var(--tfm-light-text);
+  border-bottom: 1px solid var(--tfm-light-border);
+}
+
+.tfm-col-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.tfm-col-card {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--tfm-space-5);
+  padding: var(--tfm-space-6) var(--tfm-space-5);
+  border-right: 1px solid var(--tfm-light-border);
+  min-width: 0;
+}
+
+.tfm-col-card:last-child {
+  border-right: none;
+}
+
+/* ---- Retrato -------------------------------------------------------------- */
+.tfm-col-foto {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--tfm-ink-2);
+  flex-shrink: 0;
+}
+
+.tfm-col-foto-img {
+  width: 100%;
+  height: 100%;
+}
+
+.tfm-col-foto-img img {
+  filter: grayscale(0.15);
+  transition: filter var(--tfm-med), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-col-card:hover .tfm-col-foto-img img {
+  filter: none;
+  transform: scale(1.05);
+}
+
+.tfm-col-iniciais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--tfm-font-serif);
+  font-size: 2.25rem;
+  color: var(--tfm-white);
+  letter-spacing: 0.02em;
+}
+
+/* ---- Texto ---------------------------------------------------------------- */
+.tfm-col-corpo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tfm-col-nome {
+  font-family: var(--tfm-font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--tfm-light-text);
+  margin: var(--tfm-space-2) 0 var(--tfm-space-3);
+}
+
+.tfm-col-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-col-coluna:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-col-coluna-titulo {
+  font-family: var(--tfm-font-serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: var(--tfm-light-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-col-coluna:hover .tfm-col-coluna-titulo {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-col-coluna-resumo {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.5;
+  color: var(--tfm-light-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tfm-col-coluna-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--tfm-space-4);
+  margin-top: var(--tfm-space-2);
+  font-family: var(--tfm-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--tfm-light-text-muted);
+}
+
+/* nowrap nos dois pedaços: em coluna estreita o rodapé desce inteiro para a
+   linha de baixo, em vez de quebrar "Ler / coluna" no meio. */
+.tfm-col-coluna-rodape > * {
+  white-space: nowrap;
+}
+
+.tfm-col-coluna-ler {
+  color: var(--tfm-red-dark);
+  font-weight: 600;
+}
+
+.tfm-col-embreve {
+  font-family: var(--tfm-font-serif);
+  font-style: italic;
+  color: var(--tfm-light-text-muted);
+  margin: 0;
+}
+
+/* Sem coluna publicada, a bio ocupa o lugar do título da coluna — mesma
+   serifa em itálico, para o card não mudar de cara entre um caso e outro. */
+.tfm-col-bio {
+  font-family: var(--tfm-font-serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--tfm-light-text-secondary);
+  margin: 0;
+}
+
+.tfm-col-social {
+  margin-top: var(--tfm-space-3);
+  font-family: var(--tfm-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tfm-red-dark);
+}
+
+.tfm-col-social:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Responsivo ----------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .tfm-col-trilho {
+    grid-auto-columns: calc((100% - 1px) / 2);
+  }
+}
+
+@media (max-width: 680px) {
+  .tfm-col-trilho {
+    grid-auto-columns: 86%;
+  }
+
+  .tfm-col-card {
+    grid-template-columns: 76px 1fr;
+    gap: var(--tfm-space-4);
+    padding: var(--tfm-space-5) var(--tfm-space-4);
+  }
+
+  .tfm-col-foto {
+    width: 76px;
+    height: 76px;
+  }
+
+  .tfm-col-iniciais {
+    font-size: 1.5rem;
+  }
+
+  .tfm-col-nome {
+    font-size: 1.25rem;
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/Noticias/Noticias.css">/* ==========================================================================
+   CABEÇALHO DE PÁGINA (compartilhado)
+   ==========================================================================
+   Esta classe é usada por Notícias, Programas, Programação, Equipe, Quem
+   Somos e Contato. Saiu a foto de microfone com o título centralizado por
+   cima: era sempre a mesma imagem, não dizia nada sobre a página e roubava
+   a primeira dobra de quem veio ler.
+
+   No lugar entra uma tarja editorial — grafite neutro, grade fina de estúdio,
+   título alinhado à esquerda na mesma sarjeta do resto do site e a régua de
+   dial fechando embaixo. É o mesmo vocabulário da home.
+   ========================================================================== */
+
+.tfm-page-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--tfm-ink-1) 0%,
+    var(--tfm-ink-2) 60%,
+    var(--tfm-black) 100%
+  );
+  padding: clamp(40px, 5.5vw, 76px) var(--tfm-gutter) clamp(32px, 4vw, 52px);
+  text-align: left;
+  border-bottom: 1px solid var(--tfm-border-soft);
+}
+
+.tfm-page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 40% 70% at 6% 0%,
+      rgba(237, 45, 57, 0.14),
+      transparent 70%
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: auto, 52px 52px;
+  pointer-events: none;
+}
+
+/* Régua de dial encostada na base da tarja. */
+.tfm-page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 4px, 100% 10px;
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-text-secondary);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.tfm-page-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vale tanto para as páginas que têm o wrapper quanto para as que ainda
+   colocam o <h1> direto dentro da seção. */
+.tfm-page-hero-inner,
+.tfm-page-hero-title {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+}
+
+.tfm-page-hero-eyebrow {
+  display: block;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-red-bright);
+  margin-bottom: var(--tfm-space-3);
+}
+
+.tfm-page-hero-title {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--tfm-white);
+  margin: 0;
+}
+
+.tfm-page-hero-lead {
+  color: var(--tfm-text-secondary);
+  font-size: var(--tfm-text-lg);
+  max-width: 56ch;
+  margin: var(--tfm-space-4) 0 0;
+}
+
+/* ==========================================================================
+   PÁGINA DE NOTÍCIAS — layout de portal
+   ==========================================================================
+   Referência de jornal: título-bandeira em serifa, mosaico de pesos
+   diferentes, blocos grafite recortados nos cantos, lista de últimas em
+   trilhos e editorias com composição própria.
+
+   Adaptado à identidade da Top FM: o verde da referência vira o grafite da
+   casa, e o vermelho entra só onde sinaliza (editoria ativa, hover).
+
+   A serifa (Newsreader) é exclusiva desta página. O resto do site segue em
+   Archivo — a mudança de voz tipográfica é o que faz a seção de notícias
+   ler como jornal, e não como mais uma página da rádio.
+   ========================================================================== */
+
+.tfm-nw {
+  --tfm-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --tfm-nw-tinta: var(--tfm-ink-2);
+  --tfm-nw-filete: var(--tfm-light-border);
+  --tfm-nw-entalhe: 12px;
+
+  background: var(--tfm-light-bg);
+  color: var(--tfm-light-text);
+  padding-bottom: var(--tfm-section-y);
+}
+
+.tfm-nw-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* ---- Cabeçalho-bandeira -------------------------------------------------- */
+.tfm-nw-masthead {
+  padding-top: clamp(28px, 4vw, 56px);
+}
+
+.tfm-nw-masthead-data {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--tfm-space-4);
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--tfm-nw-tinta);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-secondary);
+}
+
+.tfm-nw-masthead-freq {
+  color: var(--tfm-red-dark);
+  white-space: nowrap;
+}
+
+.tfm-nw-masthead-titulo {
+  font-family: var(--tfm-font-serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 1.6rem + 9vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--tfm-nw-tinta);
+  margin: clamp(18px, 2.4vw, 32px) 0 clamp(16px, 2vw, 28px);
+}
+
+.tfm-nw-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tfm-space-5);
+  padding: 8px 0;
+  border-top: 1px solid var(--tfm-nw-tinta);
+}
+
+.tfm-nw-editorias-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  min-width: 0;
+}
+
+.tfm-nw-editoria-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 6px 0 4px;
+  font-family: inherit;
+  font-size: var(--tfm-text-sm);
+  font-weight: 500;
+  color: var(--tfm-light-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--tfm-fast), border-color var(--tfm-fast);
+}
+
+.tfm-nw-editoria-btn:hover {
+  color: var(--tfm-light-text);
+}
+
+.tfm-nw-editoria-btn.active {
+  color: var(--tfm-light-text);
+  border-bottom-color: var(--tfm-red);
+}
+
+.tfm-nw-busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tfm-nw-busca svg {
+  position: absolute;
+  left: 0;
+  color: var(--tfm-light-text-muted);
+  pointer-events: none;
+}
+
+.tfm-nw-busca input {
+  width: 190px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--tfm-nw-filete);
+  padding: 7px 4px 7px 24px;
+  font-family: inherit;
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-light-text);
+  transition: border-color var(--tfm-fast), width var(--tfm-med);
+}
+
+.tfm-nw-busca input:focus {
+  outline: none;
+  border-bottom-color: var(--tfm-nw-tinta);
+  width: 240px;
+}
+
+.tfm-nw-busca input:focus-visible {
+  outline: 2px solid var(--tfm-red);
+  outline-offset: 3px;
+}
+
+/* ---- Ritmo das seções ---------------------------------------------------- */
+/* A barra de editorias não tem filete embaixo: quem fecha o cabeçalho é o
+   filete escuro do primeiro bloco. Com os dois, sobrava uma faixa vazia entre
+   dois traços. */
+.tfm-nw-conteudo {
+  padding-top: var(--tfm-space-5);
+}
+
+.tfm-nw-secao + .tfm-nw-secao {
+  margin-top: var(--tfm-section-y);
+}
+
+.tfm-nw-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  margin-bottom: var(--tfm-space-5);
+}
+
+.tfm-nw-h2 {
+  font-family: var(--tfm-font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--tfm-nw-tinta);
+  margin: 0;
+}
+
+.tfm-nw-cabecalho-apoio {
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-light-text-secondary);
+  margin: var(--tfm-space-2) 0 0;
+}
+
+/* ---- Etiqueta ------------------------------------------------------------ */
+.tfm-nw-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: var(--tfm-radius-pill);
+  padding: 1px 9px;
+  font-family: var(--tfm-font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   MATÉRIA
+   ========================================================================== */
+
+.tfm-nw-materia {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-nw-materia:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-nw-materia-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  background: #dcdcdc;
+  overflow: hidden;
+}
+
+.tfm-nw-materia-img img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tfm-nw-materia:hover .tfm-nw-materia-img img {
+  transform: scale(1.04);
+}
+
+.tfm-nw-materia-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tfm-space-2);
+  padding-top: var(--tfm-space-3);
+  min-width: 0;
+}
+
+.tfm-nw-materia-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--tfm-space-2);
+}
+
+.tfm-nw-materia-data {
+  font-size: 10.5px;
+  color: var(--tfm-light-text-muted);
+  white-space: nowrap;
+}
+
+.tfm-nw-materia-titulo {
+  font-family: var(--tfm-font-serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--tfm-nw-tinta);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-nw-materia:hover .tfm-nw-materia-titulo {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-nw-materia-resumo {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.5;
+  color: var(--tfm-light-text-secondary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Blocos grafite recortados -------------------------------------------
+   Os cantos côncavos vêm de uma máscara radial: um círculo transparente em
+   cada canto, sem imagem nem elemento extra. É o recorte de ingresso da
+   referência, e casa com o tema de show e evento da rádio.
+
+   A máscara corta tudo o que passa da borda — inclusive o contorno de foco.
+   Por isso o foco desses blocos é desenhado por dentro, com box-shadow.
+   ------------------------------------------------------------------------- */
+.tfm-nw-materia.is-escuro {
+  background: var(--tfm-nw-tinta);
+  color: var(--tfm-white);
+  padding: 14px;
+  -webkit-mask: radial-gradient(
+      var(--tfm-nw-entalhe) at var(--tfm-nw-entalhe) var(--tfm-nw-entalhe),
+      #0000 98%,
+      #000
+    )
+    calc(var(--tfm-nw-entalhe) * -1) calc(var(--tfm-nw-entalhe) * -1);
+  mask: radial-gradient(
+      var(--tfm-nw-entalhe) at var(--tfm-nw-entalhe) var(--tfm-nw-entalhe),
+      #0000 98%,
+      #000
+    )
+    calc(var(--tfm-nw-entalhe) * -1) calc(var(--tfm-nw-entalhe) * -1);
+}
+
+.tfm-nw-materia.is-escuro:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--tfm-gold);
+}
+
+.tfm-nw-materia.is-escuro .tfm-nw-materia-corpo {
+  padding: var(--tfm-space-3) 4px 4px;
+}
+
+.tfm-nw-materia.is-escuro .tfm-nw-materia-titulo {
+  color: var(--tfm-white);
+}
+
+.tfm-nw-materia.is-escuro:hover .tfm-nw-materia-titulo {
+  color: var(--tfm-white);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.tfm-nw-materia.is-escuro .tfm-nw-materia-data {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tfm-nw-materia.is-escuro .tfm-nw-materia-resumo {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tfm-nw-materia.is-escuro .tfm-nw-materia-img {
+  background: var(--tfm-ink-4);
+}
+
+/* ---- Formatos ------------------------------------------------------------- */
+.tfm-nw-materia--lead .tfm-nw-materia-img {
+  aspect-ratio: 16 / 10;
+}
+
+.tfm-nw-materia--lead .tfm-nw-materia-titulo {
+  font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.tfm-nw-materia--mini .tfm-nw-materia-img,
+.tfm-nw-materia--mini-escuro .tfm-nw-materia-img {
+  aspect-ratio: 16 / 10;
+}
+
+.tfm-nw-materia--mini .tfm-nw-materia-titulo,
+.tfm-nw-materia--mini-escuro .tfm-nw-materia-titulo {
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+.tfm-nw-materia--texto {
+  justify-content: flex-end;
+  padding: 18px;
+}
+
+.tfm-nw-materia--texto .tfm-nw-materia-titulo {
+  font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.08;
+  -webkit-line-clamp: 4;
+}
+
+.tfm-nw-materia--texto .tfm-nw-materia-resumo {
+  -webkit-line-clamp: 5;
+  margin-top: var(--tfm-space-2);
+}
+
+/* Bloco horizontal das editorias: texto à esquerda, foto à direita. A foto
+   vem antes no DOM (é o mesmo componente), e `order` troca os lados. */
+.tfm-nw-materia--destaque {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: var(--tfm-space-5);
+  padding: 20px;
+}
+
+.tfm-nw-materia--destaque .tfm-nw-materia-img {
+  order: 2;
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 280px;
+}
+
+.tfm-nw-materia--destaque .tfm-nw-materia-corpo {
+  order: 1;
+  padding: 0;
+}
+
+.tfm-nw-materia--destaque .tfm-nw-materia-titulo {
+  font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.08;
+  -webkit-line-clamp: 4;
+}
+
+.tfm-nw-materia--destaque .tfm-nw-materia-resumo {
+  -webkit-line-clamp: 6;
+}
+
+/* ==========================================================================
+   MOSAICO
+   ========================================================================== */
+
+.tfm-nw-mosaico {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.85fr;
+  border-top: 1px solid var(--tfm-nw-tinta);
+  border-bottom: 1px solid var(--tfm-nw-filete);
+}
+
+.tfm-nw-mosaico-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tfm-space-5);
+  padding: var(--tfm-space-5);
+  border-left: 1px solid var(--tfm-nw-filete);
+  min-width: 0;
+}
+
+.tfm-nw-mosaico-col:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.tfm-nw-mosaico-col:last-child {
+  padding-right: 0;
+}
+
+.tfm-nw-mosaico-par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tfm-space-3);
+  flex: 1;
+}
+
+/* A coluna do meio estica a última matéria até o fim, para as três colunas
+   terminarem na mesma linha em vez de deixar um vão embaixo. */
+.tfm-nw-mosaico-col:nth-child(2) > :last-child {
+  flex: 1;
+}
+
+.tfm-nw-mosaico-col--lateral > .tfm-nw-materia--mini + .tfm-nw-materia--mini {
+  border-top: 1px solid var(--tfm-nw-filete);
+  padding-top: var(--tfm-space-5);
+}
+
+/* ==========================================================================
+   ÚLTIMAS — trilhos
+   ========================================================================== */
+
+.tfm-nw-ultimas {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: clamp(24px, 4vw, 64px);
+  padding-top: var(--tfm-space-6);
+  border-top: 1px solid var(--tfm-nw-tinta);
+}
+
+.tfm-nw-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tfm-nw-linha {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--tfm-space-5);
+  padding: 11px 20px;
+  border: 1px solid var(--tfm-nw-tinta);
+  border-radius: var(--tfm-radius-pill);
+  color: var(--tfm-nw-tinta);
+  transition: background var(--tfm-fast), color var(--tfm-fast);
+}
+
+.tfm-nw-linha:hover,
+.tfm-nw-linha.is-destaque {
+  background: var(--tfm-nw-tinta);
+  color: var(--tfm-white);
+  text-decoration: none;
+}
+
+.tfm-nw-linha-data {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.tfm-nw-linha-titulo {
+  font-family: var(--tfm-font-serif);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tfm-nw-linha-seta {
+  display: inline-flex;
+  transition: transform var(--tfm-fast);
+}
+
+.tfm-nw-linha:hover .tfm-nw-linha-seta {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   EDITORIAS E GRADES
+   ========================================================================== */
+
+.tfm-nw-editoria-grade {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr 1fr;
+  gap: var(--tfm-space-5);
+  align-items: stretch;
+  padding-top: var(--tfm-space-5);
+  border-top: 1px solid var(--tfm-nw-tinta);
+}
+
+.tfm-nw-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--tfm-space-7) var(--tfm-space-5);
+  padding-top: var(--tfm-space-5);
+  border-top: 1px solid var(--tfm-nw-tinta);
+}
+
+/* ---- Botões --------------------------------------------------------------- */
+.tfm-nw-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  min-height: 40px;
+  padding: 0 22px;
+  background: transparent;
+  border: 1px solid var(--tfm-nw-tinta);
+  border-radius: var(--tfm-radius-pill);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-nw-tinta);
+  cursor: pointer;
+  transition: background var(--tfm-fast), color var(--tfm-fast);
+}
+
+.tfm-nw-botao:hover {
+  background: var(--tfm-nw-tinta);
+  color: var(--tfm-white);
+}
+
+.tfm-nw-link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-nw-tinta);
+  cursor: pointer;
+  transition: color var(--tfm-fast);
+}
+
+.tfm-nw-link-seta:hover {
+  color: var(--tfm-red-dark);
+}
+
+.tfm-nw-link-seta svg {
+  transition: transform var(--tfm-fast);
+}
+
+.tfm-nw-link-seta:hover svg {
+  transform: translateX(4px);
+}
+
+.tfm-nw-carregar {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--tfm-space-8);
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .tfm-nw-mosaico {
+    grid-template-columns: 1.6fr 1fr;
+  }
+
+  /* A coluna lateral desce e vira uma fileira embaixo do mosaico. */
+  .tfm-nw-mosaico-col--lateral {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--tfm-nw-filete);
+    padding-left: 0;
+  }
+
+  .tfm-nw-mosaico-col--lateral > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tfm-nw-mosaico-col--lateral > .tfm-nw-materia--mini + .tfm-nw-materia--mini {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .tfm-nw-editoria-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tfm-nw-editoria-grade > .tfm-nw-materia--destaque {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .tfm-nw-barra {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--tfm-space-2);
+  }
+
+  /* Editorias em uma linha que rola, em vez de quebrar em três. */
+  .tfm-nw-editorias-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0 20px;
+  }
+
+  .tfm-nw-editorias-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tfm-nw-busca input,
+  .tfm-nw-busca input:focus {
+    width: 100%;
+  }
+
+  .tfm-nw-mosaico {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-nw-mosaico-col {
+    border-left: none;
+    border-top: 1px solid var(--tfm-nw-filete);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tfm-nw-mosaico-col:first-child {
+    border-top: none;
+  }
+
+  .tfm-nw-mosaico-col--lateral {
+    flex-direction: column;
+  }
+
+  .tfm-nw-ultimas {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-nw-linha {
+    border-radius: 18px;
+    padding: 12px 16px;
+    gap: var(--tfm-space-3);
+  }
+
+  .tfm-nw-linha-titulo {
+    -webkit-line-clamp: 2;
+  }
+
+  .tfm-nw-editoria-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-nw-materia--destaque {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-nw-materia--destaque .tfm-nw-materia-img {
+    order: 0;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 480px) {
+  .tfm-nw-mosaico-par {
+    grid-template-columns: 1fr;
+  }
+
+  .tfm-nw-masthead-data {
+    flex-direction: column;
+    gap: 2px;
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/NoticiaDetalhes/NoticiaDetalhes.css">/* ==========================================================================
+   NOTÍCIA — página de matéria
+   ==========================================================================
+   Coluna de leitura sobre fundo claro e um bloco de continuação no fim.
+   Mesma linguagem da home: raio pequeno, vermelho só onde sinaliza.
+   ========================================================================== */
+
+/* ---- Cabeçalho da matéria -----------------------------------------------
+   Sem tarja escura no topo: a página abre já na cor do texto, e o título
+   ocupa a mesma coluna de leitura do corpo. A imagem entra depois dos dados,
+   como fotografia da matéria — não como fundo do título.
+   ------------------------------------------------------------------------- */
+
+.tfm-detalhe-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+  margin-bottom: var(--tfm-space-6);
+}
+
+.tfm-detalhe-back:hover {
+  color: var(--tfm-red-dark);
+  text-decoration: none;
+}
+
+.tfm-detalhe-tag {
+  display: inline-block;
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tfm-detalhe-title {
+  font-family: var(--tfm-font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--tfm-light-text);
+  margin: var(--tfm-space-4) 0 0;
+  text-wrap: balance;
+}
+
+.tfm-detalhe-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3);
+  margin-top: var(--tfm-space-5);
+  padding-bottom: var(--tfm-space-5);
+  border-bottom: 1px solid var(--tfm-light-border);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+}
+
+.tfm-detalhe-meta-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Proporção fixa: foto vertical, quadrada ou 4K entram no mesmo espaço e o
+   texto abaixo não muda de lugar enquanto a imagem carrega. */
+.tfm-detalhe-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: var(--tfm-space-6) 0 var(--tfm-space-7);
+  border-radius: var(--tfm-radius-md);
+  background: #e6e6e6;
+  overflow: hidden;
+}
+
+/* ---- Corpo -------------------------------------------------------------- */
+.tfm-detalhe-page {
+  background: var(--tfm-light-surface);
+  padding: clamp(40px, 5vw, 72px) 0 var(--tfm-section-y);
+}
+
+.tfm-detalhe-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* Linha de apoio: maior que o corpo, com filete vermelho à esquerda. É o que
+   separa o resumo da matéria do texto propriamente dito. */
+.tfm-detalhe-lide {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--tfm-light-text);
+  border-left: 3px solid var(--tfm-red);
+  padding-left: var(--tfm-space-5);
+  margin: 0 0 var(--tfm-space-7);
+}
+
+.tfm-detalhe-conteudo {
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  color: var(--tfm-light-text-secondary);
+  white-space: pre-line;
+}
+
+/* Primeiro parágrafo em cor cheia: o olho entra no texto por ele. */
+.tfm-detalhe-conteudo::first-line {
+  color: var(--tfm-light-text);
+}
+
+/* ---- Compartilhar ------------------------------------------------------- */
+.tfm-detalhe-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-4);
+  margin-top: var(--tfm-space-8);
+  padding-top: var(--tfm-space-5);
+  border-top: 1px solid var(--tfm-light-border);
+}
+
+.tfm-detalhe-share-label {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+}
+
+.tfm-detalhe-share-btns {
+  display: flex;
+  gap: var(--tfm-space-2);
+  flex-wrap: wrap;
+}
+
+.tfm-detalhe-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  min-height: 42px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-sm);
+  font-family: inherit;
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  color: var(--tfm-light-text);
+  cursor: pointer;
+  transition: border-color var(--tfm-fast), background var(--tfm-fast),
+    color var(--tfm-fast);
+}
+
+.tfm-detalhe-share-btn:hover {
+  border-color: var(--tfm-light-text);
+  background: rgba(8, 8, 8, 0.04);
+  color: var(--tfm-light-text);
+  text-decoration: none;
+}
+
+.tfm-detalhe-share-btn.is-copiado {
+  border-color: var(--tfm-red);
+  color: var(--tfm-red-dark);
+}
+
+/* ---- Continue lendo ------------------------------------------------------ */
+.tfm-detalhe-related {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+  border-top: 1px solid var(--tfm-light-border);
+}
+
+.tfm-detalhe-related-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+.tfm-detalhe-related-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3);
+  padding-bottom: var(--tfm-space-5);
+  border-bottom: 1px solid var(--tfm-light-border);
+  margin-bottom: var(--tfm-space-6);
+}
+
+.tfm-detalhe-related-title {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  margin: 0;
+}
+
+.tfm-detalhe-related-link {
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tfm-red-dark);
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tfm-detalhe-related-link:hover {
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
+.tfm-detalhe-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--tfm-space-5);
+  align-items: stretch;
+}
+
+.tfm-detalhe-related-grid > .tfm-reveal {
+  height: 100%;
+}
+
+@media (max-width: 620px) {
+  .tfm-detalhe-share {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tfm-space-3);
+  }
+} </style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/Programas/Programas.css">/* ==========================================================================
+   PÁGINA DE PROGRAMAS
+   ==========================================================================
+   O fundo era escuro e ficava encostado na tarja escura do cabeçalho — os
+   dois blocos viravam uma mancha preta só, sem corte visível entre eles.
+   Agora a página é clara: a tarja marca o topo por contraste e os cards de
+   foto ganham contorno em vez de se dissolverem no fundo.
+   ========================================================================== */
+
+.tfm-programas-page {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-programas-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* ---- Divisor ------------------------------------------------------------
+   Mesmo recurso da página de Notícias: rótulo curto e a régua de dial
+   ocupando o resto da linha. */
+.tfm-programas-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-6);
+}
+
+.tfm-programas-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-programas-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Grade --------------------------------------------------------------- */
+.tfm-programas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--tfm-space-5);
+  align-items: start;
+}
+
+/* O contorno padrão do card é branco translúcido, pensado para as seções
+   escuras da home. Sobre fundo claro ele desaparece — aqui vira um filete
+   escuro de mesma discrição. */
+.tfm-programas-grid .tfm-program-card {
+  border-color: rgba(8, 8, 8, 0.1);
+}
+
+.tfm-programas-grid .tfm-program-card:hover {
+  border-color: rgba(8, 8, 8, 0.26);
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/Programacao/Programacao.css">/* ==========================================================================
+   PÁGINA DE PROGRAMAÇÃO
+   ==========================================================================
+   Fundo claro neutro com a grade dentro de um painel branco: a linha do tempo
+   ganha borda e passa a ler como uma grade de emissora afixada na parede, em
+   vez de uma lista solta no meio da página.
+   ========================================================================== */
+
+.tfm-programacao-page {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-programacao-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* ---- Seletor de dia ------------------------------------------------------
+   Saíram as pílulas com degradê vermelho. Chips quadrados em mono, mesmo
+   acabamento dos filtros de Notícias — e o dia de hoje leva um ponto
+   vermelho, para achar a coluna sem contar os botões.
+   ------------------------------------------------------------------------- */
+.tfm-programacao-days {
+  display: flex;
+  gap: var(--tfm-space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--tfm-space-7);
+}
+
+.tfm-programacao-day-btn {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--tfm-light-border);
+  color: var(--tfm-light-text-secondary);
+  min-width: 62px;
+  padding: 11px 18px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--tfm-fast), color var(--tfm-fast),
+    background var(--tfm-fast);
+}
+
+.tfm-programacao-day-btn:hover {
+  border-color: var(--tfm-light-text);
+  color: var(--tfm-light-text);
+}
+
+.tfm-programacao-day-btn.active {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  color: #fff;
+}
+
+.tfm-programacao-day-btn.is-hoje::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tfm-red);
+}
+
+.tfm-programacao-day-btn.is-hoje.active::after {
+  background: #fff;
+}
+
+/* ---- Cabeçalho do dia ---------------------------------------------------- */
+.tfm-programacao-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-5);
+}
+
+.tfm-programacao-selected-label {
+  display: flex;
+  align-items: center;
+  gap: var(--tfm-space-3);
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-programacao-hoje {
+  background: var(--tfm-red);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: var(--tfm-radius-sm);
+  font-family: var(--tfm-font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tfm-programacao-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+.tfm-programacao-contagem {
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+  white-space: nowrap;
+}
+
+/* ---- Painel da grade ------------------------------------------------------ */
+.tfm-programacao-quadro {
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-md);
+  padding: var(--tfm-space-3) var(--tfm-space-5);
+}
+
+/* Dentro do painel branco, o realce do programa no ar precisa vazar até as
+   bordas — senão a faixa vermelha fica flutuando com respiro dos dois lados. */
+.tfm-programacao-quadro .tfm-timeline-item.is-live .tfm-timeline-card {
+  box-shadow: var(--tfm-space-5) 0 0 var(--tfm-red-soft),
+    calc(var(--tfm-space-5) * -1) 0 0 var(--tfm-red-soft);
+}
+
+/* O estado vazio já traz filetes próprios; dentro do painel eles duplicam a
+   borda. */
+.tfm-programacao-quadro .tfm-schedule-empty {
+  border: none;
+  padding: var(--tfm-space-6) 0;
+}
+
+@media (max-width: 620px) {
+  .tfm-programacao-days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tfm-programacao-day-btn {
+    min-width: 0;
+    padding: 11px 6px;
+  }
+
+  .tfm-programacao-quadro {
+    padding: var(--tfm-space-2) var(--tfm-space-4);
+  }
+
+  /* A sangria do realce precisa acompanhar o recuo menor do painel, senão a
+     faixa vermelha escapa pela borda direita. */
+  .tfm-programacao-quadro .tfm-timeline-item.is-live .tfm-timeline-card {
+    box-shadow: var(--tfm-space-4) 0 0 var(--tfm-red-soft),
+      calc(var(--tfm-space-4) * -1) 0 0 var(--tfm-red-soft);
+  }
+
+  .tfm-programacao-sep {
+    flex-wrap: wrap;
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/Equipe/Equipe.css">/* ==========================================================================
+   PÁGINA DE EQUIPE
+   ==========================================================================
+   Mesmo fundo claro de Notícias e Programas, para a tarja escura do topo ter
+   contra o que contrastar. Os retratos são a matéria da página: a grade é a
+   única coisa aqui, sem moldura em volta.
+   ========================================================================== */
+
+.tfm-equipe-page {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-equipe-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* ---- Divisor ------------------------------------------------------------- */
+.tfm-equipe-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-6);
+}
+
+.tfm-equipe-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-equipe-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Grade ---------------------------------------------------------------
+   Colunas um pouco mais estreitas que em Programas: retrato de pessoa aguenta
+   menos largura que capa de programa, e assim cabe mais gente por linha sem
+   os cards virarem pôsteres.
+   ------------------------------------------------------------------------- */
+.tfm-equipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--tfm-space-5);
+  align-items: start;
+}
+
+@media (max-width: 620px) {
+  .tfm-equipe-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--tfm-space-4);
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/components/Bastidores/Bastidores.css">/* Painel escuro, como as páginas de Promoções e Flash ao Vivo do mídia kit.
+   As molduras brancas só funcionam sobre fundo escuro — sobre a faixa clara
+   do Quem Somos elas sumiriam. */
+.tfm-bastidores {
+  margin-top: var(--tfm-section-y);
+  padding: clamp(32px, 4vw, 72px);
+  background: var(--tfm-black);
+  border-radius: var(--tfm-radius-lg);
+}
+
+.tfm-bastidores-cabecalho {
+  margin-bottom: var(--tfm-space-7);
+}
+
+.tfm-bastidores-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: #fff;
+  margin: 0 0 var(--tfm-space-3);
+}
+
+.tfm-bastidores-descricao {
+  color: var(--tfm-text-secondary);
+  max-width: var(--tfm-measure);
+  margin: 0;
+}
+
+.tfm-bastidores-mosaico {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
+  gap: clamp(20px, 2.4vw, 40px);
+}
+
+/* A moldura: margem fina em cima e nas laterais, barra larga embaixo —
+   a proporção da foto instantânea. O papel é levemente creme, não branco
+   puro, senão parece caixa de diálogo. */
+.tfm-bastidores-item {
+  margin: 0;
+  background: #fbfaf7;
+  padding: 10px 10px 34px;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+/* O arquivo já vem quadrado, com a foto inteira centrada sobre o papel —
+   nenhum recorte acontece aqui. O fundo precisa ser a mesma cor da moldura
+   para a emenda não aparecer. */
+.tfm-bastidores-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: #fbfaf7;
+}
+
+/* Inclinações irregulares: se todas girassem o mesmo tanto, viraria padrão
+   e perderia a graça de foto jogada na mesa. O ciclo é de 6, com ângulos
+   diferentes e um deslocamento vertical alternado. */
+.tfm-bastidores-item:nth-child(6n + 1) { transform: rotate(-2.4deg); }
+.tfm-bastidores-item:nth-child(6n + 2) { transform: rotate(1.6deg) translateY(14px); }
+.tfm-bastidores-item:nth-child(6n + 3) { transform: rotate(-1deg); }
+.tfm-bastidores-item:nth-child(6n + 4) { transform: rotate(2.8deg) translateY(10px); }
+.tfm-bastidores-item:nth-child(6n + 5) { transform: rotate(-3.2deg) translateY(6px); }
+.tfm-bastidores-item:nth-child(6n + 6) { transform: rotate(1.2deg); }
+
+/* No hover a foto se endireita e sobe, como se você a puxasse da pilha. */
+.tfm-bastidores-item:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.04);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 44px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 700px) {
+  .tfm-bastidores-mosaico {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .tfm-bastidores-item {
+    padding: 7px 7px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-bastidores-item,
+  .tfm-bastidores-item:hover {
+    transition: none;
+    transform: none;
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/QuemSomos/QuemSomos.css">.tfm-page-hero-subtitle {
+  color: var(--tfm-gold);
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-sm);
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin: var(--tfm-space-3) 0 0;
+}
+
+/* ---- Divisores de seção -------------------------------------------------
+   Substituem os <h2> soltos com margem embutida no JSX. Mesmo recurso das
+   outras páginas: rótulo curto e a régua de dial ocupando o resto da linha.
+   ------------------------------------------------------------------------- */
+.tfm-quemsomos-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin: var(--tfm-section-y) 0 var(--tfm-space-6);
+}
+
+.tfm-quemsomos-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-quemsomos-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+.tfm-quemsomos-page {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+}
+
+/* Mesma largura do resto do site. O que segura a leitura não é mais o
+   container estreito, e sim a medida aplicada em cada bloco de texto. */
+.tfm-quemsomos-inner {
+  max-width: var(--tfm-maxw);
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+}
+
+/* ---- Blocos texto + foto ---------------------------------------------
+   Com a largura solta, a foto passa a ser a coluna dominante e o texto
+   fica na medida de leitura. Antes eram duas colunas estreitas de 900px
+   somando dois blocos apertados. */
+.tfm-quemsomos-row {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: center;
+}
+
+.tfm-quemsomos-row-reverse {
+  grid-template-columns: 1.15fr 1fr;
+  margin-top: var(--tfm-section-y);
+}
+
+.tfm-quemsomos-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--tfm-radius-lg);
+  background: #1a1a1a center/cover no-repeat;
+}
+
+.tfm-quemsomos-row:nth-of-type(1) .tfm-quemsomos-img {
+  background-image: url("/estudio.jpg");
+}
+
+/* Antes esta linha apontava para /placeholder-programa.jpg — o arquivo cinza
+   de 480x320 que os cards usam quando a API não devolve foto. Esticado em 4/3
+   numa faixa larga, ele aparecia como fotografia institucional da emissora. */
+.tfm-quemsomos-row:nth-of-type(2) .tfm-quemsomos-img {
+  background-image: url("/on-air.jpg");
+}
+
+.tfm-quemsomos-heading {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  margin-top: 0;
+}
+
+.tfm-quemsomos-text {
+  font-size: var(--tfm-text-base);
+  line-height: var(--tfm-leading-body);
+  color: var(--tfm-light-text-secondary);
+  max-width: var(--tfm-measure);
+}
+
+/* ---- Números ---------------------------------------------------------
+   Cartão centralizado com borda é o acabamento mais previsível que existe.
+   Vira coluna alinhada à esquerda, com régua no topo e o valor grande —
+   mesma linguagem da faixa de números da home. */
+.tfm-quemsomos-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--tfm-space-6);
+  margin: 0 0 var(--tfm-space-6);
+  align-items: stretch;
+}
+
+/* Coluna em flex com o rótulo empurrado para a base: valores de uma linha
+   ("92") e de duas ("+2 milhões") passam a ter os rótulos na mesma altura.
+   Sem isso a fileira lê torta, porque cada legenda começa onde o número dela
+   terminou. */
+.tfm-quemsomos-stat {
+  background: none;
+  border: none;
+  border-top: 2px solid var(--tfm-light-text);
+  border-radius: 0;
+  padding: var(--tfm-space-4) 0 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tfm-quemsomos-stat-value {
+  font-family: var(--tfm-font-display);
+  font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--tfm-light-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tfm-quemsomos-stat-label {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tfm-light-text-muted);
+  margin-top: auto;
+  padding-top: var(--tfm-space-3);
+  max-width: 22ch;
+}
+
+.tfm-quemsomos-footnote {
+  font-size: var(--tfm-text-sm);
+  color: var(--tfm-light-text-muted);
+  max-width: var(--tfm-measure);
+}
+
+/* ---- Mapa de cobertura ----------------------------------------------- */
+.tfm-quemsomos-mapa {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: center;
+  margin-top: var(--tfm-section-y);
+  padding: clamp(32px, 4vw, 72px);
+  background: var(--tfm-black);
+  border-radius: var(--tfm-radius-lg);
+}
+
+.tfm-quemsomos-mapa img {
+  width: 100%;
+  height: auto;
+}
+
+.tfm-quemsomos-mapa-texto h3 {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-md);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: #fff;
+  margin: 0 0 var(--tfm-space-4);
+}
+
+.tfm-quemsomos-mapa-texto p {
+  color: var(--tfm-text-secondary);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.tfm-quemsomos-mapa-destaque {
+  color: var(--tfm-gold);
+  font-family: var(--tfm-font-display);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.1rem + 2vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  display: block;
+  margin-top: var(--tfm-space-5);
+  max-width: 14ch;
+}
+
+/* ---- Diferenciais ----------------------------------------------------- */
+.tfm-quemsomos-diferenciais {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--tfm-space-4);
+  margin-top: 0;
+}
+
+.tfm-quemsomos-diferencial {
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-left: 3px solid var(--tfm-red);
+  border-radius: var(--tfm-radius-md);
+  padding: var(--tfm-space-5);
+  color: var(--tfm-light-text-secondary);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .tfm-quemsomos-row,
+  .tfm-quemsomos-row-reverse,
+  .tfm-quemsomos-mapa {
+    grid-template-columns: 1fr;
+  }
+}</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/pages/Contato/Contato.css">/* ==========================================================================
+   PÁGINA DE CONTATO
+   ==========================================================================
+   Duas colunas assimétricas: dados à esquerda, formulário num painel branco
+   à direita. Antes eram dois cartões idênticos lado a lado, o que dava o
+   mesmo peso para "ler um telefone" e "escrever uma mensagem".
+   ========================================================================== */
+
+.tfm-contato-page {
+  background: var(--tfm-light-bg);
+  padding: var(--tfm-section-y) 0;
+}
+
+.tfm-contato-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--tfm-gutter);
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: start;
+}
+
+/* ---- Divisores ----------------------------------------------------------- */
+.tfm-contato-sep {
+  display: flex;
+  align-items: baseline;
+  gap: var(--tfm-space-4);
+  margin-bottom: var(--tfm-space-5);
+}
+
+.tfm-contato-sep:not(:first-child) {
+  margin-top: var(--tfm-space-7);
+}
+
+.tfm-contato-sep-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-xs);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  text-transform: uppercase;
+  color: var(--tfm-light-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tfm-contato-sep .tfm-dial-rule {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Dados da emissora ---------------------------------------------------
+   Grade de duas colunas: rótulo em mono à esquerda, valor à direita. Alinha
+   os cinco pares numa coluna só, coisa que <strong> + <br> não fazia.
+   ------------------------------------------------------------------------- */
+.tfm-contato-dados {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: var(--tfm-space-3) var(--tfm-space-5);
+  margin: 0;
+}
+
+.tfm-contato-dados dt {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-muted);
+  padding-top: 2px;
+}
+
+.tfm-contato-dados dd {
+  margin: 0;
+  color: var(--tfm-light-text);
+  font-size: var(--tfm-text-sm);
+  line-height: 1.5;
+}
+
+.tfm-contato-dados a {
+  color: var(--tfm-red-dark);
+  border-bottom: 1px solid transparent;
+}
+
+.tfm-contato-dados a:hover {
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
+/* ---- Contatos com WhatsApp ------------------------------------------------ */
+.tfm-contato-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tfm-contato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tfm-space-3);
+  padding: var(--tfm-space-3) 0;
+  border-bottom: 1px solid var(--tfm-light-border);
+}
+
+.tfm-contato-row:last-child {
+  border-bottom: none;
+}
+
+.tfm-contato-row-nome {
+  font-weight: 600;
+  color: var(--tfm-light-text);
+}
+
+.tfm-contato-whats-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tfm-space-2);
+  min-height: 40px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-sm);
+  font-size: var(--tfm-text-sm);
+  font-weight: 600;
+  color: var(--tfm-light-text);
+  transition: border-color var(--tfm-fast), background var(--tfm-fast),
+    color var(--tfm-fast);
+}
+
+.tfm-contato-whats-btn:hover {
+  background: var(--tfm-red);
+  border-color: var(--tfm-red);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---- Formulário ----------------------------------------------------------- */
+.tfm-contato-form {
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-md);
+  padding: clamp(24px, 2.6vw, 40px);
+  position: sticky;
+  top: var(--tfm-space-6);
+}
+
+.tfm-contato-form-titulo {
+  font-family: var(--tfm-font-display);
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  letter-spacing: var(--tfm-tracking-tight);
+  color: var(--tfm-light-text);
+  margin: 0;
+}
+
+.tfm-contato-hint {
+  font-size: var(--tfm-text-sm);
+  line-height: 1.55;
+  color: var(--tfm-light-text-muted);
+  margin: var(--tfm-space-3) 0 var(--tfm-space-6);
+}
+
+.tfm-contato-field {
+  margin-bottom: var(--tfm-space-5);
+}
+
+.tfm-contato-field label {
+  display: block;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tfm-light-text-secondary);
+  margin-bottom: var(--tfm-space-2);
+}
+
+.tfm-contato-opcional {
+  color: var(--tfm-light-text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Mesmo acabamento do campo de busca em Notícias: raio pequeno, filete de
+   1px e o foco marcado pela borda escura. */
+.tfm-contato-field input,
+.tfm-contato-field textarea {
+  width: 100%;
+  background: var(--tfm-light-surface);
+  border: 1px solid var(--tfm-light-border);
+  border-radius: var(--tfm-radius-md);
+  padding: 13px 14px;
+  color: var(--tfm-light-text);
+  font-family: inherit;
+  font-size: var(--tfm-text-sm);
+  resize: vertical;
+  transition: border-color var(--tfm-fast);
+}
+
+.tfm-contato-field input:focus,
+.tfm-contato-field textarea:focus {
+  outline: none;
+  border-color: var(--tfm-light-text);
+}
+
+.tfm-contato-field input:focus-visible,
+.tfm-contato-field textarea:focus-visible {
+  outline: 2px solid var(--tfm-red);
+  outline-offset: 2px;
+}
+
+.tfm-contato-actions {
+  display: flex;
+  gap: var(--tfm-space-3);
+  flex-wrap: wrap;
+}
+
+.tfm-contato-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tfm-space-2);
+  flex: 1;
+  /* Largura mínima igual à do rótulo mais longo sem quebrar. Quando os dois
+     não cabem lado a lado, o flex-wrap do container empilha cada um em uma
+     linha inteira — melhor que "ENVIAR POR / WHATSAPP" em duas linhas. */
+  min-width: 235px;
+  min-height: 48px;
+  white-space: nowrap;
+  border: none;
+  padding: 0 20px;
+  border-radius: var(--tfm-radius-md);
+  font-size: var(--tfm-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--tfm-fast), border-color var(--tfm-fast),
+    opacity var(--tfm-fast);
+}
+
+.tfm-contato-btn-primary {
+  background: var(--tfm-red);
+  color: #fff;
+}
+
+.tfm-contato-btn-primary:hover:not(:disabled) {
+  background: var(--tfm-red-bright);
+}
+
+.tfm-contato-btn-secondary {
+  background: transparent;
+  border: 1px solid var(--tfm-light-border);
+  color: var(--tfm-light-text);
+}
+
+.tfm-contato-btn-secondary:hover:not(:disabled) {
+  border-color: var(--tfm-light-text);
+  background: rgba(8, 8, 8, 0.04);
+}
+
+.tfm-contato-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tfm-contato-aviso {
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  letter-spacing: 0.06em;
+  color: var(--tfm-light-text-muted);
+  margin: var(--tfm-space-4) 0 0;
+}
+
+@media (max-width: 900px) {
+  .tfm-contato-inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grudado no topo só faz sentido quando há uma coluna ao lado rolando. */
+  .tfm-contato-form {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .tfm-contato-dados {
+    grid-template-columns: 1fr;
+    gap: 2px var(--tfm-space-4);
+  }
+
+  .tfm-contato-dados dd {
+    margin-bottom: var(--tfm-space-3);
+  }
+
+  .tfm-contato-btn {
+    width: 100%;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/Users/giovane/Projects/topfm-react 2/src/index.css">:root {
+  /* ---- Cor -------------------------------------------------------------
+     Paleta neutra. O preto anterior (#0a0806) tinha viés quente e puxava
+     para o marrom quando ampliado em faixas grandes. Agora a escala é
+     acromática — só preto, grafite e branco — e a única cor com temperatura
+     é o vermelho da marca.
+     Regra da casa: vermelho significa "no ar" / destaque editorial.
+     Amarelo é reservado a número e palavra-chave sobre fundo escuro. */
+  --tfm-black: #080808;
+  --tfm-ink-1: #0d0d0d;
+  --tfm-ink-2: #111111;
+  --tfm-ink-3: #161616;
+  --tfm-ink-4: #1e1e1e;
+  --tfm-white: #ffffff;
+
+  --tfm-red: #ed2d39;
+  --tfm-red-bright: #ff4450;
+  --tfm-red-dark: #c31f2a;
+  --tfm-red-soft: rgba(237, 45, 57, 0.14);
+
+  --tfm-gold: #fff200;
+  --tfm-gold-dark: #d4c800;
+  --tfm-gold-ink: #6f6600;
+
+  /* Aliases mantidos: componentes antigos ainda referenciam estes nomes. */
+  --tfm-surface-2: var(--tfm-ink-2);
+  --tfm-surface-3: var(--tfm-ink-4);
+
+  --tfm-text-primary: #f6f6f6;
+  --tfm-text-secondary: #b9b9b9;
+  --tfm-text-muted: #858585;
+
+  --tfm-border-soft: rgba(255, 255, 255, 0.09);
+  --tfm-border-strong: rgba(255, 255, 255, 0.22);
+
+  --tfm-light-bg: #f4f4f5;
+  --tfm-light-surface: #ffffff;
+  --tfm-light-border: rgba(8, 8, 8, 0.12);
+  --tfm-light-text: #0d0d0d;
+  --tfm-light-text-secondary: #474747;
+  --tfm-light-text-muted: #767676;
+
+  /* ---- Tipografia ------------------------------------------------------
+     Archivo no display: grotesca de traço largo, com peso de sinalização.
+     Plex Sans no texto corrido. Plex Mono só para número: frequência,
+     horário, grade — número em mono não dança quando atualiza. */
+  --tfm-font-display: "Archivo", system-ui, sans-serif;
+  --tfm-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --tfm-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --tfm-text-xs: 0.75rem;
+  --tfm-text-sm: 0.8125rem;
+  --tfm-text-base: 1.0625rem;
+  --tfm-text-lg: 1.1875rem;
+  --tfm-display-xs: 1.375rem;
+  --tfm-display-sm: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --tfm-display-md: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+  --tfm-display-lg: clamp(2.75rem, 1.3rem + 6.4vw, 6rem);
+
+  --tfm-tracking-tight: -0.025em;
+  --tfm-tracking-wide: 0.09em;
+  --tfm-leading-tight: 1.05;
+  --tfm-leading-body: 1.65;
+
+  /* ---- Espaço ---------------------------------------------------------- */
+  --tfm-space-1: 4px;
+  --tfm-space-2: 8px;
+  --tfm-space-3: 12px;
+  --tfm-space-4: 16px;
+  --tfm-space-5: 24px;
+  --tfm-space-6: 32px;
+  --tfm-space-7: 48px;
+  --tfm-space-8: 64px;
+  --tfm-space-9: 96px;
+  --tfm-section-y: clamp(56px, 7vw, 112px);
+  --tfm-gutter: clamp(16px, 2.2vw, 30px);
+
+  --tfm-gap-sm: var(--tfm-space-4);
+  --tfm-gap-md: var(--tfm-space-5);
+  --tfm-gap-lg: var(--tfm-space-7);
+
+  /* Raio pequeno e escalonado — acabamento editorial, não de template. */
+  --tfm-radius-sm: 3px;
+  --tfm-radius-md: 6px;
+  --tfm-radius-lg: 10px;
+  --tfm-radius-pill: 999px;
+
+  --tfm-maxw: 1640px;
+  --tfm-measure: 66ch;
+
+  --tfm-fast: 0.18s ease;
+  --tfm-med: 0.3s ease;
+  --tfm-shadow-soft: 0 1px 2px rgba(8, 8, 8, 0.05), 0 10px 26px rgba(8, 8, 8, 0.08);
+  --tfm-shadow-red: 0 6px 18px rgba(237, 45, 57, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tfm-black);
+  color: var(--tfm-text-primary);
+  font-family: var(--tfm-font-body);
+  font-size: var(--tfm-text-base);
+  line-height: var(--tfm-leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--tfm-font-display);
+  line-height: var(--tfm-leading-tight);
+  letter-spacing: var(--tfm-tracking-tight);
+  text-wrap: balance;
+  margin: 0;
+}
+
+a {
+  color: var(--tfm-red);
+  text-decoration: none;
+  transition: color var(--tfm-fast);
+}
+
+a:hover {
+  color: var(--tfm-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tfm-gold);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--tfm-red);
+  color: #fff;
+}
+
+/* Números — frequência, horário, grade — sempre em mono tabular. */
+.tfm-num {
+  font-family: var(--tfm-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.tfm-prose {
+  max-width: var(--tfm-measure);
+}
+
+/* ---- Corte de texto --------------------------------------------------
+   Utilitários usados pelos cards. Sem eles, uma manchete longa empurra o
+   card e a linha da grade perde o alinhamento. */
+.tfm-clamp-1,
+.tfm-clamp-2,
+.tfm-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tfm-clamp-1 {
+  -webkit-line-clamp: 1;
+}
+.tfm-clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.tfm-clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+@keyframes tfm-live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(237, 45, 57, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0);
+  }
+}
+
+@keyframes tfm-onair-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(237, 45, 57, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(237, 45, 57, 0);
+  }
+}
+
+/* ---- Entrada na viewport ---------------------------------------------
+   Aplicado pelo componente <Reveal>, que só liga a classe quando o bloco
+   entra em cena. Transform + opacity, as duas propriedades que o navegador
+   anima sem recalcular layout. */
+.tfm-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--tfm-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.tfm-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ---- Título de seção -------------------------------------------------
+   O único ornamento do site é a régua de dial: as marcas de sintonia de um
+   rádio analógico, com traço alto a cada cinco. Vem do objeto que o site
+   trata, e não de um gradiente decorativo. */
+.tfm-section-title {
+  font-size: var(--tfm-display-sm);
+  font-weight: 800;
+  margin: 0;
+  color: var(--tfm-light-text);
+}
+
+.tfm-section-title-dark {
+  color: var(--tfm-text-primary);
+}
+
+.tfm-eyebrow {
+  display: block;
+  font-family: var(--tfm-font-mono);
+  font-size: var(--tfm-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tfm-tracking-wide);
+  text-transform: uppercase;
+  color: var(--tfm-red);
+  margin-bottom: var(--tfm-space-3);
+}
+
+.tfm-dial-rule {
+  height: 14px;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 55px);
+  background-size: 100% 5px, 100% 12px;
+  background-position: left bottom, left bottom;
+  background-repeat: repeat-x;
+  color: var(--tfm-light-text-secondary);
+  opacity: 0.65;
+}
+
+.tfm-dial-rule-dark {
+  color: var(--tfm-text-secondary);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .tfm-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style></head>
+  <body>
+    <div id="root"><audio preload="none"></audio><div style="min-height: 100vh; display: flex; flex-direction: column;"><header class="tfm-header "><div class="tfm-header-inner"><a class="tfm-header-brand" aria-label="Top FM Bauru, início" href="http://localhost:5173/"><img src="./Top FM Bauru — 101,3 MHz_files/logo.png" alt="" class="tfm-header-logo"></a><nav class="tfm-header-nav-desktop" aria-label="Navegação principal"><a class="active" href="http://localhost:5173/" aria-current="page">Início</a><a class="" href="http://localhost:5173/noticias">Notícias</a><a class="" href="http://localhost:5173/programas">Programas</a><a class="" href="http://localhost:5173/programacao">Programação</a><a class="" href="http://localhost:5173/equipe">Equipe</a><a class="" href="http://localhost:5173/quem-somos">Quem Somos</a><a class="" href="http://localhost:5173/contato">Contato</a></nav><button type="button" class="tfm-ao-vivo " disabled="" title="URL do stream ainda não configurada"><span class="tfm-ao-vivo-dot"></span>Ouvir ao vivo</button><button type="button" class="tfm-header-toggle" aria-label="Abrir menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></button></div></header><main style="flex: 1 1 0%; padding-bottom: 96px;"><section class="tfm-artistas-hero" aria-label="Rádio Top FM"><div class="tfm-artistas-fotos" aria-hidden="true"><img src="./Top FM Bauru — 101,3 MHz_files/henrique-juliano.jpg" alt="" decoding="async" fetchpriority="high" class="" style="--foto-posicao: 65% 35%; --foto-mobile: 68% 35%;"><img src="./Top FM Bauru — 101,3 MHz_files/matheus-kauan.jpg" alt="" decoding="async" fetchpriority="low" class="" style="--foto-posicao: 50% 30%; --foto-mobile: 48% 25%;"><img src="./Top FM Bauru — 101,3 MHz_files/simone-mendes.jpg" alt="" decoding="async" fetchpriority="low" class="is-active" style="--foto-posicao: 50% 35%; --foto-mobile: 50% 35%;"><img src="./Top FM Bauru — 101,3 MHz_files/maiara-maraisa.webp" alt="" decoding="async" fetchpriority="low" class="" style="--foto-posicao: 55% 28%; --foto-mobile: 54% 25%;"><img src="./Top FM Bauru — 101,3 MHz_files/ana-castela.jpg" alt="" decoding="async" fetchpriority="low" class="" style="--foto-posicao: 45% 28%; --foto-mobile: 43% 28%;"><img src="./Top FM Bauru — 101,3 MHz_files/luan-santana.jpg" alt="" decoding="async" fetchpriority="low" class="" style="--foto-posicao: 50% 45%; --foto-mobile: 48% 42%;"><img src="./Top FM Bauru — 101,3 MHz_files/luan-pereira.jpg" alt="" decoding="async" fetchpriority="low" class="" style="--foto-posicao: 50% 40%; --foto-mobile: 48% 38%;"></div><div class="tfm-artistas-inner"><div class="tfm-artistas-texto"><h1 class="tfm-artistas-titulo" aria-label="TOP FM - 101.3. Você em primeiro lugar!"><span class="tfm-titulo-fm">TOP FM - 101.3</span><span class="tfm-titulo-voce">VOCÊ EM</span><span class="tfm-titulo-lugar">1º LUGAR!</span></h1><button type="button" class="tfm-artistas-ouvir" disabled=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"></path></svg>Ouvir ao vivo</button><p class="tfm-artistas-mensagem" role="status">Transmissão indisponível no momento.</p></div><div class="tfm-artistas-rodape"><p class="tfm-artistas-nome" aria-live="off" aria-atomic="true">Simone Mendes</p><div class="tfm-artistas-controles"><button type="button" aria-label="Pausar troca de fotos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"></path></svg></button></div></div></div></section><section class="tfm-home-section tfm-home-section-light"><div class="tfm-home-inner"><div class="tfm-home-section-header"><div><span class="tfm-eyebrow">Da redação</span><h2 class="tfm-section-title">Notícias</h2></div><a class="tfm-home-see-all" href="http://localhost:5173/noticias">Ver todas →</a></div><div class="tfm-home-noticias"><div class="tfm-reveal is-in tfm-home-noticias-destaque" style="--tfm-reveal-delay: 0ms;"><a class="tfm-news-card tfm-news-card-overlay" href="http://localhost:5173/noticias/10"><div class="tfm-news-card-overlay-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/q5n59fz4hncgjgae9bss.jpg" alt="Teste de autoria do colunista" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><span class="tfm-news-card-scrim" aria-hidden="true"></span><div class="tfm-news-card-overlay-body"><span class="tfm-news-tag">Notícias</span><h3 class="tfm-news-card-overlay-title tfm-clamp-3">Teste de autoria do colunista</h3><p class="tfm-news-card-overlay-resumo tfm-clamp-2">Verificando o autor da notícia.</p><div class="tfm-news-card-meta tfm-news-card-meta-dark"><span class="tfm-num">12 de outubro de 2026</span><span class="tfm-news-card-cta">Ler matéria →</span></div></div></a></div><div class="tfm-home-noticias-lista"><p class="tfm-home-noticias-lista-titulo">Últimas do portal</p><div class="tfm-reveal is-in" style="--tfm-reveal-delay: 70ms;"><a class="tfm-news-card tfm-news-card-list" href="http://localhost:5173/noticias/9"><div class="tfm-news-card-list-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/nfz78sgp13yrdntxsmfc.jpg" alt="Primeira matéria do colunista" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div class="tfm-news-card-list-body"><span class="tfm-news-kicker">Notícias</span><h3 class="tfm-news-card-list-title tfm-clamp-3">Primeira matéria do colunista</h3><span class="tfm-news-card-date tfm-num">12 de outubro de 2026</span></div></a></div><div class="tfm-reveal is-in" style="--tfm-reveal-delay: 130ms;"><a class="tfm-news-card tfm-news-card-list" href="http://localhost:5173/noticias/8"><div class="tfm-news-card-list-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/bxtgeeafol0p3xuky7vb.png" alt="teste noticia" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div class="tfm-news-card-list-body"><span class="tfm-news-kicker">Notícias</span><h3 class="tfm-news-card-list-title tfm-clamp-3">teste noticia</h3><span class="tfm-news-card-date tfm-num">12 de outubro de 2026</span></div></a></div><div class="tfm-reveal is-in" style="--tfm-reveal-delay: 190ms;"><a class="tfm-news-card tfm-news-card-list" href="http://localhost:5173/noticias/7"><div class="tfm-news-card-list-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/z4oqibdfyk7abtyuyhm9.webp" alt="teste noticia" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div class="tfm-news-card-list-body"><span class="tfm-news-kicker">Notícias</span><h3 class="tfm-news-card-list-title tfm-clamp-3">teste noticia</h3><span class="tfm-news-card-date tfm-num">12 de outubro de 2026</span></div></a></div><div class="tfm-reveal is-in" style="--tfm-reveal-delay: 250ms;"><a class="tfm-news-card tfm-news-card-list" href="http://localhost:5173/noticias/6"><div class="tfm-news-card-list-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/r7gukfq17odpowpcoljx.png" alt="kdnaskjdnaksjdnsa" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div class="tfm-news-card-list-body"><span class="tfm-news-kicker">Dicas</span><h3 class="tfm-news-card-list-title tfm-clamp-3">kdnaskjdnaksjdnsa</h3><span class="tfm-news-card-date tfm-num">21 de setembro de 2026</span></div></a></div></div></div></div></section><section class="tfm-onair" aria-label="No ar agora"><div class="tfm-onair-inner"><div class="tfm-onair-conteudo"><p class="tfm-onair-eyebrow"><span class="tfm-onair-dot" aria-hidden="true"></span>Ao vivo<span class="tfm-onair-freq tfm-num">101,3 MHz</span></p><h2 class="tfm-onair-titulo">Programação Musical</h2><p class="tfm-onair-apresentador">Seleção musical sem interrupções, direto do estúdio.</p><div class="tfm-onair-meta"><span class="tfm-onair-meta-item">Segunda-feira</span></div><div class="tfm-onair-acoes"><button type="button" class="tfm-onair-btn" disabled="" title="URL do stream ainda não configurada"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>Stream não configurado</button><span class="tfm-onair-sinal"><span class="tfm-eq" aria-hidden="true"><span class="tfm-eq-bar" style="--tfm-eq-i: 0;"></span><span class="tfm-eq-bar" style="--tfm-eq-i: 1;"></span><span class="tfm-eq-bar" style="--tfm-eq-i: 2;"></span><span class="tfm-eq-bar" style="--tfm-eq-i: 3;"></span><span class="tfm-eq-bar" style="--tfm-eq-i: 4;"></span></span>Em pausa</span></div></div><div class="tfm-onair-arte"><div class="tfm-onair-arte-img" aria-hidden="true"></div><span class="tfm-onair-arte-tag">No ar</span></div></div></section><section class="tfm-home-section tfm-home-section-light"><div class="tfm-home-inner"><div class="tfm-home-section-header"><div><span class="tfm-eyebrow">Grade de hoje</span><h2 class="tfm-section-title">Programação — Segunda-feira</h2></div><a class="tfm-home-see-all" href="http://localhost:5173/programacao">Semana completa →</a></div><div class="tfm-home-timeline-wrap"><div class="tfm-reveal" style="--tfm-reveal-delay: 0ms;"><div class="tfm-schedule-empty">Nenhum programa cadastrado para este dia.</div></div></div></div></section><section class="tfm-home-section tfm-home-section-dark"><div class="tfm-home-inner"><div class="tfm-home-section-header"><div><span class="tfm-eyebrow">Na antena</span><h2 class="tfm-section-title tfm-section-title-dark">Programas</h2></div><a class="tfm-home-see-all tfm-home-see-all-dark" href="http://localhost:5173/programas">Ver todos →</a></div><div class="tfm-carousel"><div class="tfm-carousel-viewport"><div class="tfm-carousel-track" aria-live="off" style="--tfm-i: 0; --tfm-n: 4;"><div class="tfm-carousel-slide"><article class="tfm-program-card"><div class="tfm-program-card-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/paujph4tshlr2mafubq1.webp" alt="Manhã Top" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><span class="tfm-program-card-scrim" aria-hidden="true"></span><div class="tfm-program-card-body"><h3 class="tfm-program-card-title tfm-clamp-2">Manhã Top</h3><p class="tfm-program-card-apresentador tfm-clamp-1">João Silvaaaa</p><p class="tfm-program-card-descricao tfm-clamp-2">Música, notícias e informação</p></div></article></div><div class="tfm-carousel-slide"><article class="tfm-program-card"><div class="tfm-program-card-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/yzskrf9r5kqulitw6aq0.png" alt="Manhã Top 2" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><span class="tfm-program-card-scrim" aria-hidden="true"></span><div class="tfm-program-card-body"><h3 class="tfm-program-card-title tfm-clamp-2">Manhã Top 2</h3><p class="tfm-program-card-apresentador tfm-clamp-1">João Silvaaaa</p><p class="tfm-program-card-descricao tfm-clamp-2">Música, notícias e informação</p></div></article></div><div class="tfm-carousel-slide"><article class="tfm-program-card"><div class="tfm-program-card-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/lgkcul59qq5smvefeh1q.webp" alt="Manhã Top 3" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><span class="tfm-program-card-scrim" aria-hidden="true"></span><div class="tfm-program-card-body"><h3 class="tfm-program-card-title tfm-clamp-2">Manhã Top 3</h3><p class="tfm-program-card-apresentador tfm-clamp-1">João Silvaaaa</p><p class="tfm-program-card-descricao tfm-clamp-2">Música, notícias e informação</p></div></article></div><div class="tfm-carousel-slide"><article class="tfm-program-card"><div class="tfm-program-card-img" aria-hidden="true"></div><span class="tfm-program-card-scrim" aria-hidden="true"></span><div class="tfm-program-card-body"><h3 class="tfm-program-card-title tfm-clamp-2">Programa Area 51</h3><p class="tfm-program-card-apresentador tfm-clamp-1">Wendel, Edson, Daniel</p><p class="tfm-program-card-descricao tfm-clamp-2">dkasjdkasjdkasjdkajdkajdkasjdkas</p></div></article></div><div class="tfm-carousel-slide"><article class="tfm-program-card"><div class="tfm-program-card-img" style="overflow: hidden;"><img src="./Top FM Bauru — 101,3 MHz_files/ai7cx0gq9cadofhwozgl.webp" alt="teste" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><span class="tfm-program-card-scrim" aria-hidden="true"></span><div class="tfm-program-card-body"><h3 class="tfm-program-card-title tfm-clamp-2">teste</h3><p class="tfm-program-card-apresentador tfm-clamp-1">teste</p><p class="tfm-program-card-descricao tfm-clamp-2">dsadasd</p></div></article></div></div></div><div class="tfm-carousel-controles"><div class="tfm-carousel-pontos"><button type="button" class="tfm-carousel-ponto ativo" aria-label="Ir para o programa 1" aria-current="true"></button><button type="button" class="tfm-carousel-ponto " aria-label="Ir para o programa 2" aria-current="false"></button></div><div class="tfm-carousel-setas"><button type="button" aria-label="Programa anterior" class="tfm-carousel-seta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" aria-label="Próximo programa" class="tfm-carousel-seta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button></div></div></div></div></section><section class="tfm-promo" aria-label="Promoção Top FM"><div class="tfm-promo-fundo" aria-hidden="true" style="background-image: url(&quot;/estudio.jpg&quot;);"></div><div class="tfm-promo-inner"><p class="tfm-promo-etiqueta">Promoção Top FM</p><h2 class="tfm-promo-titulo">Ingressos, brindes e experiências exclusivas</h2><p class="tfm-promo-texto">Toda semana a Top FM sorteia ingressos de shows, kits de parceiros e convites para os bastidores do estúdio. Fique de olho na programação e participe pelo Instagram.</p><a class="tfm-promo-cta" href="https://instagram.com/topfmbauru" target="_blank" rel="noopener noreferrer">Quero participar<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div></section><section class="tfm-home-section tfm-home-section-light"><div class="tfm-home-inner"><div class="tfm-home-section-header"><div><span class="tfm-eyebrow">Quem fala com você</span><h2 class="tfm-section-title">Equipe</h2></div><a class="tfm-home-see-all" href="http://localhost:5173/equipe">Conhecer todos →</a></div><div class="tfm-home-team-grid"><div class="tfm-reveal" style="--tfm-reveal-delay: 0ms;"><article class="tfm-team-card tfm-team-card--light"><div class="tfm-team-card-img" aria-hidden="true"></div><span class="tfm-team-card-scrim" aria-hidden="true"></span><div class="tfm-team-card-body"><h3 class="tfm-team-card-name tfm-clamp-2">asd</h3><p class="tfm-team-card-cargo tfm-clamp-1">asd</p></div></article></div><div class="tfm-reveal" style="--tfm-reveal-delay: 70ms;"><article class="tfm-team-card tfm-team-card--light"><div class="tfm-team-card-img" aria-hidden="true"></div><span class="tfm-team-card-scrim" aria-hidden="true"></span><div class="tfm-team-card-body"><h3 class="tfm-team-card-name tfm-clamp-2">Maicon</h3><p class="tfm-team-card-cargo tfm-clamp-1">Locutor</p></div></article></div><div class="tfm-reveal" style="--tfm-reveal-delay: 140ms;"><article class="tfm-team-card tfm-team-card--light"><div class="tfm-team-card-img" aria-hidden="true"></div><span class="tfm-team-card-scrim" aria-hidden="true"></span><div class="tfm-team-card-body"><h3 class="tfm-team-card-name tfm-clamp-2">test</h3><p class="tfm-team-card-cargo tfm-clamp-1">asda</p></div></article></div><div class="tfm-reveal" style="--tfm-reveal-delay: 210ms;"><article class="tfm-team-card tfm-team-card--light"><div class="tfm-team-card-img" aria-hidden="true"></div><span class="tfm-team-card-scrim" aria-hidden="true"></span><div class="tfm-team-card-body"><h3 class="tfm-team-card-name tfm-clamp-2">asdas</h3><p class="tfm-team-card-cargo tfm-clamp-1">asda</p><a href="https://instagram.com/dasasd" target="_blank" rel="noopener noreferrer" class="tfm-team-card-social" aria-label="Instagram de asdas"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg><span>@dasasd</span></a></div></article></div></div></div></section><section class="tfm-numeros" aria-label="A Top FM em números"><div class="tfm-numeros-inner"><p class="tfm-numeros-eyebrow">A Top FM em números</p><div class="tfm-numeros-grid"><div class="tfm-numero"><div class="tfm-numero-valor">101,3<span class="tfm-numero-unidade">MHz</span></div><div class="tfm-numero-rotulo">Frequência em Bauru</div></div><div class="tfm-numero"><div class="tfm-numero-valor">92</div><div class="tfm-numero-rotulo">Municípios no alcance do sinal</div></div><div class="tfm-numero"><div class="tfm-numero-valor">2<span class="tfm-numero-unidade">milhões</span></div><div class="tfm-numero-rotulo">Habitantes cobertos</div></div><div class="tfm-numero"><div class="tfm-numero-valor">2004</div><div class="tfm-numero-rotulo">No ar desde</div></div></div></div></section><section class="tfm-social" aria-label="Redes sociais da Top FM Bauru"><div class="tfm-social-inner"><div class="tfm-social-cabecalho"><span class="tfm-eyebrow">Redes sociais</span><h2 class="tfm-social-titulo">Siga a Top FM Bauru</h2><p class="tfm-social-texto">Bastidores, promoções e flashes ao vivo direto do estúdio — 101,3 MHz.</p></div><div class="tfm-social-grid" style="--tfm-social-n: 2;"><a class="tfm-social-card tfm-social-card--instagram" href="https://instagram.com/topfmbauru" target="_blank" rel="noopener noreferrer"><span class="tfm-social-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg></span><span class="tfm-social-nome">Instagram</span><span class="tfm-social-handle">@topfmbauru</span><span class="tfm-social-descricao">Bastidores, flashes e promoções</span></a><a class="tfm-social-card tfm-social-card--site" href="https://www.topfmbauru.com.br/" target="_blank" rel="noopener noreferrer"><span class="tfm-social-icone" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.4 9h17.2M3.4 15h17.2"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path></svg></span><span class="tfm-social-nome">Site oficial</span><span class="tfm-social-handle">topfmbauru.com.br</span><span class="tfm-social-descricao">Tudo da Top FM em um lugar só</span></a></div></div></section></main><footer class="tfm-footer"><div class="tfm-footer-grid"><div><h2 class="tfm-footer-brand">TOP FM</h2><p class="tfm-footer-text">A rádio que toca os maiores sucessos sertanejos, informação e entretenimento direto de Bauru.</p><div class="tfm-footer-social"><a href="https://instagram.com/topfmbauru" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="tfm-footer-social-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a><a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="tfm-footer-social-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg></a><a href="https://wa.me/5511999991013" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="tfm-footer-social-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.71.45 3.38 1.3 4.85L2 22l5.36-1.4a9.9 9.9 0 0 0 4.68 1.19h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2m0 1.8c2.19 0 4.24.85 5.79 2.4a8.13 8.13 0 0 1 2.4 5.79c0 4.51-3.67 8.18-8.19 8.18a8.2 8.2 0 0 1-4.16-1.14l-.3-.17-3.18.83.85-3.1-.19-.32a8.13 8.13 0 0 1-1.25-4.35c0-4.51 3.67-8.18 8.18-8.18M8.53 6.87c-.16 0-.43.06-.65.3-.22.24-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.72 2.77 4.28 3.77 2.13.84 2.57.68 3.03.63.46-.05 1.5-.61 1.71-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.48-.3-.25-.13-1.5-.74-1.73-.82-.23-.09-.4-.13-.57.13-.17.25-.65.82-.8.99-.15.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.4-.8-1.9-.19-.46-.39-.44-.57-.45z"></path></svg></a></div></div><div><h3 class="tfm-footer-heading">Links</h3><div class="tfm-footer-links"><a href="http://localhost:5173/">Início</a><a href="http://localhost:5173/noticias">Notícias</a><a href="http://localhost:5173/programas">Programas</a><a href="http://localhost:5173/programacao">Programação</a><a href="http://localhost:5173/equipe">Equipe</a><a href="http://localhost:5173/quem-somos">Quem Somos</a><a href="http://localhost:5173/contato">Contato</a></div></div><div><h3 class="tfm-footer-heading">Últimas notícias</h3><div class="tfm-footer-news"><a class="tfm-footer-news-item" href="http://localhost:5173/noticias/10"><span class="tfm-footer-news-thumb"></span><span>Teste de autoria do colunista</span></a><a class="tfm-footer-news-item" href="http://localhost:5173/noticias/9"><span class="tfm-footer-news-thumb"></span><span>Primeira matéria do colunista</span></a><a class="tfm-footer-news-item" href="http://localhost:5173/noticias/8"><span class="tfm-footer-news-thumb"></span><span>teste noticia</span></a></div></div><div><h3 class="tfm-footer-heading">Contato</h3><div class="tfm-footer-contact"><span>Rua Araújo Leite, 36-63 — Bauru/SP</span><span>(14) 3222-1155 · (14) 3227-0855</span><a href="mailto:comercial@topfmbauru.com.br">comercial@topfmbauru.com.br</a></div></div></div><div class="tfm-footer-bottom">© 2026 Top FM Bauru — 101,3 MHz · <a href="https://www.topfmbauru.com.br/" target="_blank" rel="noopener noreferrer">www.topfmbauru.com.br</a></div></footer><div class="tfm-player"><div class="tfm-player-inner"><button type="button" aria-label="Ouvir ao vivo" disabled="" title="URL do stream ainda não configurada" class="tfm-player-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></button><div class="tfm-player-status "><span class="tfm-player-status-dot"></span><span>Em pausa</span></div><div class="tfm-player-thumb"></div><div class="tfm-player-info"><div class="tfm-player-title">Programação Musical</div><div class="tfm-player-subtitle ">Stream não configurado</div></div><div class="tfm-player-volume"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tfm-text-muted);"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg><input type="range" min="0" max="1" step="0.05" aria-label="Volume" value="0.8"></div></div></div></div></div>
+    <script type="module" src="./Top FM Bauru — 101,3 MHz_files/main.jsx"></script>
+  
+</body></html>

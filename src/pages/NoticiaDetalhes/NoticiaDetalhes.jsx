@@ -1,5 +1,10 @@
 import { useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import {
+  useParams,
+  useLocation,
+  Link,
+  Navigate,
+} from "react-router-dom";
 import { useApiResource } from "../../hooks/useApiResource";
 import {
   pick,
@@ -7,7 +12,6 @@ import {
   formatDate,
   nomeCategoria,
   mapaCategorias,
-  mapearNoticia,
 } from "../../utils/format";
 import Img from "../../components/Img/Img";
 import NewsCard from "../../components/NewsCard/NewsCard";
@@ -15,9 +19,115 @@ import Reveal from "../../components/Reveal/Reveal";
 import Loading from "../../components/Loading/Loading";
 import ErrorMessage from "../../components/ErrorMessage/ErrorMessage";
 import "./NoticiaDetalhes.css";
+import DOMPurify from "dompurify";
+
+function idDoYoutube(valor) {
+  if (!valor) return "";
+
+  try {
+    const url = new URL(valor.startsWith("//") ? "https:" + valor : valor);
+    if (!["http:", "https:"].includes(url.protocol)) return "";
+
+    const host = url.hostname.replace(/^www\./, "");
+    let id = "";
+
+    if (host === "youtu.be") {
+      id = url.pathname.slice(1);
+    } else if (
+      ["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
+    ) {
+      id = url.pathname === "/watch"
+        ? url.searchParams.get("v")
+        : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)\/?$/)?.[1];
+    }
+
+    return /^[\w-]{11}$/.test(id || "") ? id : "";
+  } catch {
+    return "";
+  }
+}
+
+function prepararTextoMateria(valor) {
+  const original = typeof valor === "string" ? valor.trim() : "";
+  const modelo = document.createElement("template");
+
+  if (/<[a-z][\w:-]*(?:\s[^<>]*)?\/?>/i.test(original)) {
+    modelo.innerHTML = original;
+  } else {
+    if (!idDoYoutube(original)) return { html: "", texto: original };
+
+    const paragrafo = document.createElement("p");
+    paragrafo.textContent = original;
+    modelo.content.append(paragrafo);
+  }
+
+  // Guarda a posição dos vídeos antes de limpar o HTML do editor.
+  for (const embed of modelo.content.querySelectorAll("iframe, oembed")) {
+    const endereco = embed.getAttribute("src") || embed.getAttribute("url");
+    const id = idDoYoutube(endereco);
+
+    if (!id) {
+      embed.remove();
+      continue;
+    }
+
+    const link = document.createElement("a");
+    link.href = `https://youtu.be/${id}`;
+    link.textContent = link.href;
+    embed.replaceWith(link);
+  }
+
+  const fragmento = DOMPurify.sanitize(modelo.innerHTML, {
+    RETURN_DOM_FRAGMENT: true,
+    ALLOWED_TAGS: [
+      "div", "p", "br", "strong", "b", "em", "i", "u", "s",
+      "h2", "h3", "h4", "ul", "ol", "li", "blockquote",
+      "a", "figure", "figcaption", "img",
+    ],
+    ALLOWED_ATTR: ["href", "src", "alt", "title", "start", "value"],
+    ALLOW_DATA_ATTR: false,
+    ALLOW_ARIA_ATTR: false,
+  });
+
+  const recipiente = document.createElement("div");
+  recipiente.append(fragmento);
+
+  for (const elemento of recipiente.querySelectorAll("a[href], p, div")) {
+    const ehLink = elemento.matches("a");
+    if (!ehLink && elemento.children.length > 0) continue;
+
+    const endereco = ehLink
+      ? elemento.getAttribute("href")
+      : elemento.textContent.trim();
+
+    const id = idDoYoutube(endereco);
+    if (!id) continue;
+
+    const player = document.createElement("iframe");
+    player.src = `https://www.youtube.com/embed/${id}`;
+    player.title = "Vídeo da matéria no YouTube";
+    player.className = "tfm-detalhe-youtube";
+    player.loading = "lazy";
+    player.allowFullscreen = true;
+    player.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+
+    elemento.replaceWith(player);
+  }
+
+  const html = recipiente.innerHTML;
+
+  recipiente
+    .querySelectorAll("p, div, br, li, h2, h3, h4, blockquote, figcaption")
+    .forEach((elemento) => elemento.after(" "));
+
+  const texto = recipiente.textContent.replace(/\s+/g, " ").trim();
+  return { html, texto };
+}
 
 export default function NoticiaDetalhes() {
+  
   const { id } = useParams();
+  const location = useLocation();
   const noticias = useApiResource("noticias");
   const categorias = useApiResource("categorias");
   const [copiado, setCopiado] = useState(false);
@@ -28,22 +138,57 @@ export default function NoticiaDetalhes() {
   );
 
   // A API não expõe GET de notícia individual, então filtramos a lista pública.
-  const raw = useMemo(
-    () =>
-      (noticias.data || []).find(
-        (n) => String(pick(n, ["id", "_id"])) === String(id)
-      ),
-    [noticias.data, id]
-  );
+const raw = useMemo(() => {
+  const lista = Array.isArray(noticias.data)
+    ? noticias.data
+    : [];
 
-  const related = useMemo(
-    () =>
-      (noticias.data || [])
-        .filter((n) => String(pick(n, ["id", "_id"])) !== String(id))
-        .slice(0, 3)
-        .map((n) => mapearNoticia(n, catMap)),
-    [noticias.data, id, catMap]
-  );
+  return lista.find((noticia) => {
+    const mesmoId =
+      String(pick(noticia, ["id", "_id"])) === String(id);
+
+    const mesmoSlug =
+      typeof noticia.slug === "string" &&
+      noticia.slug === id;
+
+    return mesmoId || mesmoSlug;
+  });
+}, [noticias.data, id]);
+
+const related = useMemo(() => {
+  const lista = Array.isArray(noticias.data)
+    ? noticias.data
+    : [];
+
+  const idAtual = pick(raw, ["id", "_id"], "");
+
+  return lista
+    .filter(
+      (noticia) =>
+        String(pick(noticia, ["id", "_id"])) !==
+        String(idAtual)
+    )
+    .slice(0, 3)
+    .map((noticia) => ({
+      id: pick(noticia, ["id", "_id"]),
+      slug: noticia.slug,
+      titulo: pick(noticia, ["titulo", "nome"], ""),
+      resumo: pick(
+        noticia,
+        ["resumo", "descricaoCurta", "subtitulo"],
+        ""
+      ),
+      categoria: nomeCategoria(noticia, catMap),
+      imagem: pickImagem(noticia),
+      data: formatDate(
+        pick(
+          noticia,
+          ["dataPublicacao", "createdAt", "data"],
+          ""
+        )
+      ),
+    }));
+}, [noticias.data, raw, catMap]);
 
   /* ---- Estados de carga e erro ------------------------------------- */
 
@@ -93,20 +238,41 @@ export default function NoticiaDetalhes() {
 
   /* ---- Conteúdo ------------------------------------------------------ */
 
+  if (raw.slug && String(id) !== raw.slug) {
+    return (
+      <Navigate
+        to={{
+          pathname: `/noticias/${encodeURIComponent(raw.slug)}`,
+          search: location.search,
+          hash: location.hash,
+        }}
+        replace
+      />
+    );
+  }
   const titulo = pick(raw, ["titulo", "nome"], "");
   const categoria = nomeCategoria(raw, catMap);
-  const data = formatDate(pick(raw, ["dataPublicacao", "createdAt", "data"], ""));
-  const resumo = pick(raw, ["resumo", "descricaoCurta", "subtitulo"], "");
-  const conteudo = pick(raw, ["conteudo", "texto", "corpo"], resumo);
+  const data = formatDate(
+    pick(raw, ["dataPublicacao", "createdAt", "data"], "")
+  );
   const imagem = pickImagem(raw);
 
-  // O resumo só vira linha de apoio quando não é o próprio corpo da matéria —
-  // em notícias curtas os dois campos vêm iguais e o texto apareceria duas
-  // vezes na tela.
-  const lide = resumo && resumo !== conteudo ? resumo : "";
+  const resumo = pick(raw, ["resumo", "descricaoCurta", "subtitulo"], "");
+  const conteudo = pick(raw, ["conteudo", "texto", "corpo"], resumo);
 
-  // Tempo de leitura a partir do texto real, a 200 palavras por minuto.
-  const palavras = String(conteudo).trim().split(/\s+/).filter(Boolean).length;
+  const corpo = prepararTextoMateria(conteudo);
+  const apoio = prepararTextoMateria(resumo).texto;
+
+  function normalizarEspacos(texto) {
+    return texto.replace(/\s+/g, " ").trim();
+  }
+
+  const lide =
+    normalizarEspacos(apoio) !== normalizarEspacos(corpo.texto)
+      ? apoio
+      : "";
+
+  const palavras = corpo.texto.trim().split(/\s+/).filter(Boolean).length;
   const minutos = Math.max(1, Math.round(palavras / 200));
 
   const urlAtual = typeof window !== "undefined" ? window.location.href : "";
@@ -144,7 +310,7 @@ export default function NoticiaDetalhes() {
             ← Voltar para notícias
           </Link>
 
-          <span className="tfm-tag tfm-detalhe-tag">{categoria}</span>
+          {categoria && <span className="tfm-detalhe-tag">{categoria}</span>}
 
           <h1 className="tfm-detalhe-title">{titulo}</h1>
 
@@ -160,7 +326,14 @@ export default function NoticiaDetalhes() {
 
           {lide && <p className="tfm-detalhe-lide">{lide}</p>}
 
-          <div className="tfm-detalhe-conteudo">{conteudo}</div>
+          {corpo.html ? (
+            <div
+              className="tfm-detalhe-conteudo tfm-detalhe-html"
+              dangerouslySetInnerHTML={{ __html: corpo.html }}
+            />
+          ) : (
+            <div className="tfm-detalhe-conteudo">{corpo.texto}</div>
+          )}
 
           <div className="tfm-detalhe-share">
             <span className="tfm-detalhe-share-label">Compartilhar</span>
@@ -208,7 +381,7 @@ export default function NoticiaDetalhes() {
           <div className="tfm-detalhe-related-inner">
             <div className="tfm-detalhe-related-header">
               <h2 className="tfm-detalhe-related-title">Continue lendo</h2>
-              <Link to="/noticias" className="tfm-see-all">
+              <Link to="/noticias" className="tfm-detalhe-related-link">
                 Ver todas →
               </Link>
             </div>

@@ -1,0 +1,268 @@
+.tfm-app-radio {
+  --app-amarelo: #FFC400;
+  --app-tinta: #211c15;
+  --app-vermelho: #bb2533;
+
+  padding-block: clamp(32px, 4vw, 64px);
+  background: var(--tfm-light-surface, #fff);
+  font-family: var(--tfm-font-body, system-ui, sans-serif);
+}
+
+/* Faixa amarela e ondas atrás do celular. */
+.tfm-app-faixa {
+  position: relative;
+  isolation: isolate;
+  background: var(--app-amarelo);
+}
+
+.tfm-app-faixa::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    circle at 74% 55%,
+    transparent 0 49px,
+    rgb(117 85 26 / 11%) 50px,
+    transparent 52px 89px
+  );
+  mask-image: linear-gradient(90deg, transparent 32%, #000 80%);
+}
+
+.tfm-app-miolo {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 76px);
+}
+
+/* Chamada e controle do player. */
+.tfm-app-chamada {
+  padding-block: 32px;
+  color: var(--app-tinta);
+}
+
+.tfm-app-editoria {
+  margin: 0 0 14px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.tfm-app-chamada h2 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--tfm-font-display, system-ui, sans-serif);
+  font-size: clamp(2.7rem, 5.8vw, 5.6rem);
+  font-weight: 850;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  text-transform: none;
+}
+
+.tfm-app-ouvir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  background: #201d19;
+  color: #fff;
+  font: 650 0.95rem/1.3 var(--tfm-font-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+.tfm-app-ouvir:enabled:hover {
+  background: #9f202b;
+}
+
+.tfm-app-ouvir:focus-visible {
+  outline: 3px solid var(--app-tinta);
+  outline-offset: 4px;
+}
+
+.tfm-app-ouvir:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.tfm-app-status {
+  max-width: 36ch;
+  margin: 9px 0 0;
+  font-size: 0.875rem;
+}
+
+/* Celular. A margem negativa faz a moldura atravessar a faixa. */
+.tfm-app-celular {
+  box-sizing: border-box;
+  justify-self: center;
+  width: clamp(196px, 19vw, 258px);
+  margin-block: -24px;
+  padding: 5px;
+  border: 1px solid #655f55;
+  border-radius: 36px;
+  background: linear-gradient(
+    125deg,
+    #89857e,
+    #242423 28%,
+    #161616 72%,
+    #aaa398
+  );
+  box-shadow: 8px 14px 22px -12px rgb(50 37 13 / 50%);
+  transform: rotate(5deg);
+}
+
+.tfm-app-tela {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 12px 9px;
+  border-radius: 30px;
+  background: #161616;
+  color: #fff;
+}
+
+.tfm-app-ilha {
+  width: 30%;
+  height: 9px;
+  border-radius: 9px;
+  background: #050505;
+}
+
+.tfm-app-marca {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 0;
+}
+
+.tfm-app-marca img {
+  width: 37px;
+  height: 37px;
+  object-fit: contain;
+}
+
+.tfm-app-marca strong,
+.tfm-app-marca small {
+  display: block;
+  line-height: 1.25;
+}
+
+.tfm-app-marca small {
+  font-size: 0.65rem;
+  color: #ccc;
+}
+
+.tfm-app-estudio {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.tfm-app-sintonia {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.7rem;
+}
+
+.tfm-app-sintonia span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ed3945;
+}
+
+.tfm-app-frequencia {
+  font-size: 1.7rem;
+  line-height: 1.4;
+}
+
+.tfm-app-frequencia small {
+  font-size: 0.65rem;
+}
+
+.tfm-app-play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 4px 0 16px;
+  border-radius: 50%;
+  background: var(--app-vermelho);
+  color: #fff;
+}
+
+.tfm-app-gesto {
+  width: 32%;
+  height: 3px;
+  border-radius: 3px;
+  background: #aaa;
+}
+
+.tfm-app-icone {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+
+.tfm-app-icone.pausa {
+  clip-path: none;
+  background: linear-gradient(
+    to right,
+    currentColor 0 35%,
+    transparent 35% 65%,
+    currentColor 65% 100%
+  );
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tfm-app-celular {
+    transition: transform 0.35s ease;
+  }
+
+  .tfm-app-faixa:hover .tfm-app-celular {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .tfm-app-radio {
+    padding-block: 16px 44px;
+  }
+
+  .tfm-app-miolo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .tfm-app-chamada {
+    padding-block: 30px 24px;
+    text-align: center;
+  }
+
+  .tfm-app-status {
+    margin-inline: auto;
+  }
+
+  .tfm-app-celular {
+    width: 190px;
+    margin-block: 0 -22px;
+    transform: rotate(3deg);
+  }
+}

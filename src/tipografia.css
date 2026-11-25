@@ -1,0 +1,75 @@
+:root {
+  --tfm-font-body: "Archivo Variable", Arial, sans-serif;
+  --tfm-font-display: var(--tfm-font-body);
+  --tfm-font-hero: var(--tfm-font-body);
+  --tfm-font-mono: var(--tfm-font-body);
+}
+
+/* Texto de leitura, navegação e controles */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--tfm-font-body);
+}
+
+body {
+  font-weight: 400;
+}
+
+.tfm-header-nav-desktop a,
+.tfm-player-title {
+  font-weight: 600;
+}
+
+.tfm-header-dial,
+.tfm-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Manchetes e títulos de seção */
+h1,
+h2,
+h3,
+.tfm-section-title {
+  font-family: var(--tfm-font-display);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+/* Corpo das matérias */
+.tfm-prose {
+  max-width: 66ch;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+/* Hero da home */
+body .tfm-artistas-texto .tfm-artistas-frequencia {
+  margin: 0 0 0.75rem;
+  font-family: var(--tfm-font-hero);
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0.055em;
+}
+
+body .tfm-artistas-texto .tfm-artistas-titulo {
+  margin: 0;
+  font-family: var(--tfm-font-hero);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+body .tfm-artistas-titulo > span,
+body .tfm-artistas-titulo > strong {
+  display: block;
+  font: inherit;
+}
+
+body .tfm-artistas-titulo > strong {
+  font-weight: 800;
+}

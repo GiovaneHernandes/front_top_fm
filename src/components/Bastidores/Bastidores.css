@@ -46,11 +46,12 @@
   will-change: transform;
 }
 
-/* As fotos de bastidores chegam em 3:2. O recorte 4:3 mantém as pessoas
-   inteiras e ainda lê como foto instantânea. */
+/* O arquivo já vem quadrado, com a foto inteira centrada sobre o papel —
+   nenhum recorte acontece aqui. O fundo precisa ser a mesma cor da moldura
+   para a emenda não aparecer. */
 .tfm-bastidores-item img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
   background: #fbfaf7;

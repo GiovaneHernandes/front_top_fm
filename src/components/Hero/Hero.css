@@ -1,0 +1,367 @@
+/* Estilos exclusivos da hero. */
+.tfm-artistas-hero {
+  --hero-fundo: #080808;
+  --hero-texto: #fff;
+  --hero-suave: #c9c9c9;
+  --hero-gutter: clamp(24px, 6vw, 112px);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: clamp(540px, 43vw, 780px);
+  display: grid;
+  overflow: hidden;
+  background: var(--hero-fundo);
+  color: var(--hero-texto);
+  font-family: var(--tfm-font-display, "Archivo", sans-serif);
+}
+.tfm-artistas-hero *,
+.tfm-artistas-hero *::before,
+.tfm-artistas-hero *::after {
+  box-sizing: border-box;
+}
+.tfm-artistas-fotos {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 72%;
+  z-index: 0;
+  pointer-events: none;
+}
+.tfm-artistas-fotos img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foto-posicao, center);
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+.tfm-artistas-fotos img.is-active {
+  opacity: 1;
+}
+.tfm-artistas-fotos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #080808 0%,
+      rgba(8, 8, 8, 0.94) 12%,
+      rgba(8, 8, 8, 0.55) 31%,
+      rgba(8, 8, 8, 0.08) 56%,
+      rgba(8, 8, 8, 0.04) 100%
+    ),
+    linear-gradient(0deg, rgba(8, 8, 8, 0.8), transparent 30%);
+}
+.tfm-artistas-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1880px;
+  margin-inline: auto;
+  padding: 80px var(--hero-gutter) 110px;
+  min-width: 0;
+}
+.tfm-artistas-texto {
+  width: 46%;
+  min-width: 0;
+}
+.tfm-artistas-texto h1 {
+  margin: 0 0 38px;
+  font-family: inherit;
+  font-size: clamp(48px, 5.1vw, 86px);
+  line-height: 1.08;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  color: var(--hero-texto);
+  overflow-wrap: anywhere;
+}
+.tfm-artistas-ouvir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 14px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  background: rgba(8, 8, 8, 0.35);
+  color: var(--hero-texto);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.tfm-artistas-ouvir svg {
+  color: var(--tfm-red, #ed2d39);
+  flex-shrink: 0;
+}
+.tfm-artistas-ouvir:hover:not(:disabled) {
+  border-color: #fff;
+  background: #222;
+}
+.tfm-artistas-ouvir:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.tfm-artistas-mensagem {
+  margin: 16px 0 0;
+  max-width: 36ch;
+  color: var(--hero-suave);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.tfm-artistas-rodape {
+  position: absolute;
+  bottom: 28px;
+  right: var(--hero-gutter);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  max-width: calc(100% - 2 * var(--hero-gutter));
+}
+.tfm-artistas-nome {
+  margin: 0;
+  color: var(--hero-texto);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.tfm-artistas-controles {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.tfm-artistas-controles button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(8, 8, 8, 0.18);
+  color: var(--hero-texto);
+  cursor: pointer;
+}
+.tfm-artistas-controles button:hover {
+  background: rgba(8, 8, 8, 0.65);
+}
+.tfm-artistas-hero :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.tfm-artistas-hero ::selection {
+  background: var(--tfm-red, #ed2d39);
+  color: #fff;
+}
+@media (max-width: 1000px) {
+  .tfm-artistas-hero {
+    min-height: 540px;
+  }
+  .tfm-artistas-texto {
+    width: 50%;
+  }
+  .tfm-artistas-texto h1 {
+    font-size: clamp(44px, 5.7vw, 60px);
+  }
+}
+@media (max-width: 680px) {
+  .tfm-artistas-hero {
+    --hero-gutter: 24px;
+    min-height: 660px;
+  }
+  .tfm-artistas-fotos {
+    width: 100%;
+    height: 400px;
+  }
+  .tfm-artistas-fotos img {
+    object-position: var(--foto-mobile, center);
+  }
+  .tfm-artistas-fotos::after {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.04) 35%,
+      rgba(8, 8, 8, 0.35) 64%,
+      #080808 100%
+    );
+  }
+  .tfm-artistas-inner {
+    align-items: flex-end;
+    padding: 330px var(--hero-gutter) 100px;
+  }
+  .tfm-artistas-texto {
+    width: 100%;
+  }
+  .tfm-artistas-texto h1 {
+    font-size: clamp(42px, 10vw, 56px);
+    margin-bottom: 26px;
+  }
+  .tfm-artistas-rodape {
+    left: var(--hero-gutter);
+    right: var(--hero-gutter);
+    bottom: 20px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tfm-artistas-nome {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tfm-artistas-fotos img,
+  .tfm-artistas-ouvir {
+    transition: none;
+  }
+}
+
+@font-face {
+  font-family: "Top FM Montserrat";
+  src: url("./fontes/montserrat-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.tfm-artistas-texto .tfm-artistas-titulo {
+  display: grid;
+  gap: 0.13em;
+  font-family: "Top FM Montserrat", sans-serif;
+  font-size: clamp(46px, 5.8vw, 88px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+  margin-top: 1000px;
+}
+
+.tfm-titulo-fm {
+  font-size: 100px;
+  font-weight: 1000;
+  color: #fff;
+  margin-top: 100px;
+}
+
+.tfm-titulo-voce {
+  font-size: 0.792em;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tfm-titulo-lugar {
+  font-size: 200px;
+  font-weight: 2000px;
+  color: #ffee00;
+}
+
+@media (max-width: 680px) {
+  .tfm-artistas-texto .tfm-artistas-titulo {
+    font-size: clamp(44px, 12vw, 62px);
+  }
+}
+
+.tfm-artistas-texto .tfm-hero-slogan {
+  display: grid;
+  justify-items: start;
+  gap: clamp(20px, 0.7vw, 12px);
+  margin: 0;
+  font-family: var(--tfm-font-display, system-ui, sans-serif);
+  text-align: left;
+  line-height: 1;
+}
+
+.tfm-hero-slogan > span {
+  display: block;
+}
+
+/* Linha pequena: emissora e frequência. */
+.tfm-hero-slogan .tfm-slogan-radio {
+  margin-bottom: 4px;
+  font-size: clamp(0.95rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+/* Linha média. */
+.tfm-hero-slogan .tfm-slogan-chamada {
+  font-size: clamp(1.9rem, 3.8vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Linha principal: mesma força visual da manchete. */
+.tfm-hero-slogan .tfm-slogan-destaque {
+  font-size: clamp(2.75rem, 6.2vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.tfm-artistas-hero {
+  position: relative;
+}
+
+/* Ocupa toda a área do Hero para centralizar o slogan sobre as fotos. */
+.tfm-artistas-hero .tfm-artistas-inner {
+  place-items: center start;
+  padding-block: 0;
+  padding-inline: var(--hero-gutter);
+}
+
+.tfm-artistas-hero .tfm-artistas-texto {
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+}
+
+.tfm-artistas-texto .tfm-hero-slogan {
+  justify-items: start;
+  text-align: left;
+  margin: 0;
+}
+
+.tfm-hero-slogan > span {
+  display: block;
+}
+
+/* Linha menor. */
+.tfm-hero-slogan .tfm-slogan-radio {
+  margin-bottom: 4px;
+  color: #fff;
+  font-size: clamp(0.95rem, 1.45vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Linha média. */
+.tfm-hero-slogan .tfm-slogan-chamada {
+  color: #fff;
+  font-size: clamp(2rem, 4.2vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Linha principal, no amarelo da Top FM. */
+.tfm-hero-slogan .tfm-slogan-destaque {
+  color: #FFC400;
+  font-size: clamp(3rem, 8.5vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.tfm-artistas-texto .tfm-artistas-ouvir {
+  margin-top: clamp(18px, 2vw, 28px);
+}
+
+.tfm-artistas-texto .tfm-artistas-ouvir svg {
+  color: #FFC400;
+}

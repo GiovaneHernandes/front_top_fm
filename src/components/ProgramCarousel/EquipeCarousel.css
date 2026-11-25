@@ -1,0 +1,152 @@
+/* Equipe da Home: foto circular e identificação abaixo. */
+.tfm-equipe-carousel .tfm-team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.tfm-equipe-carousel .tfm-team-card-img {
+  position: relative;
+  inset: auto;
+  width: min(100%, clamp(144px, 16vw, 220px));
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eee;
+}
+
+.tfm-equipe-carousel .tfm-team-card-img img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.tfm-equipe-carousel .tfm-team-card-scrim {
+  display: none;
+}
+
+.tfm-equipe-carousel .tfm-team-card-body {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 6px 4px;
+  overflow-wrap: anywhere;
+}
+
+.tfm-equipe-carousel .tfm-team-card-name {
+  display: block;
+  margin: 0;
+  color: var(--tfm-light-text, #181818);
+  font-family: var(--tfm-font-display, sans-serif);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tfm-equipe-carousel .tfm-team-card-cargo {
+  margin: 4px 0 0;
+  color: #555;
+  font-family: var(--tfm-font-body, sans-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.tfm-equipe-carousel .tfm-team-card-social {
+  align-self: center;
+  border-color: transparent;
+  color: var(--tfm-red-dark, #a6202b);
+}
+
+.tfm-equipe-carousel .tfm-team-card-social:hover {
+  background: #a6202b;
+  color: #fff;
+}
+
+.tfm-equipe-carousel .tfm-carousel-seta,
+.tfm-equipe-carousel .tfm-equipe-pausa {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #262626;
+  cursor: pointer;
+}
+
+.tfm-equipe-carousel .tfm-equipe-pausa {
+  padding-inline: 12px;
+  font-family: inherit;
+}
+
+.tfm-equipe-carousel .tfm-carousel-ponto {
+  background: #ffffff;
+}
+
+.tfm-equipe-carousel .tfm-carousel-ponto.ativo {
+  background: var(--tfm-red, #ed2d39);
+}
+
+.tfm-equipe-carousel :focus-visible {
+  outline: 2px solid #a6202b;
+  outline-offset: 2px;
+}
+
+
+/* Fundo branco com listras discretas na seção Equipe da Home. */
+.tfm-home-section-light:has(.tfm-equipe-carousel) {
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #e8e8e8 0 1px,
+    transparent 1px 52px
+  );
+}
+/* Tamanho das fotos e distância entre os integrantes. */
+.tfm-equipe-carousel {
+  --equipe-foto: clamp(220px, 28vw, 288px);
+  --equipe-espaco: clamp(20px, 2.4vw, 36px);
+}
+
+.tfm-equipe-carousel .tfm-carousel-viewport {
+  max-width: calc(
+    var(--tfm-n) * (var(--equipe-foto) + var(--equipe-espaco))
+    - var(--equipe-espaco)
+  );
+  margin-inline: auto;
+}
+
+.tfm-equipe-carousel .tfm-carousel-track {
+  --tfm-vao: var(--equipe-espaco);
+}
+
+.tfm-equipe-carousel .tfm-team-card-img {
+  width: 100%;
+  max-width: var(--equipe-foto);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* Setas circulares e transparentes, inclusive ao passar o mouse. */
+.tfm-equipe-carousel .tfm-carousel-seta,
+.tfm-equipe-carousel .tfm-carousel-seta:is(:hover, :focus-visible, :active) {
+  width: 46px;
+  height: 46px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: #242424;
+}
+
+.tfm-equipe-carousel .tfm-carousel-seta:is(:hover, :focus-visible, :active) {
+  color: var(--tfm-red-dark, #b32230);
+}

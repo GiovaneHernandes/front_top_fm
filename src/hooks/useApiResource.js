@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import api, { ROUTES, descreverErro } from "../services/api";
 
+import { buscarColunistas } from "../services/colunistas.js";
+
 // Aceita array puro ou envelopado ({ data }, { items }, { results }...).
 function extrairLista(payload) {
   if (Array.isArray(payload)) return payload;

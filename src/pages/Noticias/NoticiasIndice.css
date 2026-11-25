@@ -1,0 +1,369 @@
+.tfm-nw.tfm-indice {
+  background: #fff;
+  color: #201f1c;
+  font-family: var(--tfm-font-body, system-ui, sans-serif);
+  padding-block: clamp(28px, 4vw, 56px) var(--tfm-section-y, 64px);
+}
+
+.tfm-indice-inner,
+.tfm-colunistas-pagina .tfm-colunistas-inner {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--tfm-gutter, 20px);
+}
+
+.tfm-indice-header {
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+/* Títulos no mesmo padrão editorial da Home. */
+.tfm-indice-header h1,
+.tfm-indice-lista-topo h2,
+.tfm-indice .tfm-nw-h2 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--tfm-font-serif, "Newsreader", Georgia, serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  text-transform: none;
+}
+
+.tfm-indice-header h1 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.tfm-indice-lista-topo h2,
+.tfm-indice .tfm-nw-h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+}
+
+.tfm-indice-header p,
+.tfm-indice-contagem {
+  margin: 8px 0 16px;
+  color: #575652;
+  font-size: 0.875rem;
+}
+
+/* Busca e filtros por editoria. */
+.tfm-indice-controles,
+.tfm-indice-lista-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.tfm-indice-controles nav {
+  display: flex;
+  flex: 1 1 28rem;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tfm-indice-controles button,
+.tfm-indice-lista-topo button,
+.tfm-indice-mais,
+.tfm-indice-controles input {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #f5f4f2;
+  color: #383530;
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.tfm-indice-controles button,
+.tfm-indice-lista-topo button,
+.tfm-indice-mais {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.tfm-indice-controles button {
+  background: transparent;
+}
+
+.tfm-indice-controles button:hover {
+  background: #f5f4f2;
+}
+
+.tfm-indice-controles button[aria-pressed="true"] {
+  background: #faeeee;
+  color: #99212b;
+  font-weight: 650;
+}
+
+.tfm-indice-controles input {
+  width: 15rem;
+}
+
+.tfm-indice :is(button, input, a):focus-visible {
+  outline: 2px solid #aa212b;
+  outline-offset: 3px;
+}
+
+/* A grade reaproveita os cards da Home e dispensa a linha superior. */
+.tfm-indice .tfm-discover {
+  border: 0;
+  padding-top: 0;
+}
+
+.tfm-indice-bloco {
+  margin-top: clamp(36px, 5vw, 68px);
+}
+
+.tfm-indice-lista-topo {
+  margin-bottom: 20px;
+}
+
+.tfm-indice-mais {
+  display: block;
+  margin: 32px auto 0;
+}
+
+@media (max-width: 680px) {
+  .tfm-indice-controles nav {
+    flex-basis: 100%;
+  }
+
+  .tfm-indice-controles input {
+    width: 100%;
+  }
+}
+
+/* Mais espaço para a listagem de Notícias. */
+.tfm-indice-inner:not(.tfm-autor-perfil) {
+  width: 100%;
+  max-width: 1640px;
+  padding-inline: clamp(16px, 3.5vw, 64px);
+}
+
+/* A manchete ganha destaque sem alongar demais as linhas de texto. */
+.tfm-indice .tfm-discover-abertura h3 {
+  max-width: 25ch;
+  font-size: clamp(1.85rem, 3vw, 3.25rem);
+  line-height: 1.08;
+}
+
+.tfm-indice .tfm-discover-abertura p {
+  max-width: 52ch;
+}
+
+@media (min-width: 681px) {
+  .tfm-indice .tfm-discover {
+    gap: clamp(32px, 4vw, 64px) clamp(20px, 2.4vw, 40px);
+  }
+
+  .tfm-indice .tfm-discover-abertura .tfm-discover-link,
+  .tfm-indice .tfm-discover-fecho .tfm-discover-link {
+    align-items: center;
+  }
+
+  /* Foto panorâmica à direita da manchete. */
+  .tfm-indice .tfm-discover-abertura .tfm-discover-foto {
+    width: 54%;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Foto menor à esquerda da matéria de fechamento. */
+  .tfm-indice .tfm-discover-fecho .tfm-discover-foto {
+    width: 38%;
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Mais notícias e resultados da busca. */
+  .tfm-indice .tfm-indice-bloco > .tfm-discover {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+/* Remove o espaço entre o nav-bar e as categorias. */
+.tfm-nw.tfm-indice:has(.tfm-editorias-topo) {
+  padding-top: 0;
+}
+
+.tfm-editorias-topo {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 30px);
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  overflow-x: auto;
+}
+
+/* Mesma tipografia do menu principal da Top FM. */
+.tfm-editorias-topo button {
+  flex: 0 0 auto;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #575652;
+  font-family: var(--tfm-font-body, system-ui, sans-serif);
+  font-size: var(--tfm-text-xs, 12px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tfm-editorias-topo button:hover,
+.tfm-editorias-topo button[aria-pressed="true"] {
+  color: var(--tfm-red-dark, #c31f2a);
+}
+
+.tfm-editorias-topo button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.tfm-indice .tfm-editorias-topo {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(18px, 2.5vw, 36px);
+  background: #0a0a0a;
+  overflow-x: auto;
+
+  /* Estende o preto até as bordas sem alargar a página. */
+  box-shadow: 0 0 0 100vmax #0a0a0a;
+  clip-path: inset(0 -100vmax);
+}
+
+.tfm-indice .tfm-editorias-topo button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 10px 0;
+  background: transparent;
+  color: #fff;
+  text-align: center;
+}
+
+.tfm-indice .tfm-editorias-topo button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--tfm-red, #ed2d39);
+}
+
+.tfm-indice .tfm-editorias-topo button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+/* Título e busca na mesma linha no desktop. */
+.tfm-noticias-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+
+.tfm-noticias-topo p {
+  margin: 6px 0 0;
+}
+
+/* Campo de pesquisa. */
+.tfm-noticias-busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 24rem);
+  min-height: 48px;
+  padding-inline: 15px 4px;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid #d7d4d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #55514c;
+}
+
+.tfm-noticias-busca:focus-within {
+  border-color: #99212b;
+  outline: 2px solid #99212b;
+  outline-offset: 2px;
+}
+
+.tfm-noticias-busca svg {
+  flex-shrink: 0;
+}
+
+.tfm-noticias-busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #201f1c;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.tfm-noticias-busca input::placeholder {
+  color: #696560;
+}
+
+.tfm-indice .tfm-noticias-busca input:focus-visible {
+  outline: none;
+}
+
+.tfm-noticias-busca input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.tfm-noticias-busca button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #494540;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tfm-noticias-busca button:hover {
+  background: #f5f4f2;
+}
+
+/* Primeira matéria depois dos colunistas: ocupa a linha inteira. */
+.tfm-noticias-sequencia > .tfm-discover-fecho {
+  grid-column: 1 / -1;
+}
+
+.tfm-noticias-sequencia > .tfm-discover-fecho h3 {
+  max-width: 28ch;
+  font-size: clamp(1.75rem, 2.8vw, 3rem);
+  line-height: 1.1;
+}
+
+@media (min-width: 681px) {
+  .tfm-indice .tfm-noticias-sequencia > .tfm-discover-fecho .tfm-discover-foto {
+    width: 51%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 680px) {
+  .tfm-noticias-topo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tfm-noticias-busca {
+    width: 100%;
+  }
+}

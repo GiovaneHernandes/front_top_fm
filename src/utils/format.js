@@ -1,3 +1,6 @@
+
+
+
 export function pick(obj, keys, fallback) {
   if (!obj) return fallback;
   for (const k of keys) {
@@ -145,7 +148,6 @@ export function nomeCategoria(noticia, catMap) {
   if (id !== null && catMap && catMap.has(String(id))) return catMap.get(String(id));
   return "Geral";
 }
-
 // Constrói o mapa id -> nome a partir da resposta de GET /categorias.
 export function mapaCategorias(lista) {
   const mapa = new Map();
@@ -242,3 +244,4 @@ export function mapearNoticia(n, catMap) {
 export function maisRecentes(lista) {
   return [...lista].sort((a, b) => b.ts - a.ts);
 }
+

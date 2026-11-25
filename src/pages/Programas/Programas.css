@@ -1,64 +1,314 @@
-/* ==========================================================================
-   PÁGINA DE PROGRAMAS
-   ==========================================================================
-   O fundo era escuro e ficava encostado na tarja escura do cabeçalho — os
-   dois blocos viravam uma mancha preta só, sem corte visível entre eles.
-   Agora a página é clara: a tarja marca o topo por contraste e os cards de
-   foto ganham contorno em vez de se dissolverem no fundo.
-   ========================================================================== */
+/* Página de programas */
 
 .tfm-programas-page {
-  background: var(--tfm-light-bg);
-  padding: var(--tfm-section-y) 0;
+  --programas-vermelho: var(--tfm-red-dark, #c31f2a);
+  --programas-texto: #171717;
+  --programas-secundario: #575757;
+
+  width: 100%;
+  padding: clamp(32px, 4vw, 64px) 0
+    clamp(56px, 7vw, 104px);
+
+  background: #fff;
+  color: var(--programas-texto);
+  font-family: var(--tfm-font-body, system-ui, sans-serif);
+}
+
+.tfm-programas-page,
+.tfm-programas-page *,
+.tfm-programas-page *::before,
+.tfm-programas-page *::after {
+  box-sizing: border-box;
 }
 
 .tfm-programas-inner {
-  max-width: var(--tfm-maxw);
-  margin: 0 auto;
-  padding: 0 var(--tfm-gutter);
+  width: 100%;
+  max-width: var(--tfm-maxw, 1640px);
+  margin-inline: auto;
+  padding-inline: var(--tfm-gutter, 24px);
 }
 
-/* ---- Divisor ------------------------------------------------------------
-   Mesmo recurso da página de Notícias: rótulo curto e a régua de dial
-   ocupando o resto da linha. */
-.tfm-programas-sep {
+/* Abertura */
+
+.tfm-programas-cabecalho {
   display: flex;
-  align-items: baseline;
-  gap: var(--tfm-space-4);
-  margin-bottom: var(--tfm-space-6);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+
+  margin-bottom: clamp(32px, 4vw, 56px);
 }
 
-.tfm-programas-sep-titulo {
-  font-family: var(--tfm-font-display);
-  font-size: var(--tfm-display-xs);
-  font-weight: 800;
-  letter-spacing: var(--tfm-tracking-tight);
-  text-transform: uppercase;
-  color: var(--tfm-light-text);
-  margin: 0;
-  white-space: nowrap;
-}
-
-.tfm-programas-sep .tfm-dial-rule {
-  flex: 1;
+.tfm-programas-abertura {
+  max-width: 640px;
   min-width: 0;
 }
 
-/* ---- Grade --------------------------------------------------------------- */
+.tfm-programas-etiqueta {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--programas-vermelho);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tfm-programas-abertura h1 {
+  margin: 0;
+
+  color: var(--programas-texto);
+  font-family: var(
+    --tfm-font-display,
+    system-ui,
+    sans-serif
+  );
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.tfm-programas-abertura > p {
+  max-width: 46ch;
+  margin: 16px 0 0;
+
+  color: var(--programas-secundario);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.6;
+}
+
+/* Acesso à grade */
+
+.tfm-programas-page .tfm-programas-ver-grade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  min-height: 44px;
+  padding: 10px 0;
+
+  color: var(--programas-texto);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition: color 180ms ease;
+}
+
+.tfm-programas-ver-grade svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.tfm-programas-page .tfm-programas-ver-grade:hover {
+  color: var(--programas-vermelho);
+  text-decoration: none;
+}
+
+.tfm-programas-ver-grade:hover svg {
+  transform: translateX(4px);
+}
+
+.tfm-programas-ver-grade:focus-visible {
+  outline: 2px solid var(--programas-vermelho);
+  outline-offset: 5px;
+}
+
+/* Grade */
+
+.tfm-programas-contagem {
+  margin: 0 0 20px;
+
+  color: var(--programas-secundario);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .tfm-programas-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--tfm-space-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
+  gap: clamp(36px, 4vw, 64px) clamp(20px, 2.5vw, 40px);
 }
 
-/* O contorno padrão do card é branco translúcido, pensado para as seções
-   escuras da home. Sobre fundo claro ele desaparece — aqui vira um filete
-   escuro de mesma discrição. */
-.tfm-programas-grid .tfm-program-card {
-  border-color: rgba(8, 8, 8, 0.1);
+.tfm-programa-editorial {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.tfm-programas-grid .tfm-program-card:hover {
-  border-color: rgba(8, 8, 8, 0.26);
+/* Artes dos programas */
+
+.tfm-programa-editorial-imagem {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+
+  background: #f2f2f2;
+  border: 0;
+  border-radius: 6px;
+}
+
+.tfm-programa-editorial-imagem .tfm-programa-editorial-foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Identificação visual quando não há imagem */
+
+.tfm-programa-editorial-sem-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  height: 100%;
+
+  background: #111;
+  color: #fff;
+
+  font-family: var(
+    --tfm-font-display,
+    system-ui,
+    sans-serif
+  );
+}
+
+.tfm-programa-editorial-sem-foto span {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tfm-programa-editorial-sem-foto strong {
+  color: #ffc400;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* Texto abaixo da imagem */
+
+.tfm-programa-editorial-texto {
+  padding: 20px 0 0;
+}
+
+.tfm-programa-editorial-horario {
+  margin: 0 0 10px;
+
+  color: var(--programas-vermelho);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.tfm-programa-editorial-texto h2 {
+  margin: 0;
+
+  color: var(--programas-texto);
+  font-family: var(
+    --tfm-font-display,
+    system-ui,
+    sans-serif
+  );
+  font-size: clamp(1.375rem, 1.8vw, 1.875rem);
+  font-weight: 850;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.tfm-programa-editorial-apresentador {
+  margin: 9px 0 0;
+
+  color: var(--programas-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tfm-programa-editorial-descricao {
+  max-width: 52ch;
+  margin: 12px 0 0;
+
+  color: var(--programas-secundario);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.tfm-programas-vazio {
+  margin: 0;
+  padding-block: 24px;
+
+  color: var(--programas-secundario);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .tfm-programas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+  .tfm-programas-cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .tfm-programas-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .tfm-programa-editorial-texto {
+    padding-top: 16px;
+  }
+
+  .tfm-programa-editorial-texto h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tfm-programas-ver-grade,
+  .tfm-programas-ver-grade svg {
+    transition: none;
+  }
+
+  .tfm-programas-ver-grade:hover svg {
+    transform: none;
+  }
 }

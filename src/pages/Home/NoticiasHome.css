@@ -1,0 +1,207 @@
+.tfm-nw.tfm-home-capa,
+.tfm-home-section.tfm-home-section-white {
+  background: #fff;
+}
+
+.tfm-discover {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px) clamp(14px, 2vw, 24px);
+  padding-top: clamp(18px, 2.5vw, 32px);
+  border-top: 1px solid #e3e1de;
+  background: #fff;
+  color: #201f1c;
+}
+
+.tfm-discover-item {
+  min-width: 0;
+}
+
+.tfm-discover .tfm-discover-link {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 44px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.tfm-discover-link:focus-visible {
+  outline: 2px solid #aa212b;
+  outline-offset: 4px;
+}
+
+.tfm-discover-link:hover h3 {
+  color: #aa212b;
+}
+
+/* Abertura com foto à direita. Fechamento com foto à esquerda. */
+.tfm-discover-abertura,
+.tfm-discover-fecho {
+  grid-column: 1 / -1;
+}
+
+.tfm-discover-abertura .tfm-discover-link {
+  flex-direction: row-reverse;
+}
+
+.tfm-discover-foto {
+  display: block;
+  width: 42%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.tfm-discover-texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tfm-discover-texto h3 {
+  margin: 0;
+  font-family: var(--tfm-font-serif, "Newsreader", Georgia, serif);
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+.tfm-discover-texto p {
+  max-width: 56ch;
+  margin: 14px 0 0;
+  font: 400 clamp(1rem, 1.4vw, 1.2rem) / 1.5
+    var(--tfm-font-serif, Georgia, serif);
+}
+
+.tfm-discover-data,
+.tfm-discover-editoria {
+  display: block;
+  font: 500 0.8125rem / 1.4 var(--tfm-font-body, sans-serif);
+}
+
+.tfm-discover-data {
+  margin-top: 10px;
+  color: #575652;
+}
+
+.tfm-discover-editoria {
+  margin-top: 16px;
+  color: #99212b;
+}
+
+/* Três notícias centrais: foto, título e categoria sobre o branco. */
+.tfm-discover-breve .tfm-discover-link {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.tfm-discover-breve .tfm-discover-foto {
+  width: 100%;
+  border-radius: 0;
+}
+
+.tfm-discover-breve h3 {
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+}
+
+.tfm-discover-breve .tfm-discover-editoria {
+  margin-top: 8px;
+}
+
+@media (max-width: 680px) {
+  .tfm-discover {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .tfm-discover .tfm-discover-link {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tfm-discover .tfm-discover-foto {
+    width: 100%;
+  }
+
+  .tfm-discover-breve .tfm-discover-link {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+
+  .tfm-discover-breve .tfm-discover-foto {
+    width: clamp(76px, 25vw, 132px);
+  }
+}
+
+.tfm-discover .tfm-discover-trecho {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Capa de notícias usada na Home e na página Notícias. */
+.tfm-discover.tfm-discover-capa {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Tipografia da matéria aberta. */
+:root .tfm-discover-capa .tfm-discover-texto h3 {
+  font-family: var(--tfm-font-display);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+:root .tfm-discover-capa .tfm-discover-breve h3 {
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: var(--tfm-tracking-tight, -0.025em);
+}
+
+/* Manchete principal. */
+.tfm-discover-capa .tfm-discover-abertura h3 {
+  max-width: 25ch;
+  font-size: clamp(1.85rem, 3vw, 3.25rem);
+}
+
+.tfm-discover-capa .tfm-discover-trecho {
+  font-family: var(--tfm-font-body);
+  font-weight: 500;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.tfm-discover-capa .tfm-discover-abertura p {
+  max-width: 52ch;
+}
+
+@media (min-width: 681px) {
+  .tfm-discover.tfm-discover-capa {
+    gap: clamp(32px, 4vw, 64px) clamp(20px, 2.4vw, 40px);
+  }
+
+  .tfm-discover-capa .tfm-discover-abertura .tfm-discover-link,
+  .tfm-discover-capa .tfm-discover-fecho .tfm-discover-link {
+    align-items: center;
+  }
+
+  /* Manchete: foto panorâmica à direita. */
+  .tfm-discover-capa .tfm-discover-abertura .tfm-discover-foto {
+    width: 54%;
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Fechamento: foto à esquerda. */
+  .tfm-discover-capa .tfm-discover-fecho .tfm-discover-foto {
+    width: 38%;
+    aspect-ratio: 16 / 10;
+  }
+}

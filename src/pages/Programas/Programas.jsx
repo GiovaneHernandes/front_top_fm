@@ -1,48 +1,177 @@
+import { Link } from "react-router-dom";
+
 import { useApiResource } from "../../hooks/useApiResource";
-import { pick, pickImagem, formatHora } from "../../utils/format";
-import ProgramCard from "../../components/ProgramCard/ProgramCard";
-import Reveal from "../../components/Reveal/Reveal";
+import {
+  pick,
+  pickImagem,
+  formatHora,
+} from "../../utils/format";
+
+import Img from "../../components/Img/Img";
 import Loading from "../../components/Loading/Loading";
 import ErrorMessage from "../../components/ErrorMessage/ErrorMessage";
+
 import "./Programas.css";
+
+const DIAS = [
+  "Domingo",
+  "Segunda",
+  "Terça",
+  "Quarta",
+  "Quinta",
+  "Sexta",
+  "Sábado",
+];
+
+function formatarDias(valor) {
+  if (Array.isArray(valor)) {
+    return valor
+      .map((dia) => {
+        const texto = String(dia).trim();
+
+        return /^[0-6]$/.test(texto)
+          ? DIAS[Number(texto)]
+          : texto;
+      })
+      .filter(Boolean)
+      .join(", ");
+  }
+
+  if (typeof valor === "number") {
+    return DIAS[valor] || "";
+  }
+
+  return typeof valor === "string" ? valor.trim() : "";
+}
 
 export default function Programas() {
   const programas = useApiResource("programas");
 
-  const list = (programas.data || []).map((p) => {
-    const dias = pick(p, ["dias", "diasSemana"], "");
-    const hi = formatHora(
-      pick(p, ["horarioInicio", "horaInicio", "hora_inicio"], "")
+  const lista = (
+    Array.isArray(programas.data) ? programas.data : []
+  ).map((programa) => {
+    const dias = formatarDias(
+      pick(programa, ["dias", "diasSemana"], "")
     );
-    const hf = formatHora(pick(p, ["horarioFim", "horaFim", "hora_fim"], ""));
+
+    const inicio = formatHora(
+      pick(
+        programa,
+        ["horarioInicio", "horaInicio", "hora_inicio"],
+        ""
+      )
+    );
+
+    const fim = formatHora(
+      pick(
+        programa,
+        ["horarioFim", "horaFim", "hora_fim"],
+        ""
+      )
+    );
+
+    const intervalo =
+      inicio && fim
+        ? `${inicio} às ${fim}`
+        : inicio
+          ? `A partir das ${inicio}`
+          : "";
+
     return {
-      id: pick(p, ["id", "_id"]),
-      titulo: pick(p, ["titulo", "nome"], "Programa"),
-      apresentador: pick(p, ["apresentador"], ""),
-      descricao: pick(p, ["descricao", "resumo"], ""),
-      imagem: pickImagem(p),
-      horario: [dias, hi && hf ? `${hi} às ${hf}` : ""]
+      id: pick(programa, ["id", "_id"]),
+      titulo: pick(
+        programa,
+        ["titulo", "nome"],
+        "Programa"
+      ),
+      apresentador: pick(
+        programa,
+        ["apresentador"],
+        ""
+      ),
+      descricao: pick(
+        programa,
+        ["descricao", "resumo"],
+        ""
+      ),
+      imagem: pickImagem(programa),
+      horario: [dias, intervalo]
         .filter(Boolean)
         .join(" · "),
     };
   });
 
+  const carregado =
+    !programas.loading && !programas.error;
+
   return (
     <>
+      {/* Cabeçalho original */}
       <section className="tfm-page-hero">
         <div className="tfm-page-hero-inner">
-          <span className="tfm-page-hero-eyebrow">Na antena</span>
-          <h1 className="tfm-page-hero-title">Programas</h1>
+          <span className="tfm-page-hero-eyebrow">
+            Na antena
+          </span>
+
+          <h1
+            id="tfm-programas-titulo"
+            className="tfm-page-hero-title"
+          >
+            Programas
+          </h1>
+
           <p className="tfm-page-hero-lead">
-            Quem comanda cada faixa do dia na 101,3 — do primeiro café à
-            madrugada.
+            Quem comanda cada faixa do dia na 101,3 — do
+            primeiro café à madrugada.
           </p>
         </div>
       </section>
 
-      <section className="tfm-programas-page">
+      {/* Lista de programas */}
+      <section
+        className="tfm-programas-page"
+        aria-labelledby="tfm-programas-titulo"
+      >
         <div className="tfm-programas-inner">
-          {programas.loading && <Loading light label="Carregando programas…" />}
+          <div className="tfm-programas-cabecalho">
+            {carregado && lista.length > 0 && (
+              <p className="tfm-programas-contagem">
+                {lista.length}{" "}
+                {lista.length === 1
+                  ? "programa para conhecer"
+                  : "programas para conhecer"}
+              </p>
+            )}
+
+            <Link
+              to="/programacao"
+              className="tfm-programas-ver-grade"
+            >
+              Ver programação
+
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16" />
+                <path d="m14 6 6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
+
+          {programas.loading && (
+            <Loading
+              light
+              label="Carregando programas…"
+            />
+          )}
 
           {!programas.loading && programas.error && (
             <ErrorMessage
@@ -52,28 +181,61 @@ export default function Programas() {
             />
           )}
 
-          {!programas.loading && !programas.error && list.length === 0 && (
-            <ErrorMessage light message="Nenhum programa ativo no momento." />
+          {carregado && lista.length === 0 && (
+            <p className="tfm-programas-vazio">
+              Nenhum programa disponível no momento.
+            </p>
           )}
 
-          {!programas.loading && !programas.error && list.length > 0 && (
-            <>
-              <div className="tfm-programas-sep">
-                <h2 className="tfm-programas-sep-titulo">
-                  <span className="tfm-num">{list.length}</span>{" "}
-                  {list.length === 1 ? "programa" : "programas"} no ar
-                </h2>
-                <span className="tfm-dial-rule" aria-hidden="true" />
-              </div>
+          {carregado && lista.length > 0 && (
+            <div className="tfm-programas-grid">
+              {lista.map((programa) => (
+                <article
+                  key={programa.id}
+                  className="tfm-programa-editorial"
+                >
+                  <div className="tfm-programa-editorial-imagem">
+                    {programa.imagem ? (
+                      <Img
+                        src={programa.imagem}
+                        alt=""
+                        className="tfm-programa-editorial-foto"
+                      />
+                    ) : (
+                      <div
+                        className="tfm-programa-editorial-sem-foto"
+                        aria-hidden="true"
+                      >
+                        <span>TOP FM</span>
+                        <strong>101,3</strong>
+                      </div>
+                    )}
+                  </div>
 
-              <div className="tfm-programas-grid">
-                {list.map((item, i) => (
-                  <Reveal key={item.id} delay={Math.min(i, 5) * 60}>
-                    <ProgramCard item={item} />
-                  </Reveal>
-                ))}
-              </div>
-            </>
+                  <div className="tfm-programa-editorial-texto">
+                    {programa.horario && (
+                      <p className="tfm-programa-editorial-horario">
+                        {programa.horario}
+                      </p>
+                    )}
+
+                    <h2>{programa.titulo}</h2>
+
+                    {programa.apresentador && (
+                      <p className="tfm-programa-editorial-apresentador">
+                        Com {programa.apresentador}
+                      </p>
+                    )}
+
+                    {programa.descricao && (
+                      <p className="tfm-programa-editorial-descricao">
+                        {programa.descricao}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
           )}
         </div>
       </section>

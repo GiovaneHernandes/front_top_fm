@@ -17,12 +17,7 @@ function Marca() {
   return (
     <>
       <img src="/logo.png" alt="" className="tfm-header-logo" />
-      <span className="tfm-header-wordmark">
-        <span className="tfm-header-name">TOP FM</span>
-        <span className="tfm-header-dial">
-          101,3 <em>MHz</em>
-        </span>
-      </span>
+
     </>
   );
 }
