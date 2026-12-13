@@ -1,126 +1,349 @@
+import { useEffect, useState } from "react";
 import Bastidores from "../../components/Bastidores/Bastidores";
-import Reveal from "../../components/Reveal/Reveal";
 import "./QuemSomos.css";
+
+// Altere os caminhos quando conseguir as novas imagens.
+const BANNER = "/estudio.jpg";
+
+const FOTOS = [
+  {
+    src: "/estudio.jpg",
+    alt: "Estúdio da Top FM Bauru",
+  },
+  {
+    src: "/on-air.jpg",
+    alt: "Bastidores da Top FM",
+  },
+];
+
+const MAPA = "/cobertura.png";
+
+const DIFERENCIAIS = [
+  {
+    titulo: "Perto dos artistas",
+    texto:
+      "Entrevistas e encontros com grandes nomes da música sertaneja.",
+  },
+  {
+    titulo: "Presente na região",
+    texto:
+      "Cobertura de shows, eventos e flashes ao vivo em estabelecimentos parceiros.",
+  },
+  {
+    titulo: "O ouvinte participa",
+    texto:
+      "Promoções, prêmios e experiências exclusivas nos camarins dos artistas.",
+  },
+  {
+    titulo: "Além do rádio",
+    texto:
+      "Transmissão simultânea pelo rádio, internet e redes sociais.",
+  },
+];
+
+function GaleriaHistoria() {
+  const [atual, setAtual] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  const [falhas, setFalhas] = useState([]);
+
+  const fotos = FOTOS.filter(
+    (foto) => foto.src && !falhas.includes(foto.src)
+  );
+
+  const quantidade = fotos.length;
+  const indice = quantidade ? atual % quantidade : 0;
+
+  useEffect(() => {
+    if (quantidade < 2 || pausado) return;
+
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (media.matches) return;
+
+    const timer = window.setInterval(() => {
+      setAtual((anterior) => (anterior + 1) % quantidade);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [quantidade, pausado]);
+
+  function mover(direcao) {
+    if (!quantidade) return;
+
+    setAtual((anterior) =>
+      (anterior + direcao + quantidade) % quantidade
+    );
+  }
+
+  return (
+    <div
+      className="tfm-qs-galeria"
+      role="region"
+      aria-label="Fotos da história da Top FM"
+      aria-roledescription="carrossel"
+      onMouseEnter={() => setPausado(true)}
+      onMouseLeave={() => setPausado(false)}
+      onFocusCapture={() => setPausado(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setPausado(false);
+        }
+      }}
+    >
+      {fotos.map((foto, i) => (
+        <img
+          key={foto.src}
+          src={foto.src}
+          alt={foto.alt}
+          className={i === indice ? "ativa" : ""}
+          aria-hidden={i !== indice}
+          decoding="async"
+          onError={() =>
+            setFalhas((anteriores) =>
+              [...new Set([...anteriores, foto.src])]
+            )
+          }
+        />
+      ))}
+
+      {quantidade === 0 && (
+        <div className="tfm-qs-sem-foto">
+          TOP FM
+        </div>
+      )}
+
+      {quantidade > 1 && (
+        <>
+          <button
+            type="button"
+            className="tfm-qs-seta tfm-qs-anterior"
+            onClick={() => mover(-1)}
+            aria-label="Foto anterior"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            className="tfm-qs-seta tfm-qs-proxima"
+            onClick={() => mover(1)}
+            aria-label="Próxima foto"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+
+          <div className="tfm-qs-pontos">
+            {fotos.map((foto, i) => (
+              <button
+                key={foto.src}
+                type="button"
+                className={i === indice ? "ativo" : ""}
+                onClick={() => setAtual(i)}
+                aria-label={`Mostrar foto ${i + 1}`}
+                aria-current={i === indice ? "true" : undefined}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function QuemSomos() {
   return (
-    <>
-      <section className="tfm-page-hero">
-        <div className="tfm-page-hero-inner">
-          <span className="tfm-page-hero-eyebrow">Institucional</span>
-          <h1 className="tfm-page-hero-title">Quem somos</h1>
-          <p className="tfm-page-hero-subtitle">Você em primeiro lugar</p>
+    <div className="tfm-qs">
+
+
+      {/* BANNER INSTITUCIONAL */}
+
+      <section
+        className="tfm-qs-banner"
+        style={{
+          backgroundImage: `url("${BANNER}")`,
+        }}
+      >
+        <div className="tfm-qs-banner-conteudo">
+          <h2>Uma história feita com você</h2>
+
+          <p>
+            Desde 2004, a trilha sonora de Bauru e região.
+          </p>
         </div>
       </section>
 
-      <section className="tfm-quemsomos-page">
-        <div className="tfm-quemsomos-inner">
-          <Reveal className="tfm-quemsomos-row">
-            <div>
-              <h2 className="tfm-quemsomos-heading">Nossa história</h2>
-              <p className="tfm-quemsomos-text">
-                A Top FM Bauru está no ar desde 2004, transmitindo pela
-                frequência 101,3 MHz e também pela internet, sempre com foco no
-                gênero sertanejo — o estilo musical de maior evidência no país.
-                A programação mescla os maiores sucessos atuais com clássicos
-                das décadas de 80 e 90 e o sertanejo raiz.
-              </p>
-            </div>
-            {/* Foto — Mídia Kit p.9 */}
-            <div className="tfm-quemsomos-img" />
-          </Reveal>
+      {/* NOSSA HISTÓRIA */}
 
-          <Reveal className="tfm-quemsomos-row tfm-quemsomos-row-reverse">
-            {/* Foto — Mídia Kit p.9 */}
-            <div className="tfm-quemsomos-img" />
-            <div>
-              <h2 className="tfm-quemsomos-heading">
-                Posicionamento &amp; missão
-              </h2>
-              <p className="tfm-quemsomos-text">
-                Ser a rádio sertaneja que faz a diferença na vida dos ouvintes e
-                dos artistas: portas abertas para os maiores nomes do gênero,
-                presença constante em eventos e shows da região, e uma
-                programação pensada para presentear o público com promoções,
-                prêmios e flashes ao vivo direto dos estabelecimentos parceiros.
-              </p>
-            </div>
-          </Reveal>
+      <section className="tfm-qs-historia">
+        <div className="tfm-qs-container">
 
-          {/* ---- Público e alcance ---- */}
+          <div className="tfm-qs-titulo">
+            <h2>Nossa história</h2>
 
-          <div className="tfm-quemsomos-sep">
-            <h2 className="tfm-quemsomos-sep-titulo">Público &amp; alcance</h2>
-            <span className="tfm-dial-rule" aria-hidden="true" />
+            <p>
+              Dos clássicos aos sucessos de hoje, o sertanejo
+              na frequência 101,3 FM.
+            </p>
           </div>
 
-          <Reveal className="tfm-quemsomos-stats">
-            <div className="tfm-quemsomos-stat">
-              <div className="tfm-quemsomos-stat-value">92</div>
-              <div className="tfm-quemsomos-stat-label">Cidades cobertas</div>
-            </div>
-            <div className="tfm-quemsomos-stat">
-              <div className="tfm-quemsomos-stat-value">+2 milhões</div>
-              <div className="tfm-quemsomos-stat-label">
-                Habitantes alcançados
-              </div>
-            </div>
-            <div className="tfm-quemsomos-stat">
-              <div className="tfm-quemsomos-stat-value">64%</div>
-              <div className="tfm-quemsomos-stat-label">Audiência feminina</div>
-            </div>
-            <div className="tfm-quemsomos-stat">
-              <div className="tfm-quemsomos-stat-value">+350 mil h</div>
-              <div className="tfm-quemsomos-stat-label">
-                De conteúdo disponível
-              </div>
-            </div>
-          </Reveal>
+          <div className="tfm-qs-historia-grid">
 
-          <Reveal className="tfm-quemsomos-mapa">
-            <img
-              src="/cobertura.png"
-              alt="Mapa da área de cobertura da Top FM Bauru"
-            />
-            <div className="tfm-quemsomos-mapa-texto">
-              <h3>Área de cobertura</h3>
+            <GaleriaHistoria />
+
+            <div className="tfm-qs-historia-texto">
               <p>
-                O sinal de 101,3 MHz alcança 92 municípios do centro-oeste
-                paulista, de Bauru a Marília, Jaú, Lins, Avaré e Ourinhos,
-                chegando ainda a Jacarezinho e Ribeirão Claro, no Paraná.
+                A Top FM Bauru está no ar desde 2004, transmitindo
+                pela frequência 101,3 MHz e também pela internet,
+                com uma programação dedicada à música sertaneja.
               </p>
-              <span className="tfm-quemsomos-mapa-destaque">
-                Mais de 2 milhões de habitantes
-              </span>
+
+              <p>
+                Ao longo da nossa trajetória, acompanhamos as
+                transformações do sertanejo sem deixar de lado
+                suas raízes. Os grandes sucessos da atualidade
+                dividem espaço com os clássicos das décadas de
+                80 e 90 e com o tradicional sertanejo raiz.
+              </p>
+
+              <p>
+                Nossa missão é fazer a diferença na vida dos
+                ouvintes e dos artistas. Mantemos as portas do
+                estúdio abertas para os grandes nomes do gênero
+                e participamos dos principais shows e eventos
+                da região.
+              </p>
+
+              <p>
+                A proximidade com o público faz parte da nossa
+                identidade. Por meio de promoções, prêmios,
+                entrevistas e transmissões externas, levamos
+                a experiência da rádio para além do estúdio.
+              </p>
+
+              <p>
+                Hoje, a Top FM acompanha seus ouvintes pelo
+                rádio, pela internet e pelas redes sociais,
+                mantendo o compromisso que sempre nos guiou.
+              </p>
+
+              <strong>
+                Top FM. Você em primeiro lugar.
+              </strong>
             </div>
-          </Reveal>
 
-          {/* ---- Diferenciais ---- */}
+          </div>
+        </div>
+      </section>
 
-          <div className="tfm-quemsomos-sep">
-            <h2 className="tfm-quemsomos-sep-titulo">Diferenciais</h2>
-            <span className="tfm-dial-rule" aria-hidden="true" />
+      {/* COBERTURA */}
+
+      <section className="tfm-qs-cobertura">
+        <div className="tfm-qs-container">
+
+          <div className="tfm-qs-cobertura-grid">
+
+            <div className="tfm-qs-cobertura-texto">
+
+              <h2>Área de cobertura</h2>
+
+              <p>
+                O sinal da Top FM alcança 92 municípios,
+                passando por Bauru, Marília, Jaú, Lins,
+                Avaré e Ourinhos, no centro-oeste paulista.
+                A cobertura chega também a Jacarezinho e
+                Ribeirão Claro, no Paraná.
+              </p>
+
+              <div className="tfm-qs-numeros">
+                <div>
+                  <strong>92</strong>
+                  <span>Cidades cobertas</span>
+                </div>
+
+                <div>
+                  <strong>+2 milhões</strong>
+                  <span>Habitantes na área de cobertura</span>
+                </div>
+
+                <div>
+                  <strong>+350 mil h</strong>
+                  <span>De conteúdo disponível</span>
+                </div>
+              </div>
+
+            </div>
+
+            <img
+              src={MAPA}
+              alt="Mapa da cobertura da Top FM Bauru"
+              className="tfm-qs-mapa"
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+
+          </div>
+        </div>
+      </section>
+
+      {/* DIFERENCIAIS */}
+
+      <section className="tfm-qs-diferenciais">
+        <div className="tfm-qs-container">
+
+          <div className="tfm-qs-titulo">
+            <h2>Nossos diferenciais</h2>
+
+            <p>
+              Dentro e fora do estúdio, sempre perto de você.
+            </p>
           </div>
 
-          <div className="tfm-quemsomos-diferenciais">
-            {[
-              "Flashes ao vivo direto dos estabelecimentos parceiros",
-              "Promoções constantes: camarim, shows e prêmios para os ouvintes",
-              "Estúdio aberto aos maiores artistas sertanejos do país",
-              "Transmissão simultânea em rádio, internet e redes sociais",
-            ].map((texto, i) => (
-              <Reveal
-                key={texto}
-                delay={i * 70}
-                className="tfm-quemsomos-diferencial">
-                {texto}
-              </Reveal>
+          <div className="tfm-qs-diferenciais-grid">
+            {DIFERENCIAIS.map((item) => (
+              <article key={item.titulo}>
+                <h3>{item.titulo}</h3>
+                <p>{item.texto}</p>
+              </article>
             ))}
           </div>
 
-          <Bastidores />
         </div>
       </section>
-    </>
+
+      {/* BASTIDORES */}
+
+      <div className="tfm-qs-container tfm-qs-bastidores">
+        <Bastidores />
+      </div>
+
+    </div>
   );
 }

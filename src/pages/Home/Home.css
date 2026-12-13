@@ -729,3 +729,11 @@
     padding-top: 0;
   }
 }
+
+/* Título da seção Notícias na Home */
+.tfm-home-capa #titulo-noticias-home {
+  font-family: var(--tfm-font-display, sans-serif);
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: var(--tfm-tracking-tight, -0.035em);
+}

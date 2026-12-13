@@ -91,3 +91,77 @@
     transition: none;
   }
 }
+
+
+/* Programas: mesmo espaçamento horizontal da página. */
+.tfm-carousel:not(.tfm-equipe-carousel) .tfm-carousel-track {
+  --tfm-vao: clamp(20px, 2.5vw, 40px);
+}
+
+/* Evita que regras antigas imponham outra largura aos slides. */
+.tfm-carousel:not(.tfm-equipe-carousel) .tfm-carousel-slide {
+  box-sizing: border-box;
+
+  flex: 0 0
+    calc(
+      (100% - var(--tfm-vao) * (var(--tfm-n) - 1))
+      / var(--tfm-n)
+    );
+
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mesmo container e recuo lateral da página Programas.
+   Aplica somente ao bloco da Home que contém esses programas. */
+.tfm-home-inner:has(
+  .tfm-carousel:not(.tfm-equipe-carousel)
+) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--tfm-maxw, 1640px);
+  margin-inline: auto;
+  padding-inline: var(--tfm-gutter, 24px);
+}
+
+/* Arraste com mouse e toque */
+
+.tfm-carousel .tfm-carousel-viewport {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tfm-carousel-viewport.pode-arrastar {
+  cursor: grab;
+}
+
+.tfm-carousel-viewport.esta-arrastando {
+  cursor: grabbing;
+}
+
+.tfm-carousel .tfm-carousel-track {
+  transform:
+    translateX(
+      calc(
+        -1 * var(--tfm-i, 0)
+        * (100% + var(--tfm-vao))
+        / var(--tfm-n, 1)
+      )
+    )
+    translateX(var(--tfm-arraste, 0px));
+}
+
+/* Acompanha o ponteiro imediatamente durante o gesto. */
+.tfm-carousel
+  .tfm-carousel-viewport.esta-arrastando
+  .tfm-carousel-track {
+  transition: none;
+}
+
+/* Evita o arraste nativo das imagens pelo navegador. */
+.tfm-carousel-viewport img {
+  -webkit-user-drag: none;
+}

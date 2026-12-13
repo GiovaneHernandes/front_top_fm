@@ -1,103 +1,171 @@
-/* --------------------------------------------------------------------------
-   Card de programa
-   --------------------------------------------------------------------------
-   Proporção fixa 4/5 (retrato). Todo o conteúdo é sobreposto ao rodapé da
-   foto, então a altura do card depende só da largura da coluna — nunca do
-   texto cadastrado nem do tamanho do arquivo de imagem.
-   -------------------------------------------------------------------------- */
+/* Card compartilhado entre Home e página Programas. */
 
-.tfm-program-card {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--tfm-radius-lg);
-  overflow: hidden;
-  background: var(--tfm-ink-2);
-  border: 1px solid var(--tfm-border-soft);
-  isolation: isolate;
-  transition: border-color var(--tfm-med);
-}
+.tfm-programa-card {
+  --card-programa-texto: #171717;
+  --card-programa-secundario: #575757;
+  --card-programa-vermelho: var(--tfm-red-dark, #c31f2a);
 
-.tfm-program-card:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-}
-
-.tfm-program-card-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--tfm-ink-3) url("/placeholder-programa.jpg") center/cover no-repeat;
-}
-
-.tfm-program-card-img img {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tfm-program-card:hover .tfm-program-card-img img {
-  transform: scale(1.06);
-}
-
-.tfm-program-card-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 8, 8, 0) 26%,
-    rgba(8, 8, 8, 0.42) 48%,
-    rgba(8, 8, 8, 0.86) 72%,
-    rgba(8, 8, 8, 0.98) 100%
-  );
-  pointer-events: none;
-}
-
-.tfm-program-card-body {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: var(--tfm-space-5);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-}
 
-.tfm-program-card-title {
-  font-family: var(--tfm-font-display);
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: var(--tfm-tracking-tight);
-  text-transform: uppercase;
-  color: var(--tfm-white);
+  width: 100%;
+  min-width: 0;
   margin: 0;
+  padding: 0;
+
+  background: #fff;
+  color: var(--card-programa-texto);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-family: var(--tfm-font-body, system-ui, sans-serif);
 }
 
-.tfm-program-card-apresentador {
-  color: var(--tfm-red-bright);
-  font-size: var(--tfm-text-sm);
+.tfm-programa-card,
+.tfm-programa-card *,
+.tfm-programa-card *::before,
+.tfm-programa-card *::after {
+  box-sizing: border-box;
+}
+
+/* Imagem quadrada */
+
+.tfm-programa-card-imagem {
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+
+  background: #f2f2f2;
+  border: 0;
+  border-radius: 6px;
+}
+
+.tfm-programa-card-imagem .tfm-programa-card-foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Programa sem imagem */
+
+.tfm-programa-card-sem-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  height: 100%;
+
+  background: #111;
+  color: #fff;
+
+  font-family: var(--tfm-font-display, system-ui, sans-serif);
+}
+
+.tfm-programa-card-sem-foto span {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tfm-programa-card-sem-foto strong {
+  color: #ffc400;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* Informações abaixo da imagem */
+
+.tfm-programa-card-texto {
+  min-width: 0;
+  padding: 20px 0 0;
+}
+
+.tfm-programa-card .tfm-programa-card-horario {
+  margin: 0 0 10px;
+
+  color: var(--card-programa-vermelho);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tfm-programa-card .tfm-programa-card-titulo {
+  margin: 0;
+  padding: 0;
+
+  color: var(--card-programa-texto);
+  font-family: var(--tfm-font-display, system-ui, sans-serif);
+  font-size: clamp(1.375rem, 1.8vw, 1.875rem);
+  font-weight: 850;
+  font-style: normal;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-transform: none;
+
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.tfm-programa-card .tfm-programa-card-apresentador {
+  margin: 9px 0 0;
+
+  color: var(--card-programa-texto);
+  font-size: 0.875rem;
   font-weight: 600;
-  margin: 2px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.tfm-program-card-horario {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: var(--tfm-text-xs);
-  margin: 2px 0 0;
+.tfm-programa-card .tfm-programa-card-descricao {
+  max-width: 52ch;
+  margin: 12px 0 0;
+
+  color: var(--card-programa-secundario);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
-.tfm-program-card-descricao {
-  color: rgba(255, 255, 255, 0.66);
-  font-size: var(--tfm-text-sm);
-  line-height: 1.45;
-  margin: var(--tfm-space-2) 0 0;
-}
-
-@media (max-width: 620px) {
-  .tfm-program-card-body {
-    padding: var(--tfm-space-4);
+@media (max-width: 600px) {
+  .tfm-programa-card-texto {
+    padding-top: 16px;
   }
 
-  .tfm-program-card-title {
-    font-size: 1.125rem;
+  .tfm-programa-card .tfm-programa-card-titulo {
+    font-size: 1.5rem;
   }
+}
+
+/* Cards sem fundo ou borda */
+.tfm-programa-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.tfm-programa-card-imagem {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Cores dos cards na seção preta da Home */
+.tfm-home-section-dark .tfm-programa-card {
+  --card-programa-texto: #fff;
+  --card-programa-secundario: #c9c9c9;
+  --card-programa-vermelho: #ffc400;
 }

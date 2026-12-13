@@ -7,7 +7,7 @@ import {
   formatHora,
 } from "../../utils/format";
 
-import Img from "../../components/Img/Img";
+import ProgramCard from "../../components/ProgramCard/ProgramCard";
 import Loading from "../../components/Loading/Loading";
 import ErrorMessage from "../../components/ErrorMessage/ErrorMessage";
 
@@ -79,34 +79,18 @@ export default function Programas() {
 
     return {
       id: pick(programa, ["id", "_id"]),
-      titulo: pick(
-        programa,
-        ["titulo", "nome"],
-        "Programa"
-      ),
-      apresentador: pick(
-        programa,
-        ["apresentador"],
-        ""
-      ),
-      descricao: pick(
-        programa,
-        ["descricao", "resumo"],
-        ""
-      ),
+      titulo: pick(programa, ["titulo", "nome"], "Programa"),
+      apresentador: pick(programa, ["apresentador"], ""),
+      descricao: pick(programa, ["descricao", "resumo"], ""),
       imagem: pickImagem(programa),
-      horario: [dias, intervalo]
-        .filter(Boolean)
-        .join(" · "),
+      horario: [dias, intervalo].filter(Boolean).join(" · "),
     };
   });
 
-  const carregado =
-    !programas.loading && !programas.error;
+  const carregado = !programas.loading && !programas.error;
 
   return (
     <>
-      {/* Cabeçalho original */}
       <section className="tfm-page-hero">
         <div className="tfm-page-hero-inner">
           <span className="tfm-page-hero-eyebrow">
@@ -121,13 +105,12 @@ export default function Programas() {
           </h1>
 
           <p className="tfm-page-hero-lead">
-            Quem comanda cada faixa do dia na 101,3 — do
-            primeiro café à madrugada.
+            Quem comanda cada faixa do dia na 101,3 — do primeiro
+            café à madrugada.
           </p>
         </div>
       </section>
 
-      {/* Lista de programas */}
       <section
         className="tfm-programas-page"
         aria-labelledby="tfm-programas-titulo"
@@ -167,10 +150,7 @@ export default function Programas() {
           </div>
 
           {programas.loading && (
-            <Loading
-              light
-              label="Carregando programas…"
-            />
+            <Loading light label="Carregando programas…" />
           )}
 
           {!programas.loading && programas.error && (
@@ -190,50 +170,11 @@ export default function Programas() {
           {carregado && lista.length > 0 && (
             <div className="tfm-programas-grid">
               {lista.map((programa) => (
-                <article
+                <ProgramCard
                   key={programa.id}
-                  className="tfm-programa-editorial"
-                >
-                  <div className="tfm-programa-editorial-imagem">
-                    {programa.imagem ? (
-                      <Img
-                        src={programa.imagem}
-                        alt=""
-                        className="tfm-programa-editorial-foto"
-                      />
-                    ) : (
-                      <div
-                        className="tfm-programa-editorial-sem-foto"
-                        aria-hidden="true"
-                      >
-                        <span>TOP FM</span>
-                        <strong>101,3</strong>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="tfm-programa-editorial-texto">
-                    {programa.horario && (
-                      <p className="tfm-programa-editorial-horario">
-                        {programa.horario}
-                      </p>
-                    )}
-
-                    <h2>{programa.titulo}</h2>
-
-                    {programa.apresentador && (
-                      <p className="tfm-programa-editorial-apresentador">
-                        Com {programa.apresentador}
-                      </p>
-                    )}
-
-                    {programa.descricao && (
-                      <p className="tfm-programa-editorial-descricao">
-                        {programa.descricao}
-                      </p>
-                    )}
-                  </div>
-                </article>
+                  item={programa}
+                  nivelTitulo="h2"
+                />
               ))}
             </div>
           )}
